@@ -6,6 +6,7 @@ namespace App\Services;
 
 use App\Models\AttendanceDaily;
 use App\Models\AttendanceLog;
+use App\Models\AttendancePeriodLock;
 use App\Models\AttendanceRule;
 use App\Models\Employee;
 use App\Models\LeaveRequest;
@@ -34,6 +35,8 @@ final class AttendanceProcessingService
         'auto_detect_shift' => true,               // Auto-detect matching company shift if worker swaps or works unscheduled
         'allow_early_in_as_ot' => false,           // Pre-shift arrival does not count towards OT unless authorized
         'overtime_minimum_minutes' => 15,          // Minimum extra late minutes required to qualify for OT
+        'short_leave_monthly_quota' => 2,          // Maximum approved short leaves permitted per calendar month
+        'short_leave_max_minutes' => 120,          // Maximum duration in minutes for a single short leave
     ];
 
     public function __construct(
@@ -117,8 +120,19 @@ final class AttendanceProcessingService
                     ->whereDate('attendance_date', $dateString)
                     ->first();
 
+                // Skip if date/department is locked by HR AttendancePeriodLock or finalized PayrollRun
+                if ($this->isDateInLockedPayrollPeriod($date, $tenantId, $employee->department_id)) {
+                    if ($existing) {
+                        $savedRecords->push($existing);
+                        $processedCount++;
+                    }
+                    continue;
+                }
+
                 // Resolve effective shift for employee on this date
-                $shift = $this->shiftService->getEffectiveShiftForEmployee($employee, $date);
+                $scheduledShift = $this->shiftService->getEffectiveShiftForEmployee($employee, $date);
+                $shift = $scheduledShift;
+                $unscheduledShiftMeta = null;
 
                 // Auto-detect shift if employee is unrostered or swapped and policy allows
                 if ($shift === null && ($tenantSettings['auto_detect_shift'] ?? true)) {
@@ -185,22 +199,58 @@ final class AttendanceProcessingService
                 // Query punches within window
                 $punches = $this->getPunchesForDate($tenantId, $employee, $date, $shift);
 
-                // If scheduled shift produced zero punches in its window, but unconsumed candidate punches exist on this date (shift swap or unscheduled shift work)
-                if ($punches->isEmpty() && ($tenantSettings['auto_detect_shift'] ?? true)) {
-                    $unconsumedPunches = $this->getPunchesForDate($tenantId, $employee, $date, null);
-                    $firstPunch = $unconsumedPunches->first();
+                // Check if scheduled shift produced zero punches OR if punches miss scheduled IN-window and match another active shift (e.g. informal shift swap)
+                if (($tenantSettings['auto_detect_shift'] ?? true)) {
+                    $shouldAutoDetect = $punches->isEmpty();
+                    $firstCandidatePunch = null;
 
-                    if ($firstPunch !== null) {
-                        $detectedShift = $this->autoDetectShiftForPunch(
-                            $tenantId,
-                            $date,
-                            Carbon::parse($firstPunch->punch_datetime),
-                            $employee
-                        );
+                    if (! $shouldAutoDetect && $shift !== null) {
+                        [$schedInStart, $schedInEnd] = $shift->getInWindow($date);
+                        [$schedOutStart, $schedOutEnd] = $shift->getOutWindow($date);
+                        $hasInWindowPunch = $punches->contains(function (AttendanceLog $log) use ($schedInStart, $schedInEnd): bool {
+                            $t = Carbon::parse($log->punch_datetime);
 
-                        if ($detectedShift !== null && ($shift === null || $detectedShift->id !== $shift->id)) {
-                            $shift = $detectedShift;
-                            $punches = $this->getPunchesForDate($tenantId, $employee, $date, $shift);
+                            return $t->gte($schedInStart->copy()->subMinutes(5)) && $t->lte($schedInEnd->copy()->addMinutes(5));
+                        });
+                        $hasOutWindowPunch = $punches->contains(function (AttendanceLog $log) use ($schedOutStart, $schedOutEnd): bool {
+                            $t = Carbon::parse($log->punch_datetime);
+
+                            return $t->gte($schedOutStart->copy()->subMinutes(5)) && $t->lte($schedOutEnd->copy()->addMinutes(5));
+                        });
+                        if (! $hasInWindowPunch && ! $hasOutWindowPunch) {
+                            $firstCandidatePunch = $punches->sortBy('punch_datetime')->first();
+                            $shouldAutoDetect = true;
+                        }
+                    }
+
+                    if ($shouldAutoDetect) {
+                        $unconsumedPunches = $firstCandidatePunch !== null
+                            ? collect([$firstCandidatePunch])
+                            : $this->getPunchesForDate($tenantId, $employee, $date, null);
+                        $firstPunch = $unconsumedPunches->first();
+
+                        if ($firstPunch !== null) {
+                            $detectedShift = $this->autoDetectShiftForPunch(
+                                $tenantId,
+                                $date,
+                                Carbon::parse($firstPunch->punch_datetime),
+                                $employee
+                            );
+
+                            if ($detectedShift !== null && ($shift === null || $detectedShift->id !== $shift->id)) {
+                                if ($scheduledShift !== null && $detectedShift->id !== $scheduledShift->id) {
+                                    $unscheduledShiftMeta = [
+                                        'scheduled_shift_id' => $scheduledShift->id,
+                                        'scheduled_shift_code' => $scheduledShift->code,
+                                        'scheduled_shift_name' => $scheduledShift->name,
+                                        'detected_shift_id' => $detectedShift->id,
+                                        'detected_shift_code' => $detectedShift->code,
+                                        'detected_shift_name' => $detectedShift->name,
+                                    ];
+                                }
+                                $shift = $detectedShift;
+                                $punches = $this->getPunchesForDate($tenantId, $employee, $date, $shift);
+                            }
                         }
                     }
                 }
@@ -216,7 +266,8 @@ final class AttendanceProcessingService
                     $rule,
                     $holiday,
                     $punches,
-                    $tenantSettings
+                    $tenantSettings,
+                    $unscheduledShiftMeta
                 );
 
                 $recordData = array_merge($calculatedData, [
@@ -379,7 +430,8 @@ final class AttendanceProcessingService
         AttendanceRule $rule,
         ?PublicHoliday $holiday,
         Collection $punches,
-        array $tenantSettings = []
+        array $tenantSettings = [],
+        ?array $unscheduledShiftMeta = null
     ): array {
         $isSunday = $date->isSunday();
         $isHoliday = $holiday !== null;
@@ -390,10 +442,21 @@ final class AttendanceProcessingService
         $isSundayRestDay = $isSunday && ($rosterEntry === null || $rosterEntry->schedule_type !== 'shift');
         $isRestDay = $isRosterRestDay || $isSundayRestDay;
 
-        // Check for active approved leave on this date
+        // Check for active approved full/half-day leave on this date (exclude short leaves)
         $approvedLeave = LeaveRequest::where('tenant_id', $employee->tenant_id)
             ->where('employee_id', $employee->id)
             ->where('status', 'approved')
+            ->where('is_short_leave', false)
+            ->whereDate('start_date', '<=', $date->toDateString())
+            ->whereDate('end_date', '>=', $date->toDateString())
+            ->with('leaveType')
+            ->first();
+
+        // Check for active approved short leave on this date
+        $approvedShortLeave = LeaveRequest::where('tenant_id', $employee->tenant_id)
+            ->where('employee_id', $employee->id)
+            ->where('status', 'approved')
+            ->where('is_short_leave', true)
             ->whereDate('start_date', '<=', $date->toDateString())
             ->whereDate('end_date', '>=', $date->toDateString())
             ->with('leaveType')
@@ -486,8 +549,9 @@ final class AttendanceProcessingService
             if ($checkIn !== null && $checkOut === null && $date->isToday()) {
                 $isShiftOngoing = false;
                 if ($shift !== null) {
+                    $shiftStart = Carbon::parse($date->toDateString().' '.$shift->start_time);
                     $shiftEnd = Carbon::parse($date->toDateString().' '.$shift->end_time);
-                    if ($shift->is_night_shift) {
+                    if ($shift->is_night_shift || $shiftEnd->lte($shiftStart)) {
                         $shiftEnd->addDay();
                     }
                     // Consider ongoing if current time is before shift end + 30 minutes buffer
@@ -687,8 +751,9 @@ final class AttendanceProcessingService
         // 4. Calculate early departure minutes
         $earlyDepartureMinutes = 0;
         if ($shift !== null) {
+            $shiftStartForEnd = Carbon::parse($date->toDateString().' '.$shift->start_time);
             $shiftEnd = Carbon::parse($date->toDateString().' '.$shift->end_time);
-            if ($shift->is_night_shift) {
+            if ($shift->is_night_shift || $shiftEnd->lte($shiftStartForEnd)) {
                 $shiftEnd->addDay();
             }
 
@@ -699,22 +764,56 @@ final class AttendanceProcessingService
             }
         }
 
-        // 5. Overtime Calculation via Engine (applying pre-shift arrival OT policy)
+        // 5. Apply Approved Short Leave Waivers & OT Fairness Guard
+        $shortLeaveMinutes = (int) ($approvedShortLeave?->short_leave_duration_minutes ?? 0);
+        if ($shortLeaveMinutes > 0) {
+            $remainingShortCredit = $shortLeaveMinutes;
+            if ($lateMinutes > 0) {
+                $waivedLate = min($lateMinutes, $remainingShortCredit);
+                $lateMinutes -= $waivedLate;
+                $remainingShortCredit -= $waivedLate;
+            }
+            if ($earlyDepartureMinutes > 0 && $remainingShortCredit > 0) {
+                $waivedEarly = min($earlyDepartureMinutes, $remainingShortCredit);
+                $earlyDepartureMinutes -= $waivedEarly;
+            }
+        }
+
+        // 5b. Overtime Calculation via Engine (applying pre-shift arrival OT policy + short leave credit)
         $earlyArrivalMinutes = 0;
-        $hoursForOt = $workedHours;
+        $netMinutesForOt = $netMinutes;
         $isEarlyInAsOt = $allowEarlyInAsOt || (bool) ($shift?->early_in_as_ot ?? false);
         if ($shift !== null && ! $isEarlyInAsOt) {
             $shiftStart = Carbon::parse($date->toDateString().' '.$shift->start_time);
             if ($checkIn->lt($shiftStart)) {
                 $earlyArrivalMinutes = (int) abs($shiftStart->diffInMinutes($checkIn));
-                $hoursForOt = max(0.00, round(($netMinutes - $earlyArrivalMinutes) / 60.0, 2));
+                $netMinutesForOt = max(0, $netMinutes - $earlyArrivalMinutes);
             }
         }
+
+        // Approved short leave counts toward fulfilling regular daily hours; OT starts only after (worked + short_leave) > threshold
+        $hoursForOt = round(($netMinutesForOt + $shortLeaveMinutes) / 60.0, 2);
+        $effectiveWorkedHours = round(($netMinutes + $shortLeaveMinutes) / 60.0, 2);
 
         $otResult = $this->overtimeService->calculate($rule, $shift, $date, $hoursForOt, $holiday, $isRestDay);
 
         // 6. Collect Structured Anomalies
         $anomalies = [];
+        if ($unscheduledShiftMeta !== null) {
+            $anomalies[] = [
+                'type' => 'UNSCHEDULED_SHIFT',
+                'label' => "Unscheduled Shift ({$unscheduledShiftMeta['detected_shift_code']})",
+                'scheduled_shift_id' => $unscheduledShiftMeta['scheduled_shift_id'],
+                'scheduled_shift_code' => $unscheduledShiftMeta['scheduled_shift_code'],
+                'scheduled_shift_name' => $unscheduledShiftMeta['scheduled_shift_name'],
+                'detected_shift_id' => $unscheduledShiftMeta['detected_shift_id'],
+                'detected_shift_code' => $unscheduledShiftMeta['detected_shift_code'],
+                'detected_shift_name' => $unscheduledShiftMeta['detected_shift_name'],
+                'color' => '#A855F7', // purple-500
+                'severity' => 'medium',
+                'note' => "Scheduled for {$unscheduledShiftMeta['scheduled_shift_code']} but punched for {$unscheduledShiftMeta['detected_shift_code']}. Confirm to update roster.",
+            ];
+        }
         if ($earlyArrivalMinutes > 0) {
             $anomalies[] = [
                 'type' => 'EARLY_ARRIVAL',
@@ -743,7 +842,7 @@ final class AttendanceProcessingService
             ];
         }
 
-        // 7. Determine final status
+        // 7. Determine final status (using effectiveWorkedHours so approved short leave fulfills full-day requirement)
         $status = 'present';
         if ($isHoliday) {
             $status = 'present';
@@ -753,9 +852,9 @@ final class AttendanceProcessingService
             $status = 'half_day';
         } elseif ($shift && $shift->shift_type === 'half_day') {
             $status = 'half_day';
-        } elseif ($workedHours >= $rule->half_day_min_hours && $workedHours < $rule->half_day_max_hours) {
+        } elseif ($effectiveWorkedHours >= $rule->half_day_min_hours && $effectiveWorkedHours < $rule->half_day_max_hours) {
             $status = 'half_day';
-        } elseif ($workedHours < $rule->half_day_min_hours) {
+        } elseif ($effectiveWorkedHours < $rule->half_day_min_hours) {
             $status = 'absent';
         }
 
@@ -812,6 +911,14 @@ final class AttendanceProcessingService
                 'leave_type_code' => $approvedLeave?->leaveType?->code,
                 'leave_request_id' => $approvedLeave?->id,
                 'is_half_day' => (bool) ($approvedLeave?->is_half_day ?? false),
+                'short_leave' => $approvedShortLeave ? [
+                    'leave_request_id' => $approvedShortLeave->id,
+                    'duration_minutes' => $shortLeaveMinutes,
+                    'short_leave_from' => $approvedShortLeave->short_leave_from,
+                    'short_leave_to' => $approvedShortLeave->short_leave_to,
+                    'effective_worked_hours' => $effectiveWorkedHours,
+                    'notes' => 'Approved Short Leave credited toward regular hours',
+                ] : null,
             ],
         ];
     }
@@ -1026,7 +1133,8 @@ final class AttendanceProcessingService
             if ($shift->shift_type !== 'rotational' && ! $shift->is_night_shift) {
                 $windowStart = Carbon::parse($dateStr . ' 00:00:00');
             } else {
-                $windowStart = $inStart->copy()->subMinutes(60);
+                $lookback = (! $shift->is_night_shift && ($shift->early_in_as_att_in ?? true)) ? 90 : 60;
+                $windowStart = $inStart->copy()->subMinutes($lookback);
             }
 
             $windowEnd = $outEnd->copy()->addMinutes(180);
@@ -1090,11 +1198,20 @@ final class AttendanceProcessingService
 
             $rule = AttendanceRule::resolveRuleForShift($shift, $tenantId);
             $holiday = $this->shiftService->isHoliday($date);
+            $tenantSettings = $this->getTenantAttendanceSettings($tenantId);
+
+            $rosterEntry = $record->employee
+                ? $this->shiftService->getRosterEntryForEmployee($record->employee, $date)
+                : null;
+            $isRosterRestDay = $rosterEntry !== null && ($rosterEntry->schedule_type === 'rest_day' || $rosterEntry->schedule_type === 'off');
+            $isSundayRestDay = $date->isSunday() && ($rosterEntry === null || $rosterEntry->schedule_type !== 'shift');
+            $isRestDay = $isRosterRestDay || $isSundayRestDay;
 
             $checkIn = ! empty($data['check_in']) ? Carbon::parse($data['check_in']) : null;
             $checkOut = ! empty($data['check_out']) ? Carbon::parse($data['check_out']) : null;
 
             $workedHours = 0.00;
+            $hoursForOt = 0.00;
             $lateMinutes = 0;
             $earlyDepartureMinutes = 0;
 
@@ -1110,24 +1227,33 @@ final class AttendanceProcessingService
 
                 $netMinutes = max(0, $rawMinutes - $breakMinutes);
                 $workedHours = round($netMinutes / 60.0, 2);
+                $hoursForOt = $workedHours;
 
                 if ($shift !== null) {
                     $shiftStart = Carbon::parse($date->toDateString().' '.$shift->start_time);
-                    if ($checkIn->gt($shiftStart->copy()->addMinutes($rule->grace_period_minutes))) {
+                    $graceMinutes = $shift->grace_minutes ?? $rule->grace_period_minutes ?? 10;
+                    if ($checkIn->gt($shiftStart->copy()->addMinutes($graceMinutes))) {
                         $lateMinutes = (int) abs($checkIn->diffInMinutes($shiftStart));
+                    }
+
+                    $allowEarlyInAsOt = (bool) ($tenantSettings['allow_early_in_as_ot'] ?? false) || (bool) $shift->early_in_as_ot;
+                    if (! $allowEarlyInAsOt && $checkIn->lt($shiftStart)) {
+                        $earlyArrivalMinutes = (int) abs($shiftStart->diffInMinutes($checkIn));
+                        $hoursForOt = max(0.00, round(($netMinutes - $earlyArrivalMinutes) / 60.0, 2));
                     }
 
                     $shiftEnd = Carbon::parse($date->toDateString().' '.$shift->end_time);
                     if ($shift->is_night_shift) {
                         $shiftEnd->addDay();
                     }
-                    if ($checkOut->lt($shiftEnd->copy()->subMinutes($rule->early_departure_grace_minutes))) {
+                    $earlyGraceMinutes = $shift->early_departure_grace_minutes ?? $rule->early_departure_grace_minutes ?? 0;
+                    if ($checkOut->lt($shiftEnd->copy()->subMinutes($earlyGraceMinutes))) {
                         $earlyDepartureMinutes = (int) abs($shiftEnd->diffInMinutes($checkOut));
                     }
                 }
             }
 
-            $otResult = $this->overtimeService->calculate($rule, $shift, $date, $workedHours, $holiday);
+            $otResult = $this->overtimeService->calculate($rule, $shift, $date, $hoursForOt, $holiday, $isRestDay);
 
             $status = $data['status'] ?? $record->status;
 
@@ -1313,9 +1439,9 @@ final class AttendanceProcessingService
     }
 
     /**
-     * Check if a given date falls within a finalized/approved payroll cycle.
+     * Check if a given date falls within a finalized/approved payroll cycle or HR attendance period lock.
      */
-    public function isDateInLockedPayrollPeriod(CarbonInterface $date, ?string $tenantId = null): bool
+    public function isDateInLockedPayrollPeriod(CarbonInterface $date, ?string $tenantId = null, ?string $departmentId = null): bool
     {
         $tenantId = $tenantId
             ?? session('tenant_id')
@@ -1325,10 +1451,29 @@ final class AttendanceProcessingService
             return false;
         }
 
-        return PayrollRun::where('tenant_id', $tenantId)
+        $payrollLocked = PayrollRun::where('tenant_id', $tenantId)
             ->where('period_year', (int) $date->year)
             ->where('period_month', (int) $date->month)
             ->whereIn('status', ['approved', 'locked'])
+            ->exists();
+
+        if ($payrollLocked) {
+            return true;
+        }
+
+        $dateStr = $date->toDateString();
+
+        return AttendancePeriodLock::query()
+            ->where('tenant_id', $tenantId)
+            ->where('status', AttendancePeriodLock::STATUS_HR_LOCKED)
+            ->where('period_start', '<=', $dateStr)
+            ->where('period_end', '>=', $dateStr)
+            ->where(function ($sub) use ($departmentId): void {
+                $sub->whereNull('department_id');
+                if ($departmentId !== null) {
+                    $sub->orWhere('department_id', $departmentId);
+                }
+            })
             ->exists();
     }
 
@@ -1381,6 +1526,8 @@ final class AttendanceProcessingService
             'auto_detect_shift' => filter_var($tenant?->getSetting('auto_detect_shift', self::DEFAULT_SETTINGS['auto_detect_shift']), FILTER_VALIDATE_BOOLEAN),
             'allow_early_in_as_ot' => filter_var($tenant?->getSetting('allow_early_in_as_ot', self::DEFAULT_SETTINGS['allow_early_in_as_ot']), FILTER_VALIDATE_BOOLEAN),
             'overtime_minimum_minutes' => (int) ($tenant?->getSetting('overtime_minimum_minutes', $tenantDefaultRule?->ot_minimum_minutes ?? self::DEFAULT_SETTINGS['overtime_minimum_minutes']) ?? self::DEFAULT_SETTINGS['overtime_minimum_minutes']),
+            'short_leave_monthly_quota' => max(1, (int) ($tenant?->getSetting('short_leave_monthly_quota', self::DEFAULT_SETTINGS['short_leave_monthly_quota']) ?? self::DEFAULT_SETTINGS['short_leave_monthly_quota'])),
+            'short_leave_max_minutes' => max(15, (int) ($tenant?->getSetting('short_leave_max_minutes', self::DEFAULT_SETTINGS['short_leave_max_minutes']) ?? self::DEFAULT_SETTINGS['short_leave_max_minutes'])),
         ];
     }
 
@@ -1516,6 +1663,41 @@ final class AttendanceProcessingService
             }
         }
 
+        if ($bestShift !== null) {
+            return $bestShift;
+        }
+
+        // Pass 3: Fallback to Out-Window matching (e.g. employee missed IN punch and only punched OUT)
+        $evaluateOutWindow = function (Shift $candidate) use ($date, $punchTime): ?int {
+            [$outStart, $outEnd] = $candidate->getOutWindow($date);
+            $outStartGrace = $outStart->copy()->subMinutes(30);
+            $outEndGrace = $outEnd->copy()->addMinutes(30);
+
+            if ($punchTime->gte($outStartGrace) && $punchTime->lte($outEndGrace)) {
+                $shiftStart = Carbon::parse($date->toDateString().' '.$candidate->start_time);
+                $shiftEnd = Carbon::parse($date->toDateString().' '.$candidate->end_time);
+                if ($candidate->is_night_shift || $shiftEnd->lte($shiftStart)) {
+                    $shiftEnd->addDay();
+                }
+
+                return (int) abs($punchTime->diffInMinutes($shiftEnd));
+            }
+
+            return null;
+        };
+
+        $outCandidates = $preferredShiftIds->isNotEmpty()
+            ? $shifts->whereIn('id', $preferredShiftIds)
+            : $shifts;
+
+        foreach ($outCandidates as $candidate) {
+            $diff = $evaluateOutWindow($candidate);
+            if ($diff !== null && ($smallestDiff === null || $diff < $smallestDiff)) {
+                $smallestDiff = $diff;
+                $bestShift = $candidate;
+            }
+        }
+
         return $bestShift;
     }
 
@@ -1570,7 +1752,7 @@ final class AttendanceProcessingService
 
         foreach ($daily->anomalies as $anomaly) {
             $type = is_array($anomaly) ? ($anomaly['type'] ?? '') : '';
-            if (in_array($type, ['MISSING_IN', 'MISSING_OUT', 'INCOMPLETE_PUNCH', 'UNAPPROVED_HALF_DAY'], true)) {
+            if (in_array($type, ['MISSING_IN', 'MISSING_OUT', 'INCOMPLETE_PUNCH', 'UNAPPROVED_HALF_DAY', 'UNSCHEDULED_SHIFT'], true)) {
                 return true;
             }
         }
@@ -1646,6 +1828,7 @@ final class AttendanceProcessingService
             ->groupBy('employee_id');
 
         $holidays = PublicHoliday::query()
+            ->when($tenantId, fn ($q) => $q->where('tenant_id', $tenantId))
             ->whereBetween('holiday_date', [$startDate, $endDate])
             ->get()
             ->keyBy(fn ($h) => Carbon::parse($h->holiday_date)->toDateString());
@@ -1662,7 +1845,13 @@ final class AttendanceProcessingService
             $empId = $daily->employee_id;
 
             $empRosters = $rosters->get($empId, collect());
-            $roster = $empRosters->firstWhere('roster_date', $dateStr);
+            $roster = $empRosters->first(function ($entry) use ($dateStr): bool {
+                $rDate = $entry->roster_date instanceof \Carbon\CarbonInterface
+                    ? $entry->roster_date->toDateString()
+                    : Carbon::parse($entry->roster_date)->toDateString();
+
+                return $rDate === $dateStr;
+            });
 
             $empLeaves = $leaves->get($empId, collect());
             $activeLeave = $empLeaves->first(function ($l) use ($current) {
@@ -1757,6 +1946,7 @@ final class AttendanceProcessingService
 
         // 4. Fetch holidays
         $holidays = PublicHoliday::query()
+            ->when($tenantId, fn ($q) => $q->where('tenant_id', $tenantId))
             ->whereBetween('holiday_date', [$startDate, $endDate])
             ->get()
             ->keyBy(fn ($h) => Carbon::parse($h->holiday_date)->toDateString());
@@ -1841,7 +2031,13 @@ final class AttendanceProcessingService
                 $manualReason = $daily->manual_reason;
                 $anomalies = $daily->anomalies ?? [];
             } elseif ($activeLeave) {
-                $status = 'leave';
+                if ($activeLeave->is_short_leave) {
+                    $status = $current->isPast() ? 'unprocessed' : 'scheduled';
+                } elseif ($activeLeave->is_half_day) {
+                    $status = 'half_day';
+                } else {
+                    $status = 'leave';
+                }
             } elseif ($holiday) {
                 $status = 'holiday';
             } elseif ($isRosterOff) {

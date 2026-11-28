@@ -34,6 +34,8 @@ final class UpdateAttendanceSettingsRequest extends FormRequest
             'auto_detect_shift' => ['required', 'boolean'],
             'allow_early_in_as_ot' => ['required', 'boolean'],
             'overtime_minimum_minutes' => ['required', 'integer', 'min:0', 'max:120'],
+            'short_leave_monthly_quota' => ['sometimes', 'integer', 'min:1', 'max:10'],
+            'short_leave_max_minutes' => ['sometimes', 'integer', 'min:15', 'max:240'],
         ];
     }
 }

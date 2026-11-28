@@ -356,6 +356,9 @@ export default function SuperAdminAccessControl({
                             <div className="relative mb-3">
                                 <Search className="w-4 h-4 absolute left-3 top-2.5 text-slate-500" />
                                 <input
+                                    id="superadmin-user-search"
+                                    name="user_search"
+                                    aria-label="Search users by name or email"
                                     type="text"
                                     placeholder="Search users by name or email..."
                                     value={userSearch}
@@ -521,7 +524,7 @@ export default function SuperAdminAccessControl({
                                         <div className="flex items-center gap-2">
                                             <Sliders className="w-4 h-4 text-slate-400" />
                                             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                                                Granular Permission Matrix (44 Standard Capabilities)
+                                                Granular Permission Matrix ({Object.values(groupedPermissions).reduce((sum, domain) => sum + domain.permissions.length, 0)} Standard Capabilities)
                                             </h4>
                                         </div>
 
@@ -529,6 +532,9 @@ export default function SuperAdminAccessControl({
                                         <div className="relative min-w-[220px]">
                                             <Search className="w-3.5 h-3.5 absolute left-3 top-2.5 text-slate-500" />
                                             <input
+                                                id="superadmin-permission-search"
+                                                name="permission_search"
+                                                aria-label="Filter permissions"
                                                 type="text"
                                                 placeholder="Filter permissions..."
                                                 value={permSearch}

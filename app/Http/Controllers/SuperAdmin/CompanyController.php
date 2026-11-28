@@ -20,11 +20,21 @@ use Inertia\Response;
 
 final class CompanyController extends Controller
 {
+    private function ensureSuperAdmin(Request $request): void
+    {
+        $user = $request->user();
+        if ($user === null || ! $user->isSuperAdmin()) {
+            abort(403, 'Unauthorized. Super Admin privileges required.');
+        }
+    }
+
     /**
      * Display the Super Admin platform dashboard with all companies.
      */
     public function index(Request $request): Response
     {
+        $this->ensureSuperAdmin($request);
+
         $search = (string) $request->query('search', '');
 
         $tenantsQuery = Tenant::query()->with(['users' => function ($query): void {
@@ -164,8 +174,10 @@ final class CompanyController extends Controller
     /**
      * Toggle company active/inactive status.
      */
-    public function toggleStatus(Tenant $tenant): RedirectResponse
+    public function toggleStatus(Request $request, Tenant $tenant): RedirectResponse
     {
+        $this->ensureSuperAdmin($request);
+
         $tenant->update([
             'is_active' => ! $tenant->is_active,
         ]);
@@ -178,8 +190,10 @@ final class CompanyController extends Controller
     /**
      * Toggle module access (AMS or Payroll) for a company.
      */
-    public function toggleModule(Tenant $tenant, string $module): RedirectResponse
+    public function toggleModule(Request $request, Tenant $tenant, string $module): RedirectResponse
     {
+        $this->ensureSuperAdmin($request);
+
         if ($module === 'ams') {
             $tenant->update(['is_ams_enabled' => ! $tenant->is_ams_enabled]);
             $label = $tenant->is_ams_enabled ? 'enabled' : 'disabled';
@@ -200,8 +214,10 @@ final class CompanyController extends Controller
     /**
      * Super Admin impersonation of a company.
      */
-    public function impersonate(Tenant $tenant): RedirectResponse
+    public function impersonate(Request $request, Tenant $tenant): RedirectResponse
     {
+        $this->ensureSuperAdmin($request);
+
         session([
             'impersonated_tenant_id' => $tenant->id,
             'tenant_id' => $tenant->id,
@@ -218,8 +234,10 @@ final class CompanyController extends Controller
     /**
      * Exit company impersonation and return to Super Admin dashboard.
      */
-    public function exitImpersonation(): RedirectResponse
+    public function exitImpersonation(Request $request): RedirectResponse
     {
+        $this->ensureSuperAdmin($request);
+
         session()->forget(['impersonated_tenant_id', 'tenant_id', 'tenant_slug']);
 
         return redirect('/admin/dashboard')->with('success', 'Exited company management session.');

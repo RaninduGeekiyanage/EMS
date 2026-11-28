@@ -83,14 +83,19 @@ final class ShiftServiceTest extends TestCase
         $holidays = $this->shiftService->seedSriLankanHolidays(2026);
         $this->assertNotEmpty($holidays);
 
-        // May Day test
+        // May Day 2026 coincides with Vesak Full Moon Poya Day (2026-05-01)
         $isMayDay = $this->shiftService->isHoliday(Carbon::parse('2026-05-01'));
         $this->assertNotNull($isMayDay);
-        $this->assertEquals('May Day (International Workers\' Day)', $isMayDay->name);
+        $this->assertEquals('May Day (International Workers\' Day) / Vesak Full Moon Poya Day', $isMayDay->name);
         $this->assertEquals('statutory', $isMayDay->type);
 
-        // Non-holiday test
-        $nonHoliday = $this->shiftService->isHoliday(Carbon::parse('2026-05-02'));
+        // Day Following Vesak 2026 (2026-05-02) is also statutory
+        $dayFollowingVesak = $this->shiftService->isHoliday(Carbon::parse('2026-05-02'));
+        $this->assertNotNull($dayFollowingVesak);
+        $this->assertEquals('Day Following Vesak Full Moon Poya Day', $dayFollowingVesak->name);
+
+        // Regular workday non-holiday test (2026-05-04)
+        $nonHoliday = $this->shiftService->isHoliday(Carbon::parse('2026-05-04'));
         $this->assertNull($nonHoliday);
     }
 }

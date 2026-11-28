@@ -33,7 +33,9 @@ final class TenantIsolationTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->withHeaders([
+        $superAdmin = User::factory()->create(['is_super_admin' => true]);
+
+        $response = $this->actingAs($superAdmin)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->get('/departments');
 
@@ -49,7 +51,9 @@ final class TenantIsolationTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->withHeaders([
+        $superAdmin = User::factory()->create(['is_super_admin' => true]);
+
+        $response = $this->actingAs($superAdmin)->withHeaders([
             'X-Tenant-Slug' => 'highland-spices',
         ])->get('/departments');
 
@@ -65,7 +69,9 @@ final class TenantIsolationTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->get('/departments?tenant=lanka-logistics');
+        $superAdmin = User::factory()->create(['is_super_admin' => true]);
+
+        $response = $this->actingAs($superAdmin)->get('/departments?tenant=lanka-logistics');
 
         $response->assertStatus(200);
         $this->assertEquals($tenant->id, session('tenant_id'));
@@ -79,18 +85,23 @@ final class TenantIsolationTest extends TestCase
             'is_active' => false,
         ]);
 
-        $response = $this->withHeaders([
+        $superAdmin = User::factory()->create(['is_super_admin' => true]);
+
+        $response = $this->actingAs($superAdmin)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->get('/departments');
 
         $response->assertStatus(403);
     }
 
-    public function test_returns_404_when_required_tenant_is_missing(): void
+    public function test_redirects_superadmin_when_required_tenant_is_missing_and_blocks_guest(): void
     {
-        $response = $this->get('/departments');
+        $guestResponse = $this->get('/departments');
+        $guestResponse->assertRedirect('/login');
 
-        $response->assertStatus(404);
+        $superAdmin = User::factory()->create(['is_super_admin' => true]);
+        $saResponse = $this->actingAs($superAdmin)->get('/departments');
+        $saResponse->assertRedirect('/admin/dashboard');
     }
 
     public function test_tenant_data_isolation_prevents_cross_tenant_data_leakage(): void

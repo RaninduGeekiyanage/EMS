@@ -315,6 +315,9 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                         <div className="relative flex-1 md:w-64">
                             <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
                             <input
+                                id="work-calendar-search"
+                                name="work_calendar_search"
+                                aria-label="Search holidays by name or date"
                                 type="text"
                                 placeholder="Search by name, date..."
                                 value={searchQuery}

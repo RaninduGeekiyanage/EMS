@@ -10,7 +10,12 @@ final class StoreRegularizationRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return (bool) $this->user()?->canAny([
+            'attendance.regularize_own',
+            'attendance.hod_approve_regularization',
+            'attendance.hr_confirm_regularization',
+            'hr.bypass_all',
+        ]);
     }
 
     /**

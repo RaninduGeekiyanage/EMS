@@ -13,6 +13,7 @@ use App\Models\LeaveEntitlement;
 use App\Models\LeaveRequest;
 use App\Models\LeaveType;
 use App\Models\PublicHoliday;
+use App\Models\Tenant;
 use App\Models\User;
 use Carbon\Carbon;
 use Carbon\CarbonInterface;
@@ -426,11 +427,14 @@ final class LeaveService
     }
 
     /**
-     * Calculate remaining short leaves for an employee in a given calendar month (max 2 per month).
+     * Calculate remaining short leaves for an employee in a given calendar month.
      */
     public function getRemainingMonthlyShortLeaves(string $employeeId, string $tenantId, CarbonInterface|string|null $date = null): int
     {
         $d = $date ? Carbon::parse($date) : Carbon::today();
+        $tenant = Tenant::find($tenantId);
+        $monthlyQuota = max(1, (int) ($tenant?->getSetting('short_leave_monthly_quota', 2) ?? 2));
+
         $usedCount = LeaveRequest::where('tenant_id', $tenantId)
             ->where('employee_id', $employeeId)
             ->where('is_short_leave', true)
@@ -439,7 +443,7 @@ final class LeaveService
             ->whereIn('status', ['pending', 'approved'])
             ->count();
 
-        return max(0, 2 - $usedCount);
+        return max(0, $monthlyQuota - $usedCount);
     }
 
     /**
@@ -562,19 +566,21 @@ final class LeaveService
             }
 
             $shortLeaveDurationMinutes = (int) $timeFrom->diffInMinutes($timeTo);
+            $tenantModel = Tenant::find($tenantId);
+            $maxShortMinutes = max(15, (int) ($tenantModel?->getSetting('short_leave_max_minutes', 120) ?? 120));
+            $monthlyQuota = max(1, (int) ($tenantModel?->getSetting('short_leave_monthly_quota', 2) ?? 2));
 
-            // Industry standard: Max 120 minutes (2 hours) per short leave
-            if ($shortLeaveDurationMinutes > 120) {
+            if ($shortLeaveDurationMinutes > $maxShortMinutes) {
                 throw ValidationException::withMessages([
-                    'short_leave_to' => ["Short leave duration cannot exceed 120 minutes (2 hours). Requested: {$shortLeaveDurationMinutes} minutes."],
+                    'short_leave_to' => ["Short leave duration cannot exceed {$maxShortMinutes} minutes. Requested: {$shortLeaveDurationMinutes} minutes."],
                 ]);
             }
 
-            // Monthly quota: Max 2 short leaves per calendar month
+            // Monthly quota from tenant_settings (default 2 per calendar month)
             $remainingShortLeaves = $this->getRemainingMonthlyShortLeaves($employee->id, $tenantId, $startDate);
             if ($remainingShortLeaves <= 0) {
                 throw ValidationException::withMessages([
-                    'is_short_leave' => ['Monthly short leave quota exceeded. Employees are permitted a maximum of 2 short leaves per calendar month.'],
+                    'is_short_leave' => ["Monthly short leave quota exceeded. Employees are permitted a maximum of {$monthlyQuota} short leaves per calendar month."],
                 ]);
             }
 
@@ -661,14 +667,18 @@ final class LeaveService
                 ->with('employee')
                 ->first();
 
-            if ($departmentHead && $departmentHead->employee?->email) {
-                $hodUser = User::where('email', $departmentHead->employee->email)
-                    ->where(function ($q) use ($tenantId): void {
-                        $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id');
-                    })
-                    ->first();
+            if ($departmentHead && $departmentHead->employee) {
+                $hodEmployee = $departmentHead->employee;
+                $hodUser = User::where(function ($q) use ($hodEmployee): void {
+                    $q->where('employee_id', $hodEmployee->id);
+                    if (! empty($hodEmployee->email)) {
+                        $q->orWhere('email', $hodEmployee->email);
+                    }
+                })->where(function ($q) use ($tenantId): void {
+                    $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id');
+                })->first();
 
-                if ($hodUser && ($hodUser->can('leave.hod_approve') || $hodUser->hasRole(['Supervisor', 'Company Admin', 'Company Owner', 'Super Admin']))) {
+                if ($hodUser && ($hodUser->isSuperAdmin() || $hodUser->isCompanyOwner() || $hodUser->hasRole('Company Admin') || $hodUser->can('leave.approve'))) {
                     $initialStage = LeaveRequest::STAGE_PENDING_HOD;
                     $hodId = $hodUser->id;
                 }
@@ -764,6 +774,28 @@ final class LeaveService
             throw ValidationException::withMessages([
                 'status' => ['Only pending leave requests can be approved.'],
             ]);
+        }
+
+        // Strict policy enforcement: Short leave monthly quota cannot be exceeded at approval time either
+        if ($request->is_short_leave) {
+            $startDate = Carbon::parse($request->start_date);
+            $tenantModel = Tenant::find($request->tenant_id);
+            $monthlyQuota = max(1, (int) ($tenantModel?->getSetting('short_leave_monthly_quota', 2) ?? 2));
+
+            $approvedThisMonth = LeaveRequest::where('tenant_id', $request->tenant_id)
+                ->where('employee_id', $request->employee_id)
+                ->where('is_short_leave', true)
+                ->where('status', 'approved')
+                ->where('id', '!=', $request->id)
+                ->whereYear('start_date', $startDate->year)
+                ->whereMonth('start_date', $startDate->month)
+                ->count();
+
+            if ($approvedThisMonth >= $monthlyQuota) {
+                throw ValidationException::withMessages([
+                    'is_short_leave' => ["Monthly short leave quota ({$monthlyQuota}) has already been exhausted for this month. Cannot approve; this must be treated as Late / Half-Day / No-Pay."],
+                ]);
+            }
         }
 
         return DB::transaction(function () use ($request, $approver, $isDirectBypass): LeaveRequest {
@@ -965,23 +997,12 @@ final class LeaveService
             if ($existing) {
                 $existing->late_minutes = max(0, (int) ($existing->late_minutes ?? 0) - $shortLeaveMinutes);
                 $existing->early_departure_minutes = max(0, (int) ($existing->early_departure_minutes ?? 0) - $shortLeaveMinutes);
+                if ($existing->status === 'half_day' && ((float) $existing->worked_hours + round($shortLeaveMinutes / 60.0, 2)) >= 6.0) {
+                    $existing->status = 'present';
+                    $existing->is_paid = true;
+                }
                 $existing->calculation_breakdown = $breakdown;
                 $existing->save();
-            } else {
-                AttendanceDaily::create([
-                    'tenant_id' => $request->tenant_id,
-                    'employee_id' => $request->employee_id,
-                    'attendance_date' => $dateStr,
-                    'status' => 'present',
-                    'worked_hours' => 0.00,
-                    'regular_hours' => 0.00,
-                    'late_minutes' => 0,
-                    'early_departure_minutes' => 0,
-                    'ot_hours' => 0.00,
-                    'double_ot_hours' => 0.00,
-                    'is_manual' => false,
-                    'calculation_breakdown' => $breakdown,
-                ]);
             }
 
             return;
@@ -1024,17 +1045,24 @@ final class LeaveService
                 ->whereDate('attendance_date', $dateStr)
                 ->first();
 
+            $hasRealPunches = $existing !== null
+                && ($existing->check_in !== null || $existing->check_out !== null || (float) $existing->worked_hours > 0.0);
+
+            $existingBreakdown = is_array($existing?->calculation_breakdown) ? $existing->calculation_breakdown : [];
             $data = [
                 'tenant_id' => $request->tenant_id,
                 'status' => $status,
-                'worked_hours' => $request->is_half_day ? 4.00 : 0.00,
-                'regular_hours' => $request->is_half_day ? 4.00 : 0.00,
+                'is_paid' => (bool) ($request->leaveType?->is_paid ?? true),
+                'worked_hours' => ($request->is_half_day && $hasRealPunches) ? (float) $existing->worked_hours : ($request->is_half_day ? 4.00 : 0.00),
+                'regular_hours' => ($request->is_half_day && $hasRealPunches)
+                    ? max((float) $existing->regular_hours, min(8.00, (float) $existing->worked_hours + 4.00))
+                    : ($request->is_half_day ? 4.00 : 0.00),
                 'late_minutes' => 0,
                 'early_departure_minutes' => 0,
-                'ot_hours' => 0.00,
-                'double_ot_hours' => 0.00,
+                'ot_hours' => ($request->is_half_day && $hasRealPunches) ? (float) $existing->ot_hours : 0.00,
+                'double_ot_hours' => ($request->is_half_day && $hasRealPunches) ? (float) $existing->double_ot_hours : 0.00,
                 'is_manual' => false,
-                'calculation_breakdown' => [
+                'calculation_breakdown' => array_merge($existingBreakdown, [
                     'leave_type' => $request->leaveType?->name,
                     'leave_type_code' => $request->leaveType?->code,
                     'leave_request_id' => $request->id,
@@ -1042,7 +1070,7 @@ final class LeaveService
                     'is_half_day' => (bool) $request->is_half_day,
                     'half_day_type' => $request->half_day_type,
                     'notes' => "Approved {$request->leaveType?->name}",
-                ],
+                ]),
             ];
 
             if ($existing) {

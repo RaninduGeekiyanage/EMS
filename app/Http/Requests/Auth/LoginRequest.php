@@ -51,27 +51,67 @@ final class LoginRequest extends FormRequest
         $password = (string) $this->input('password');
 
         if (empty($rawInput)) {
+            $errorField = $this->has('login') ? 'login' : 'email';
             throw ValidationException::withMessages([
-                'email' => 'Please enter your email, Employee ID, or username.',
+                $errorField => 'Please enter your email, Employee ID, or username.',
             ]);
+        }
+
+        // Scope lookup by explicit tenant slug/host when provided to prevent cross-tenant emp_no collisions
+        $scopedTenantId = null;
+        $tenantIdentifier = $this->input('tenant') ?? $this->input('tenant_slug');
+        if (! empty($tenantIdentifier)) {
+            $scopedTenantId = \App\Models\Tenant::where('slug', $tenantIdentifier)
+                ->orWhere('id', $tenantIdentifier)
+                ->value('id');
+        } else {
+            $hostParts = explode('.', $this->getHost());
+            if (count($hostParts) >= 2) {
+                $subdomain = strtolower($hostParts[0]);
+                if (! in_array($subdomain, ['www', 'admin', 'api', 'localhost', '127'], true)) {
+                    $scopedTenantId = \App\Models\Tenant::where('slug', $subdomain)->value('id');
+                }
+            }
         }
 
         // Clean numeric candidate (e.g. EMP1001 or EMP-1001 -> 1001)
         $empNoCandidate = preg_replace('/^EMP-?/i', '', $rawInput);
 
-        $user = User::where(function ($query) use ($rawInput, $empNoCandidate): void {
-            $query->where('email', $rawInput)
-                ->orWhere('username', $rawInput)
-                ->orWhere('phone', $rawInput);
+        // 1. Exact email / username / phone match (globally or within scoped tenant)
+        $user = User::query()
+            ->when($scopedTenantId, fn ($q) => $q->where(function ($sub) use ($scopedTenantId): void {
+                $sub->where('tenant_id', $scopedTenantId)->orWhere('is_super_admin', true);
+            }))
+            ->where(function ($query) use ($rawInput): void {
+                $query->where('email', $rawInput)
+                    ->orWhere('username', $rawInput)
+                    ->orWhere('phone', $rawInput);
+            })
+            ->first();
 
-            if (! empty($empNoCandidate)) {
-                $query->orWhereHas('employee', function ($empQuery) use ($empNoCandidate, $rawInput): void {
-                    $empQuery->where('emp_no', $empNoCandidate)
-                        ->orWhere('emp_no', $rawInput)
-                        ->orWhere('phone', $rawInput);
-                });
+        // 2. Fallback to employee number / phone match
+        if (! $user && ! empty($empNoCandidate)) {
+            $candidates = User::query()
+                ->when($scopedTenantId, fn ($q) => $q->where('tenant_id', $scopedTenantId))
+                ->whereHas('employee', function ($empQuery) use ($empNoCandidate, $rawInput, $scopedTenantId): void {
+                    $empQuery->when($scopedTenantId, fn ($q) => $q->where('tenant_id', $scopedTenantId))
+                        ->where(function ($sub) use ($empNoCandidate, $rawInput): void {
+                            $sub->where('emp_no', $empNoCandidate)
+                                ->orWhere('emp_no', $rawInput)
+                                ->orWhere('phone', $rawInput);
+                        });
+                })
+                ->get();
+
+            if ($candidates->count() > 1) {
+                $errorField = $this->has('login') ? 'login' : 'email';
+                throw ValidationException::withMessages([
+                    $errorField => 'Multiple company accounts match this Employee ID. Please sign in using your email or company domain.',
+                ]);
             }
-        })->first();
+
+            $user = $candidates->first();
+        }
 
         if (! $user || ! Hash::check($password, $user->password)) {
             RateLimiter::hit($this->throttleKey());

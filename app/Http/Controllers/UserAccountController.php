@@ -26,6 +26,12 @@ final class UserAccountController extends Controller
      */
     public function index(Request $request): Response
     {
+        /** @var User|null $currentUser */
+        $currentUser = Auth::user();
+        if ($currentUser === null || (! $currentUser->isSuperAdmin() && ! $currentUser->isCompanyOwner() && ! $currentUser->hasRole('Company Admin') && ! $currentUser->canAny(['user.view', 'user.manage']))) {
+            abort(403, 'Unauthorized to view user accounts.');
+        }
+
         /** @var Tenant $tenant */
         $tenant = app('current_tenant');
 
@@ -246,8 +252,12 @@ final class UserAccountController extends Controller
         /** @var Tenant $tenant */
         $tenant = app('current_tenant');
 
-        /** @var User $currentUser */
+        /** @var User|null $currentUser */
         $currentUser = Auth::user();
+
+        if ($currentUser === null || (! $currentUser->isSuperAdmin() && ! $currentUser->isCompanyOwner() && ! $currentUser->hasRole('Company Admin') && ! $currentUser->can('user.manage'))) {
+            abort(403, 'Unauthorized to delete user accounts.');
+        }
 
         if ($user->tenant_id !== $tenant->id && ! ($currentUser !== null && $currentUser->isSuperAdmin())) {
             abort(403, 'Unauthorized access to user from another company.');

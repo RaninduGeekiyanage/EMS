@@ -13,7 +13,7 @@ final class StoreEmployeeRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() === null || $this->user()->can('employee.create');
+        return (bool) $this->user()?->can('employee.create');
     }
 
     /**

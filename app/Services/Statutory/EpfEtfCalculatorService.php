@@ -50,7 +50,8 @@ final class EpfEtfCalculatorService
         ?Tenant $tenant = null,
         ?float $employeeRateOverride = null,
         ?float $employerEpfRateOverride = null,
-        ?float $etfRateOverride = null
+        ?float $etfRateOverride = null,
+        ?float $etfEligibleEarnings = null
     ): array {
         // Resolve tenant level toggle if tenant provided and not explicitly passed
         if ($tenant !== null && func_num_args() < 3) {
@@ -71,12 +72,13 @@ final class EpfEtfCalculatorService
 
         $epfEligibleEarnings = max(0.00, round($epfEligibleEarnings, 2));
         $grossPay = max(0.00, round($grossPay, 2));
+        $etfBase = max(0.00, round($etfEligibleEarnings ?? $grossPay, 2));
 
         if (! $isEligible || $epfEligibleEarnings <= 0.00) {
             $etfAmount = 0.00;
             // If EPF is disabled or not eligible, ETF is also waived in standard payroll setups
-            if ($isEligible && $grossPay > 0.00 && $epfEligibleEarnings <= 0.00) {
-                $etfAmount = round($grossPay * ($etfRate / 100.0), 2);
+            if ($isEligible && $etfBase > 0.00 && $epfEligibleEarnings <= 0.00) {
+                $etfAmount = round($etfBase * ($etfRate / 100.0), 2);
             }
 
             return [
@@ -99,7 +101,7 @@ final class EpfEtfCalculatorService
         $epfEmployer = round($epfEligibleEarnings * ($employerEpfRate / 100.0), 2);
         $totalEpf = round($epfEmployee + $epfEmployer, 2);
 
-        $etfEmployer = round($grossPay * ($etfRate / 100.0), 2);
+        $etfEmployer = round($etfBase * ($etfRate / 100.0), 2);
         $totalStatutory = round($totalEpf + $etfEmployer, 2);
 
         return [

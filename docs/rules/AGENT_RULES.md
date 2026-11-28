@@ -32,7 +32,7 @@
 ## Rule 3: Database Rules
 
 1. **Every table MUST have `tenant_id`** (foreign key to `tenants.id`) — no exceptions
-2. **Primary keys are ULIDs** — never auto-increment integers
+2. **Primary keys are ULIDs** — never auto-increment integers (documented exception: `users.id` and its Breeze/Spatie auth/team pivot FK references intentionally remain `bigint unsigned` auto-increment).
 3. **Always use Eloquent** — no raw SQL queries
 4. **Parameterized queries only** — never string-interpolate user input into queries
 5. **Soft delete employees** — never hard-delete employee records

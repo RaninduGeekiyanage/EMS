@@ -13,8 +13,10 @@ use App\Services\AttendanceRegularizationService;
 use Carbon\Carbon;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
+use Symfony\Component\HttpFoundation\StreamedResponse;
 
 final class AttendanceRegularizationController extends Controller
 {
@@ -129,9 +131,9 @@ final class AttendanceRegularizationController extends Controller
             }
         }
 
-        // Handle attachment file upload
+        // Handle attachment file upload securely on private local disk
         if ($request->hasFile('attachment')) {
-            $path = $request->file('attachment')->store('regularizations', 'public');
+            $path = $request->file('attachment')->store('regularizations', 'local');
             $validated['attachment_path'] = $path;
         }
 
@@ -185,5 +187,33 @@ final class AttendanceRegularizationController extends Controller
             : 'Regularization request rejected by HR.';
 
         return redirect()->back()->with('success', $msg);
+    }
+
+    /**
+     * Stream supporting attachment safely from private storage.
+     */
+    public function downloadAttachment(Request $request, AttendanceRegularizationRequest $regularization): StreamedResponse
+    {
+        $tenantId = session('tenant_id') ?? (app()->bound('current_tenant_id') ? app('current_tenant_id') : null);
+        if ($tenantId !== null && $regularization->tenant_id !== $tenantId) {
+            abort(403, 'Unauthorized tenant access.');
+        }
+
+        $user = $request->user();
+        $isPrivileged = $user->isSuperAdmin()
+            || $user->isCompanyOwner()
+            || $user->canAny(['attendance.hr_confirm_regularization', 'attendance.hod_approve_regularization', 'hr.bypass_all', 'attendance.view']);
+        $isOwner = $user->employee_id !== null && $user->employee_id === $regularization->employee_id;
+
+        if (! $isPrivileged && ! $isOwner) {
+            abort(403, 'Unauthorized to download this attachment.');
+        }
+
+        $path = $regularization->attachment_path;
+        if (empty($path) || ! Storage::disk('local')->exists($path)) {
+            abort(404, 'Attachment not found.');
+        }
+
+        return Storage::disk('local')->download($path);
     }
 }

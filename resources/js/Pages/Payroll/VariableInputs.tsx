@@ -292,6 +292,9 @@ export default function VariableInputs({
                             Select Payroll Cycle:
                         </div>
                         <select
+                            id="variable-inputs-month"
+                            name="month"
+                            aria-label="Payroll Cycle Month"
                             value={selectedMonth}
                             onChange={(e) => handlePeriodChange(selectedYear, parseInt(e.target.value, 10))}
                             className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-900 dark:text-white"
@@ -303,6 +306,9 @@ export default function VariableInputs({
                             ))}
                         </select>
                         <select
+                            id="variable-inputs-year"
+                            name="year"
+                            aria-label="Payroll Cycle Year"
                             value={selectedYear}
                             onChange={(e) => handlePeriodChange(parseInt(e.target.value, 10), selectedMonth)}
                             className="px-3 py-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-800 text-xs font-semibold text-slate-900 dark:text-white"
@@ -386,6 +392,9 @@ export default function VariableInputs({
                         <div className="relative flex-1 w-full sm:max-w-xs">
                             <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                             <input
+                                id="variable-inputs-search"
+                                name="search"
+                                aria-label="Search variable adjustments by staff name, employee number, or title"
                                 type="text"
                                 placeholder="Search by staff name, emp no, title..."
                                 value={searchQuery}

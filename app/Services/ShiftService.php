@@ -326,15 +326,16 @@ final class ShiftService
     ): array {
         $dateString = $date->toDateString();
 
-        // 1. Check for approved leave
+        // 1. Check for approved leave (excluding short leaves, which are intra-day waivers)
         $leave = $preloadedLeave ?? LeaveRequest::where('employee_id', $employee->id)
             ->where('status', 'approved')
+            ->where('is_short_leave', false)
             ->whereDate('start_date', '<=', $dateString)
             ->whereDate('end_date', '>=', $dateString)
             ->with('leaveType:id,name,code')
             ->first();
 
-        if ($leave !== null && ! $leave->is_half_day) {
+        if ($leave !== null && ! $leave->is_short_leave && ! $leave->is_half_day) {
             $leaveName = $leave->leaveType?->name ?? 'Approved Leave';
 
             return [
@@ -434,6 +435,58 @@ final class ShiftService
                 'holiday' => $holiday,
                 'source' => 'assignment',
             ];
+        }
+
+        // 4b. Tenant Default Weekly Pattern fallback (for fixed office schedules without monthly roster)
+        $tenantModel = $employee->tenant_id ? \App\Models\Tenant::find($employee->tenant_id) : null;
+        $defaultWeeklyPatternId = $tenantModel?->getSetting('default_weekly_pattern_id');
+        if (! empty($defaultWeeklyPatternId)) {
+            $weeklyPattern = \App\Models\RosterPattern::where('id', $defaultWeeklyPatternId)
+                ->where('pattern_type', 'weekly')
+                ->where('is_active', true)
+                ->first();
+
+            if ($weeklyPattern && is_array($weeklyPattern->pattern_data)) {
+                $dayIndex = (int) $date->dayOfWeekIso - 1;
+                $dayConfig = collect($weeklyPattern->pattern_data)->first(function ($item, $key) use ($dayIndex) {
+                    return isset($item['day']) ? (int) $item['day'] === $dayIndex : (int) $key === $dayIndex;
+                });
+
+                if (! $dayConfig || ! empty($dayConfig['is_rest_day']) || empty($dayConfig['shift_id'])) {
+                    return [
+                        'schedule_type' => 'rest_day',
+                        'is_off' => true,
+                        'label' => 'Rest Day (Weekly Pattern)',
+                        'shift' => null,
+                        'shift_times' => null,
+                        'roster_entry' => null,
+                        'leave' => $leave,
+                        'holiday' => $holiday,
+                        'source' => 'weekly_pattern',
+                    ];
+                }
+
+                $patternShift = Shift::find($dayConfig['shift_id']);
+                if ($patternShift !== null) {
+                    $start = substr($patternShift->start_time, 0, 5);
+                    $end = substr($patternShift->end_time, 0, 5);
+                    $label = $leave !== null
+                        ? "Half-Day Leave ({$leave->leaveType?->name}) / {$patternShift->name}"
+                        : $patternShift->name;
+
+                    return [
+                        'schedule_type' => $leave !== null ? 'half_day' : 'shift',
+                        'is_off' => false,
+                        'label' => $label,
+                        'shift' => $patternShift,
+                        'shift_times' => "{$start} - {$end}",
+                        'roster_entry' => null,
+                        'leave' => $leave,
+                        'holiday' => $holiday,
+                        'source' => 'weekly_pattern',
+                    ];
+                }
+            }
         }
 
         if ($leave !== null) {
@@ -596,38 +649,129 @@ final class ShiftService
      *
      * @return array<int, PublicHoliday>
      */
-    public function seedSriLankanHolidays(int $year): array
+    public function seedSriLankanHolidays(int $year, ?string $tenantId = null): array
     {
-        $defaults = [
-            ['date' => "{$year}-01-14", 'name' => 'Tamil Thai Pongal Day', 'type' => 'statutory'],
-            ['date' => "{$year}-01-25", 'name' => 'Duruthu Full Moon Poya Day', 'type' => 'poya'],
+        $goodFriday = $this->calculateGoodFridayDate($year);
+
+        $lunarByYear = [
+            2024 => [
+                ['date' => '2024-01-15', 'name' => 'Tamil Thai Pongal Day', 'type' => 'statutory'],
+                ['date' => '2024-01-25', 'name' => 'Duruthu Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-02-23', 'name' => 'Navam Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-03-08', 'name' => 'Mahasivarathri Day', 'type' => 'mercantile'],
+                ['date' => '2024-03-24', 'name' => 'Medin Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-04-11', 'name' => 'Id Ul-Fitr (Ramazan Festival)', 'type' => 'mercantile'],
+                ['date' => '2024-04-23', 'name' => 'Bak Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-05-23', 'name' => 'Vesak Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-05-24', 'name' => 'Day Following Vesak Full Moon Poya Day', 'type' => 'statutory'],
+                ['date' => '2024-06-21', 'name' => 'Poson Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-07-20', 'name' => 'Esala Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-08-19', 'name' => 'Nikini Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-09-17', 'name' => 'Binara Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-10-17', 'name' => 'Vap Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-11-15', 'name' => 'Il Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2024-12-14', 'name' => 'Unduvap Full Moon Poya Day', 'type' => 'poya'],
+            ],
+            2025 => [
+                ['date' => '2025-01-13', 'name' => 'Duruthu Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-01-14', 'name' => 'Tamil Thai Pongal Day', 'type' => 'statutory'],
+                ['date' => '2025-02-12', 'name' => 'Navam Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-02-26', 'name' => 'Mahasivarathri Day', 'type' => 'mercantile'],
+                ['date' => '2025-03-13', 'name' => 'Medin Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-03-31', 'name' => 'Id Ul-Fitr (Ramazan Festival)', 'type' => 'mercantile'],
+                ['date' => '2025-04-12', 'name' => 'Bak Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-05-12', 'name' => 'Vesak Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-05-13', 'name' => 'Day Following Vesak Full Moon Poya Day', 'type' => 'statutory'],
+                ['date' => '2025-06-10', 'name' => 'Poson Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-07-10', 'name' => 'Esala Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-08-08', 'name' => 'Nikini Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-09-07', 'name' => 'Binara Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-10-06', 'name' => 'Vap Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-10-20', 'name' => 'Deepavali Festival Day', 'type' => 'mercantile'],
+                ['date' => '2025-11-05', 'name' => 'Il Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2025-12-04', 'name' => 'Unduvap Full Moon Poya Day', 'type' => 'poya'],
+            ],
+            2026 => [
+                ['date' => '2026-01-03', 'name' => 'Duruthu Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-01-15', 'name' => 'Tamil Thai Pongal Day', 'type' => 'statutory'],
+                ['date' => '2026-02-01', 'name' => 'Navam Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-02-15', 'name' => 'Mahasivarathri Day', 'type' => 'mercantile'],
+                ['date' => '2026-03-02', 'name' => 'Medin Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-03-21', 'name' => 'Id Ul-Fitr (Ramazan Festival)', 'type' => 'mercantile'],
+                ['date' => '2026-04-01', 'name' => 'Bak Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-05-01', 'name' => 'Vesak Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-05-02', 'name' => 'Day Following Vesak Full Moon Poya Day', 'type' => 'statutory'],
+                ['date' => '2026-05-28', 'name' => 'Id Ul-Alha (Hadji Festival Day)', 'type' => 'mercantile'],
+                ['date' => '2026-05-30', 'name' => 'Adhi Poson Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-06-29', 'name' => 'Poson Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-07-29', 'name' => 'Esala Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-08-26', 'name' => "Milad-Un-Nabi (Holy Prophet's Birthday)", 'type' => 'statutory'],
+                ['date' => '2026-08-27', 'name' => 'Nikini Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-09-26', 'name' => 'Binara Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-10-25', 'name' => 'Vap Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-11-08', 'name' => 'Deepavali Festival Day', 'type' => 'mercantile'],
+                ['date' => '2026-11-24', 'name' => 'Il Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2026-12-23', 'name' => 'Unduvap Full Moon Poya Day', 'type' => 'poya'],
+            ],
+            2027 => [
+                ['date' => '2027-01-14', 'name' => 'Tamil Thai Pongal Day', 'type' => 'statutory'],
+                ['date' => '2027-01-22', 'name' => 'Duruthu Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-02-20', 'name' => 'Navam Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-03-06', 'name' => 'Mahasivarathri Day', 'type' => 'mercantile'],
+                ['date' => '2027-03-10', 'name' => 'Id Ul-Fitr (Ramazan Festival)', 'type' => 'mercantile'],
+                ['date' => '2027-03-22', 'name' => 'Medin Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-04-20', 'name' => 'Bak Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-05-20', 'name' => 'Vesak Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-05-21', 'name' => 'Day Following Vesak Full Moon Poya Day', 'type' => 'statutory'],
+                ['date' => '2027-06-18', 'name' => 'Poson Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-07-18', 'name' => 'Esala Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-08-17', 'name' => 'Nikini Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-09-15', 'name' => 'Binara Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-10-15', 'name' => 'Vap Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-10-29', 'name' => 'Deepavali Festival Day', 'type' => 'mercantile'],
+                ['date' => '2027-11-13', 'name' => 'Il Full Moon Poya Day', 'type' => 'poya'],
+                ['date' => '2027-12-13', 'name' => 'Unduvap Full Moon Poya Day', 'type' => 'poya'],
+            ],
+        ];
+
+        $fixedHolidays = [
             ['date' => "{$year}-02-04", 'name' => 'National Independence Day', 'type' => 'statutory'],
-            ['date' => "{$year}-02-23", 'name' => 'Navam Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-03-08", 'name' => 'Mahasivarathri Day', 'type' => 'mercantile'],
-            ['date' => "{$year}-03-24", 'name' => 'Medin Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-03-29", 'name' => 'Good Friday', 'type' => 'mercantile'],
-            ['date' => "{$year}-04-11", 'name' => 'Id Ul-Fitr (Ramazan Festival)', 'type' => 'mercantile'],
+            ['date' => $goodFriday, 'name' => 'Good Friday', 'type' => 'mercantile'],
             ['date' => "{$year}-04-13", 'name' => 'Day Prior to Sinhala & Tamil New Year', 'type' => 'statutory'],
             ['date' => "{$year}-04-14", 'name' => 'Sinhala & Tamil New Year Day', 'type' => 'statutory'],
-            ['date' => "{$year}-04-23", 'name' => 'Bak Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-05-01", 'name' => 'May Day (International Workers\' Day)', 'type' => 'statutory'],
-            ['date' => "{$year}-05-23", 'name' => 'Vesak Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-05-24", 'name' => 'Day Following Vesak Full Moon Poya Day', 'type' => 'statutory'],
-            ['date' => "{$year}-06-21", 'name' => 'Poson Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-07-20", 'name' => 'Esala Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-08-19", 'name' => 'Nikini Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-09-17", 'name' => 'Binara Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-10-17", 'name' => 'Vap Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-11-15", 'name' => 'Il Full Moon Poya Day', 'type' => 'poya'],
-            ['date' => "{$year}-12-14", 'name' => 'Unduvap Full Moon Poya Day', 'type' => 'poya'],
+            ['date' => "{$year}-05-01", 'name' => "May Day (International Workers' Day)", 'type' => 'statutory'],
             ['date' => "{$year}-12-25", 'name' => 'Christmas Day', 'type' => 'statutory'],
         ];
 
-        return DB::transaction(static function () use ($defaults): array {
+        $defaults = array_merge($fixedHolidays, $lunarByYear[$year] ?? [
+            ['date' => "{$year}-01-14", 'name' => 'Tamil Thai Pongal Day', 'type' => 'statutory'],
+        ]);
+
+        // Avoid duplicate same-date collisions (e.g. 2026-05-01 May Day & Vesak) by merging display names cleanly
+        $byDate = [];
+        foreach ($defaults as $item) {
+            $d = $item['date'];
+            if (isset($byDate[$d])) {
+                $byDate[$d]['name'] .= ' / '.$item['name'];
+            } else {
+                $byDate[$d] = $item;
+            }
+        }
+        ksort($byDate);
+
+        $tenantId = $tenantId
+            ?? session('tenant_id')
+            ?? (app()->has('current_tenant_id') ? app('current_tenant_id') : null)
+            ?? auth()->user()?->tenant_id;
+
+        return DB::transaction(static function () use ($byDate, $tenantId): array {
             $created = [];
-            foreach ($defaults as $item) {
+            foreach ($byDate as $item) {
                 $holiday = PublicHoliday::firstOrCreate(
-                    ['holiday_date' => $item['date']],
+                    array_filter([
+                        'tenant_id' => $tenantId,
+                        'holiday_date' => $item['date'],
+                    ], static fn ($v) => $v !== null),
                     [
                         'name' => $item['name'],
                         'type' => $item['type'],
@@ -639,5 +783,28 @@ final class ShiftService
 
             return $created;
         });
+    }
+
+    /**
+     * Compute exact Good Friday date (YYYY-MM-DD) for any Gregorian year.
+     */
+    private function calculateGoodFridayDate(int $year): string
+    {
+        $a = $year % 19;
+        $b = intdiv($year, 100);
+        $c = $year % 100;
+        $d = intdiv($b, 4);
+        $e = $b % 4;
+        $f = intdiv($b + 8, 25);
+        $g = intdiv($b - $f + 1, 3);
+        $h = (19 * $a + $b - $d - $g + 15) % 30;
+        $i = intdiv($c, 4);
+        $k = $c % 4;
+        $l = (32 + 2 * $e + 2 * $i - $h - $k) % 7;
+        $m = intdiv($a + 11 * $h + 22 * $l, 451);
+        $month = intdiv($h + $l - 7 * $m + 114, 31);
+        $day = (($h + $l - 7 * $m + 114) % 31) + 1;
+
+        return Carbon::createFromDate($year, $month, $day)->subDays(2)->toDateString();
     }
 }

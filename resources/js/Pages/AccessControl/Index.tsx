@@ -688,7 +688,7 @@ export default function TenantAccessControl({
                                         <div className="flex items-center gap-2">
                                             <Sliders className="w-4 h-4 text-slate-400" />
                                             <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-                                                Fine-Grained Permissions Matrix (44 Standard Capabilities)
+                                                Fine-Grained Permissions Matrix ({Object.values(groupedPermissions).reduce((sum, g) => sum + g.permissions.length, 0)} Standard Capabilities)
                                             </h4>
                                         </div>
 
@@ -944,7 +944,7 @@ export default function TenantAccessControl({
                                 const hasUser = dept.head?.user !== null && dept.head?.user !== undefined;
                                 const user = dept.head?.user;
                                 const isFullyAuth = Boolean(user?.is_fully_authorized);
-                                const isLoading = user && hodActionLoading === user.id;
+                                const isLoading = Boolean(user && hodActionLoading === user.id);
 
                                 return (
                                     <div

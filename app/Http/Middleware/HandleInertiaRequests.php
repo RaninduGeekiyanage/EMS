@@ -74,7 +74,6 @@ class HandleInertiaRequests extends Middleware
                 || $user->hasRole(['Company Admin', 'HR Manager', 'HR Executive']);
 
             $isHod = $isAdministrative
-                || $user->hasRole('Supervisor')
                 || $user->hasAnyPermission([
                     'attendance.hod_approve_regularization',
                     'attendance.hod_approve_ot',
@@ -96,11 +95,18 @@ class HandleInertiaRequests extends Middleware
 
             $canManage = $isAdministrative
                 || (! $user->hasRole('Staff') && $user->hasAnyPermission([
-                    'employee.view',
-                    'shift.view',
+                    'employee.create',
+                    'employee.update',
+                    'department.create',
+                    'department.update',
+                    'shift.create',
+                    'shift.update',
+                    'roster.create',
+                    'roster.update',
+                    'attendance.view',
                     'payroll.view',
                     'access-control.view',
-                    'company.view',
+                    'user.view',
                 ]));
         }
 

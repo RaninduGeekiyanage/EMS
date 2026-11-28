@@ -10,7 +10,7 @@ final class StoreShiftRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() === null || $this->user()->can('shift.create');
+        return (bool) $this->user()?->can('shift.create');
     }
 
     /**

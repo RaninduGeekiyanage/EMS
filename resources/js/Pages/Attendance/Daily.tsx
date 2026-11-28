@@ -78,6 +78,9 @@ interface AttendanceDailyRecord {
     early_departure_minutes: number;
     ot_hours: number;
     double_ot_hours: number;
+    approved_ot_hours?: number | null;
+    approved_double_ot_hours?: number | null;
+    ot_approval_status?: 'pending' | 'hod_approved' | 'hr_confirmed' | 'rejected' | string | null;
     status: 'present' | 'absent' | 'half_day' | 'leave' | 'holiday' | 'rest_day' | 'missing_punch' | 'in_progress' | 'scheduled';
     is_manual: boolean;
     manual_reason?: string | null;
@@ -1191,6 +1194,15 @@ export default function Daily({
                                                             <span className="px-1.5 py-0.2 rounded text-[10px] font-bold bg-purple-500/15 text-purple-300 border border-purple-500/20 font-mono">
                                                                 +{rec.double_ot_hours.toFixed(2)}h (2.0x)
                                                             </span>
+                                                        )}
+                                                        {rec.ot_approval_status === 'hr_confirmed' ? (
+                                                            <span className="text-[9px] font-semibold text-emerald-400">Approved</span>
+                                                        ) : rec.ot_approval_status === 'hod_approved' ? (
+                                                            <span className="text-[9px] font-semibold text-sky-400">HOD Approved</span>
+                                                        ) : rec.ot_approval_status === 'rejected' ? (
+                                                            <span className="text-[9px] font-semibold text-rose-400">OT Rejected</span>
+                                                        ) : (
+                                                            <span className="text-[9px] font-semibold text-amber-400" title="Pending OT approval in Exception Center">Pending Approval</span>
                                                         )}
                                                     </div>
                                                 )}

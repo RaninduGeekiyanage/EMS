@@ -14,7 +14,7 @@ final class ApplyLeaveRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->canAny(['leave.apply', 'leave.approve', 'leave.manage-types']);
     }
 
     /**

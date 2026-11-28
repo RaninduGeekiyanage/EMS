@@ -13,7 +13,7 @@ final class RejectLeaveRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->canAny(['leave.approve', 'hr.bypass_all']);
     }
 
     /**

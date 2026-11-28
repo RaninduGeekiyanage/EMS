@@ -231,8 +231,8 @@ export default function Dashboard({
     };
 
     return (
-        <AuthenticatedLayout header="Employee Self-Service (ESS)">
-            <Head title="My Portal Dashboard — EMS" />
+        <AuthenticatedLayout title="Employee Self-Service (ESS)">
+            <Head title="My Portal Dashboard" />
 
             <div className="space-y-6 max-w-7xl mx-auto pb-12">
                 {/* 1. Hero Identity Banner */}
@@ -561,9 +561,21 @@ export default function Dashboard({
                                                     <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800 text-slate-400">
                                                         Rest Day
                                                     </span>
+                                                ) : day.status === 'holiday' ? (
+                                                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                                                        Public Holiday
+                                                    </span>
+                                                ) : day.status === 'unscheduled' ? (
+                                                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-slate-800/80 text-slate-400 border border-slate-700/60">
+                                                        Unscheduled
+                                                    </span>
                                                 ) : day.leave_type_name ? (
                                                     <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-teal-500/10 text-teal-400 border border-teal-500/20">
                                                         {day.leave_type_name}
+                                                    </span>
+                                                ) : day.is_half_day ? (
+                                                    <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                                        Half Day
                                                     </span>
                                                 ) : day.is_late ? (
                                                     <span className="px-2 py-0.5 rounded text-[10px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20">

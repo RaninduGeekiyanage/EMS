@@ -234,6 +234,7 @@ final class AttendanceAnomalyController extends Controller
             'paid_waiver' => 'Paid Half-Day Waiver successfully granted with audit log.',
             'retro_leave' => 'Unapproved half day converted to retroactive leave and deducted from balance.',
             'no_pay' => 'Unpaid Half-Day confirmed for payroll deduction.',
+            'confirm_shift' => 'Detected shift confirmed and duty roster updated.',
         ];
 
         return redirect()->back()->with('success', $messages[$validated['mechanism']] ?? 'Anomaly successfully resolved.');

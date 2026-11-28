@@ -128,8 +128,9 @@ final class Shift extends Model
      */
     public function getOutWindow(\Carbon\CarbonInterface $date): array
     {
+        $shiftStart = \Carbon\Carbon::parse($date->toDateString() . ' ' . $this->start_time);
         $shiftEnd = \Carbon\Carbon::parse($date->toDateString() . ' ' . $this->end_time);
-        if ($this->is_night_shift || $shiftEnd->lt(\Carbon\Carbon::parse($date->toDateString() . ' ' . $this->start_time))) {
+        if ($this->is_night_shift || $shiftEnd->lte($shiftStart)) {
             $shiftEnd->addDay();
         }
 

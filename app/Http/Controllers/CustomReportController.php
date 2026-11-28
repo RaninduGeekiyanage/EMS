@@ -23,8 +23,12 @@ final class CustomReportController extends Controller
     public function index(Request $request): Response
     {
         $tenantId = session('tenant_id') ?? (app()->bound('current_tenant_id') ? app('current_tenant_id') : null);
+        $canViewSensitive = (bool) $request->user()?->can('employee.view-sensitive');
 
-        $defaultColumns = ['emp_no', 'full_name', 'department', 'designation', 'employment_category', 'payment_mode', 'basic_salary'];
+        $defaultColumns = ['emp_no', 'full_name', 'department', 'designation', 'employment_category', 'payment_mode'];
+        if ($canViewSensitive) {
+            $defaultColumns[] = 'basic_salary';
+        }
         $selectedColumns = $request->query('columns')
             ? (array) $request->query('columns')
             : $defaultColumns;
@@ -36,7 +40,7 @@ final class CustomReportController extends Controller
             'gender' => $request->query('gender'),
         ];
 
-        $reportData = $this->reportService->generateReport($tenantId, $selectedColumns, $filters);
+        $reportData = $this->reportService->generateReport((string) $tenantId, $selectedColumns, $filters, 500, $canViewSensitive);
 
         $departments = Department::where('tenant_id', $tenantId)
             ->where('is_active', true)
@@ -49,6 +53,7 @@ final class CustomReportController extends Controller
             'departments' => $departments,
             'report' => $reportData,
             'previewData' => $reportData,
+            'canViewSensitive' => $canViewSensitive,
         ]);
     }
 
@@ -58,11 +63,12 @@ final class CustomReportController extends Controller
     public function exportCsv(Request $request): SymfonyResponse
     {
         $tenantId = session('tenant_id') ?? (app()->bound('current_tenant_id') ? app('current_tenant_id') : null);
+        $canViewSensitive = (bool) $request->user()?->can('employee.view-sensitive');
 
         $columns = (array) $request->input('columns', ['emp_no', 'full_name', 'department', 'designation']);
         $filters = (array) $request->input('filters', []);
 
-        return $this->reportService->exportCsv($tenantId, $columns, $filters);
+        return $this->reportService->exportCsv((string) $tenantId, $columns, $filters, $canViewSensitive);
     }
 
     /**
@@ -71,11 +77,12 @@ final class CustomReportController extends Controller
     public function exportPdf(Request $request): SymfonyResponse
     {
         $tenantId = session('tenant_id') ?? (app()->bound('current_tenant_id') ? app('current_tenant_id') : null);
+        $canViewSensitive = (bool) $request->user()?->can('employee.view-sensitive');
 
         $columns = (array) $request->input('columns', ['emp_no', 'full_name', 'department', 'designation']);
         $filters = (array) $request->input('filters', []);
 
-        $pdf = $this->reportService->exportPdf($tenantId, $columns, $filters);
+        $pdf = $this->reportService->exportPdf((string) $tenantId, $columns, $filters, $canViewSensitive);
         $filename = 'HR-Custom-Report-' . date('Ymd-His') . '.pdf';
 
         return $pdf->download($filename);

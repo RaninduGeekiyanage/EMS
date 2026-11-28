@@ -106,14 +106,18 @@ final class AttendanceRegularizationService
                 ->with('employee')
                 ->first();
 
-            if ($departmentHead && $departmentHead->employee?->email) {
-                $hodUser = User::where('email', $departmentHead->employee->email)
-                    ->where(function ($q) use ($tenantId): void {
-                        $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id');
-                    })
-                    ->first();
+            if ($departmentHead && $departmentHead->employee) {
+                $hodEmployee = $departmentHead->employee;
+                $hodUser = User::where(function ($q) use ($hodEmployee): void {
+                    $q->where('employee_id', $hodEmployee->id);
+                    if (! empty($hodEmployee->email)) {
+                        $q->orWhere('email', $hodEmployee->email);
+                    }
+                })->where(function ($q) use ($tenantId): void {
+                    $q->where('tenant_id', $tenantId)->orWhereNull('tenant_id');
+                })->first();
 
-                if ($hodUser && ($hodUser->can('attendance.hod_approve_regularization') || $hodUser->hasRole(['Supervisor', 'Company Admin', 'Company Owner', 'Super Admin']))) {
+                if ($hodUser && ($hodUser->isSuperAdmin() || $hodUser->isCompanyOwner() || $hodUser->hasRole('Company Admin') || $hodUser->can('attendance.hod_approve_regularization'))) {
                     $initialStatus = AttendanceRegularizationRequest::STATUS_PENDING_HOD;
                 }
             }
@@ -454,6 +458,40 @@ final class AttendanceRegularizationService
                         'is_paid' => false,
                         'no_pay_confirmed_by' => $actor->name,
                         'no_pay_confirmed_at' => now()->toIso8601String(),
+                    ]),
+                ]);
+            } elseif ($mechanism === 'confirm_shift') {
+                $unscheduledAnomalies = array_filter(
+                    $daily->anomalies ?? [],
+                    fn ($a) => ($a['type'] ?? '') !== 'UNSCHEDULED_SHIFT'
+                );
+
+                if ($daily->shift_id) {
+                    \App\Models\RosterEntry::updateOrCreate(
+                        [
+                            'tenant_id' => $daily->tenant_id,
+                            'employee_id' => $daily->employee_id,
+                            'roster_date' => $date->toDateString(),
+                        ],
+                        [
+                            'shift_id' => $daily->shift_id,
+                            'schedule_type' => 'shift',
+                            'status' => 'published',
+                            'is_overridden' => true,
+                            'overridden_by' => $actor->id,
+                            'override_reason' => $params['justification'] ?? 'Confirmed unscheduled shift work',
+                        ]
+                    );
+                }
+
+                $daily->update([
+                    'is_manual' => true,
+                    'manual_reason' => sprintf('Confirmed detected shift by %s: %s', $actor->name, $params['justification'] ?? 'Shift swap confirmed'),
+                    'manual_edited_by' => $actor->id,
+                    'anomalies' => array_values($unscheduledAnomalies),
+                    'calculation_breakdown' => array_merge($daily->calculation_breakdown ?? [], [
+                        'shift_confirmed_by' => $actor->name,
+                        'shift_confirmed_at' => now()->toIso8601String(),
                     ]),
                 ]);
             }

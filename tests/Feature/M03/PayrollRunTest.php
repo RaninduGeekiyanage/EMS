@@ -105,7 +105,7 @@ final class PayrollRunTest extends TestCase
             'epf_no' => 'EPF-1001',
         ]);
 
-        // 2. Attendance log: 10 OT hours logged in January 2026
+        // 2. Attendance log: 10 approved OT hours logged in January 2026
         AttendanceDaily::create([
             'tenant_id' => $this->tenant->id,
             'employee_id' => $employee->id,
@@ -113,6 +113,8 @@ final class PayrollRunTest extends TestCase
             'worked_hours' => 12.00,
             'regular_hours' => 8.00,
             'ot_hours' => 4.00,
+            'approved_ot_hours' => 4.00,
+            'ot_approval_status' => 'hr_confirmed',
             'double_ot_hours' => 0.00,
             'status' => 'present',
         ]);
@@ -123,6 +125,8 @@ final class PayrollRunTest extends TestCase
             'worked_hours' => 14.00,
             'regular_hours' => 8.00,
             'ot_hours' => 6.00,
+            'approved_ot_hours' => 6.00,
+            'ot_approval_status' => 'hr_confirmed',
             'double_ot_hours' => 0.00,
             'status' => 'present',
         ]);
@@ -131,10 +135,10 @@ final class PayrollRunTest extends TestCase
         // Hourly rate = 100,000 / 200 = 500.00
         // OT pay = 500 * 1.5 * 10 = 7,500.00
         // Gross = 107,500.00
-        // EPF eligible = 100,000.00
+        // EPF/ETF eligible = 100,000.00 (excludes Overtime per SL statutory rules)
         // Employee EPF 8% = 8,000.00
         // Employer EPF 12% = 12,000.00
-        // Employer ETF 3% = 3,225.00 (3% on gross 107,500)
+        // Employer ETF 3% = 3,000.00 (3% on ETF-eligible 100,000)
         // APIT Tax: Projected annual = 107,500 * 12 = 1,290,000.
         // Slab 1 taxable (1,290,000 - 1,200,000) = 90,000 at 6% = 5,400 / 12 = 450.00
         // Net Pay = 107,500 - (8,000 + 450) = 99,050.00
@@ -153,7 +157,7 @@ final class PayrollRunTest extends TestCase
         $this->assertEquals(107500.00, (float) $run->total_gross);
         $this->assertEquals(8000.00, (float) $run->total_epf_employee);
         $this->assertEquals(12000.00, (float) $run->total_epf_employer);
-        $this->assertEquals(3225.00, (float) $run->total_etf);
+        $this->assertEquals(3000.00, (float) $run->total_etf);
         $this->assertEquals(450.00, (float) $run->total_apit);
         $this->assertEquals(99050.00, (float) $run->total_net);
 

@@ -641,6 +641,10 @@ export default function Anomalies({
                                             const isMissingOut = !!item.check_in && !item.check_out;
                                             const isMissingBoth = !item.check_in && !item.check_out && item.status === 'missing_punch';
                                             const isMissing = isMissingIn || isMissingOut || isMissingBoth || item.status === 'missing_punch';
+                                            const unscheduledShiftAnomaly = Array.isArray(item.anomalies)
+                                                ? item.anomalies.find((a) => a.type === 'UNSCHEDULED_SHIFT')
+                                                : undefined;
+                                            const isUnscheduledShift = Boolean(unscheduledShiftAnomaly);
 
                                             return (
                                                 <tr key={item.id} className="hover:bg-slate-50/50 dark:hover:bg-slate-800/30 transition">
@@ -682,6 +686,11 @@ export default function Anomalies({
                                                                     Missing Punch
                                                                 </span>
                                                             )}
+                                                            {isUnscheduledShift && (
+                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                                                                    {unscheduledShiftAnomaly?.label ?? 'Unscheduled Shift'}
+                                                                </span>
+                                                            )}
                                                             {item.late_minutes > 0 && (
                                                                 <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                                                     Late: {item.late_minutes}m
@@ -691,6 +700,19 @@ export default function Anomalies({
                                                     </td>
                                                     <td className="py-3 px-4 text-right">
                                                         <div className="flex items-center justify-end gap-2">
+                                                            {isUnscheduledShift && (
+                                                                <button
+                                                                    onClick={() => {
+                                                                        router.post(`/attendance/daily/${item.id}/resolve-anomaly`, {
+                                                                            mechanism: 'confirm_shift',
+                                                                            justification: `Confirmed detected shift (${unscheduledShiftAnomaly?.detected_shift_code ?? item.shift?.code ?? 'Detected'})`,
+                                                                        }, { preserveScroll: true });
+                                                                    }}
+                                                                    className="px-3 py-1.5 rounded-lg bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs transition shadow-sm"
+                                                                >
+                                                                    Confirm Shift
+                                                                </button>
+                                                            )}
                                                             {isUnapprovedHalfDay ? (
                                                                 <button
                                                                     onClick={() => handleOpenResolveHalfDay(item)}

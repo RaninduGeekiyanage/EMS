@@ -85,7 +85,7 @@ final class PayrollRunController extends Controller
             'payroll_cutoff_start_day' => (int) $tenant->getSetting('payroll_cutoff_start_day', 1),
             'payroll_cutoff_end_day' => (int) $tenant->getSetting('payroll_cutoff_end_day', 31),
             'payroll_cutoff_mode' => (string) $tenant->getSetting('payroll_cutoff_mode', 'calendar_month'),
-            'payroll_require_approved_ot' => (bool) $tenant->getSetting('payroll_require_approved_ot', false),
+            'payroll_require_approved_ot' => (bool) $tenant->getSetting('payroll_require_approved_ot', true),
         ];
 
         return Inertia::render('Payroll/Index', [
@@ -124,6 +124,18 @@ final class PayrollRunController extends Controller
             runByUser: $request->user(),
             isDryRun: true
         );
+
+        $periodStart = Carbon::createFromDate($year, $month, 1)->startOfMonth()->toDateString();
+        $periodEnd = Carbon::createFromDate($year, $month, 1)->endOfMonth()->toDateString();
+        $pendingOtQuery = \App\Models\AttendanceDaily::where('tenant_id', $tenant->id)
+            ->whereBetween('attendance_date', [$periodStart, $periodEnd])
+            ->where('ot_approval_status', 'pending')
+            ->where(function ($q): void {
+                $q->where('ot_hours', '>', 0)->orWhere('double_ot_hours', '>', 0);
+            });
+
+        $result['pending_ot_count'] = (clone $pendingOtQuery)->count();
+        $result['pending_ot_hours'] = round((float) (clone $pendingOtQuery)->sum('ot_hours') + (float) (clone $pendingOtQuery)->sum('double_ot_hours'), 2);
 
         return response()->json($result);
     }
@@ -366,10 +378,32 @@ final class PayrollRunController extends Controller
         }
 
         $label = $payrollRun->period_label;
-        $payrollRun->payrollEmployees()->delete();
-        $payrollRun->delete();
 
-        return redirect()->route('payroll.index')->with('success', "Payroll run for {$label} deleted.");
+        DB::transaction(function () use ($payrollRun, $tenant): void {
+            app(\App\Services\Payroll\StaffLoanService::class)->revertInstallmentsForRun($payrollRun);
+
+            $year = (int) $payrollRun->period_year;
+            $month = (int) $payrollRun->period_month;
+
+            $payrollRun->payrollEmployees()->delete();
+            $payrollRun->delete();
+
+            $otherRunExists = PayrollRun::where('tenant_id', $tenant->id)
+                ->where('period_year', $year)
+                ->where('period_month', $month)
+                ->exists();
+
+            if (! $otherRunExists) {
+                \App\Models\PayrollMonthlyAdjustment::query()
+                    ->where('tenant_id', $tenant->id)
+                    ->where('period_year', $year)
+                    ->where('period_month', $month)
+                    ->where('status', 'processed')
+                    ->update(['status' => 'approved']);
+            }
+        });
+
+        return redirect()->route('payroll.index')->with('success', "Payroll run for {$label} deleted and linked deductions reverted.");
     }
 
     /**

@@ -10,10 +10,10 @@ It manages employee attendance and payroll in compliance with Sri Lanka labor la
 
 ---
 
-## 🔴 Current Active Module: M01 — Organization & Employee Master
+## 🟢 Current Active Module: M04 Complete & Post-Audit Hardened → Ready for Phase H
 
-**Current Phase:** Setup & Foundation
-**Status:** 🔴 Not Started
+**Current Phase:** Post-Audit Security, Payroll, Attendance & ESS Stabilization Complete  
+**Status:** 🟢 Verified & Ready for Next Feature Development (`EPF C-Form`, `ETF R4`, `APIT T-10`, Bulk Onboarding)
 
 ---
 
@@ -25,7 +25,8 @@ Before writing a single line of code, read these files **in order**:
 2. **`docs/rules/AGENT_RULES.md`** — Non-negotiable rules. Read every session.
 3. **`docs/rules/READ_ORDER.md`** — What else to read depending on your task
 4. **`docs/tasks/MASTER_TASK_LIST.md`** — Check overall progress and active module
-5. **`docs/modules/M01-master/TASKS.md`** — Active module task list (mark tasks as you go)
+5. **`docs/audit/README.md`** — Full system audit baseline and recovery plan
+6. **`docs/modules/M04-enterprise-suite/TASKS.md`** — Latest completed enterprise suite specification
 
 ---
 
@@ -33,9 +34,13 @@ Before writing a single line of code, read these files **in order**:
 
 | Module | Code | Status | Active? |
 |--------|------|--------|---------|
-| Organization & Employee Master | M01 | 🔴 Not Started | ✅ YES |
-| Attendance Management System | M02 | 🔴 Not Started | — |
-| Payroll | M03 | 🔴 Not Started | — |
+| Core Foundation, Auth & Super Admin | M00 | 🟢 Complete & Hardened | — |
+| Enterprise Access Control & IAM | M00-AC | 🟢 Complete & Hardened | — |
+| Organization & Employee Master | M01 | 🟢 Complete & Hardened | — |
+| Attendance Management System | M02 | 🟢 Complete & Hardened | — |
+| Payroll & Statutory Compliance | M03 | 🟢 Complete & Hardened | — |
+| Enterprise Attendance, Leave, Loans & ESS | M04 | 🟢 Complete & Hardened | — |
+| Post-Audit Security & Readiness Roadmap | Phase A–F | 🟢 Complete & Verified | ✅ CURRENT |
 
 ---
 
@@ -112,8 +117,7 @@ Before writing a single line of code, read these files **in order**:
 
 ## Current Sprint Focus
 
-**Module:** M01 — Master
-**Phase:** 1 — Laravel Project Setup
-**First Task:** Create Laravel 11 project, install packages, configure Inertia.js
+**Baseline:** `M00`–`M04` + Post-Audit Security, Payroll, Calendar & ESS Hardening complete.  
+**Next Up (Phase H Candidates):** Sri Lankan Statutory Submission Exports (`EPF C-Form`, `ETF R4`, `APIT T-10`), Bulk Employee Import/Onboarding, Paysheet Multi-Bank Export Polish, and Background Payroll Queueing.
 
-*Update this section when switching phases or modules.*
+*Update this section when starting the next feature module.*

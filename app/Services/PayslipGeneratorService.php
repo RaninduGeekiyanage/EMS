@@ -88,7 +88,7 @@ final class PayslipGeneratorService
             'employee.designation:id,title',
             'employee.bankInfo',
             'employee.epfInfo',
-            'payrollRun',
+            'payrollRun.tenant',
         ]);
 
         $company = Company::query()
@@ -118,14 +118,16 @@ final class PayslipGeneratorService
             + (float) $payrollEmployee->apit_tax
             + (float) $payrollEmployee->other_deductions;
 
+        $fallbackCompanyName = $run?->tenant?->name ?? 'Company Profile Pending';
+
         return [
             'company' => [
-                'name' => $company?->name ?? 'Ceylon Manufacturing PLC',
-                'br_number' => $company?->br_number ?? 'PV-987654',
-                'epf_number' => $company?->epf_number ?? 'C-104928',
-                'address' => $company?->address ?? '100 Galle Road, Colombo 03, Sri Lanka',
-                'phone' => $company?->phone ?? '+94 11 234 5678',
-                'email' => $company?->email ?? 'hr@ceylonmfg.com',
+                'name' => $company?->name ?? $fallbackCompanyName,
+                'br_number' => $company?->br_number ?? 'N/A',
+                'epf_number' => $company?->epf_number ?? 'N/A',
+                'address' => $company?->address ?? 'Address Not Configured',
+                'phone' => $company?->phone ?? 'N/A',
+                'email' => $company?->email ?? 'N/A',
                 'logo_url' => $company?->logo_path ?? null,
             ],
             'run' => [

@@ -10,7 +10,10 @@ final class FreezeAttendancePeriodRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return (bool) $this->user()?->canAny([
+            'attendance.period_freeze',
+            'hr.bypass_all',
+        ]);
     }
 
     /**

@@ -124,9 +124,14 @@ final class AccessControlController extends Controller
                 $hodPermissions = [];
                 $isFullyAuthorized = false;
 
-                if ($employee && $employee->email) {
+                if ($employee !== null) {
                     $user = User::where('tenant_id', $tenant->id)
-                        ->where('email', $employee->email)
+                        ->where(function ($q) use ($employee): void {
+                            $q->where('employee_id', $employee->id);
+                            if (! empty($employee->email)) {
+                                $q->orWhere('email', $employee->email);
+                            }
+                        })
                         ->first();
 
                     if ($user !== null) {
@@ -212,6 +217,31 @@ final class AccessControlController extends Controller
         DB::transaction(function () use ($tenant, $user, $validated): void {
             if (function_exists('setPermissionsTeamId')) {
                 setPermissionsTeamId($tenant->id);
+            }
+
+            $revokedList = [];
+            if ($validated['action'] === 'revoke_all') {
+                $revokedList = self::HOD_PERMISSIONS;
+            } elseif ($validated['action'] === 'toggle' && ! (bool) ($validated['enabled'] ?? false)) {
+                $revokedList = [(string) $validated['permission']];
+            }
+
+            // If user holds Supervisor role and an inherited permission is being revoked,
+            // transition to Staff + explicit direct grants minus revoked rights so revokes truly apply.
+            $viaRoles = $user->getPermissionsViaRoles()->pluck('name')->toArray();
+            if ($revokedList !== [] && $user->hasRole('Supervisor') && array_intersect($revokedList, $viaRoles) !== []) {
+                $effective = $user->getAllPermissions()->pluck('name')->toArray();
+                $user->syncRoles(['Staff']);
+                $staffBaseline = $user->getPermissionsViaRoles()->pluck('name')->toArray();
+                $preservedDirect = array_values(array_diff(
+                    array_unique(array_merge($effective, $user->getDirectPermissions()->pluck('name')->toArray())),
+                    $revokedList,
+                    $staffBaseline
+                ));
+                $user->syncPermissions($preservedDirect);
+                app(PermissionRegistrar::class)->forgetCachedPermissions();
+
+                return;
             }
 
             $currentDirect = $user->getDirectPermissions()->pluck('name')->toArray();

@@ -52,7 +52,7 @@ final class CustomReportService
      * @param  array<int, string>  $columns
      * @return array{headers: array<string, string>, rows: array<int, array<string, mixed>>, total: int}
      */
-    public function generateReport(string $tenantId, array $columns, array $filters = [], int $limit = 500): array
+    public function generateReport(string $tenantId, array $columns, array $filters = [], int $limit = 500, bool $canViewSensitive = true): array
     {
         $query = Employee::query()
             ->where('tenant_id', $tenantId)
@@ -96,7 +96,9 @@ final class CustomReportService
                 $row[$col] = match ($col) {
                     'emp_no' => $emp->emp_no,
                     'full_name' => $emp->full_name,
-                    'nic' => $emp->nic,
+                    'nic' => $canViewSensitive
+                        ? $emp->nic
+                        : (empty($emp->nic) ? '—' : str_repeat('*', max(0, strlen((string) $emp->nic) - 4)).substr((string) $emp->nic, -4)),
                     'department' => $emp->department?->name ?? '—',
                     'designation' => $emp->designation?->title ?? '—',
                     'branch' => $emp->branch?->name ?? '—',
@@ -113,10 +115,14 @@ final class CustomReportService
                     'employment_type' => $this->formatValue($emp->employment_type),
                     'employment_status' => $this->formatValue($emp->employment_status),
                     'payment_mode' => $this->formatValue($emp->paymentInfo?->payment_mode),
-                    'basic_salary' => $emp->paymentInfo ? number_format((float) $emp->paymentInfo->basic_salary, 2) : '—',
-                    'epf_no' => $emp->epfInfo?->epf_no ?? '—',
+                    'basic_salary' => $canViewSensitive
+                        ? ($emp->paymentInfo ? number_format((float) $emp->paymentInfo->basic_salary, 2) : '—')
+                        : 'Restricted',
+                    'epf_no' => $canViewSensitive ? ($emp->epfInfo?->epf_no ?? '—') : 'Restricted',
                     'bank_name' => $emp->bankInfo?->bank_name ?? '—',
-                    'account_no' => $emp->bankInfo?->account_no ?? '—',
+                    'account_no' => $canViewSensitive
+                        ? ($emp->bankInfo?->account_no ?? '—')
+                        : (empty($emp->bankInfo?->account_no) ? '—' : str_repeat('*', max(0, strlen((string) $emp->bankInfo->account_no) - 4)).substr((string) $emp->bankInfo->account_no, -4)),
                     default => '—',
                 };
             }
@@ -133,9 +139,9 @@ final class CustomReportService
     /**
      * Stream CSV export with metadata header block.
      */
-    public function exportCsv(string $tenantId, array $columns, array $filters = []): StreamedResponse
+    public function exportCsv(string $tenantId, array $columns, array $filters = [], bool $canViewSensitive = true): StreamedResponse
     {
-        $reportData = $this->generateReport($tenantId, $columns, $filters, 2000);
+        $reportData = $this->generateReport($tenantId, $columns, $filters, 2000, $canViewSensitive);
         $filename = 'HR-Custom-Report-' . date('Ymd-His') . '.csv';
 
         $callback = function () use ($reportData) {
@@ -172,9 +178,9 @@ final class CustomReportService
     /**
      * Render PDF report (auto-landscape if columns > 6).
      */
-    public function exportPdf(string $tenantId, array $columns, array $filters = []): DomPdfWrapper
+    public function exportPdf(string $tenantId, array $columns, array $filters = [], bool $canViewSensitive = true): DomPdfWrapper
     {
-        $reportData = $this->generateReport($tenantId, $columns, $filters, 500);
+        $reportData = $this->generateReport($tenantId, $columns, $filters, 500, $canViewSensitive);
         $isLandscape = count($columns) > 6;
 
         /** @var DomPdfWrapper $pdf */

@@ -373,6 +373,9 @@ export default function Patterns({
                     <div className="relative w-full sm:w-80">
                         <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
+                            id="roster-patterns-search"
+                            name="search"
+                            aria-label="Search roster by name or code"
                             type="text"
                             placeholder="Search roster by name or code..."
                             value={searchQuery}

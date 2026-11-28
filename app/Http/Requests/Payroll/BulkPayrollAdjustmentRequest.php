@@ -10,7 +10,7 @@ final class BulkPayrollAdjustmentRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->can('payroll.run');
     }
 
     /**

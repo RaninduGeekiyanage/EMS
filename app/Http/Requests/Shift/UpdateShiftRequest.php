@@ -10,7 +10,7 @@ final class UpdateShiftRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() === null || $this->user()->can('shift.update');
+        return (bool) $this->user()?->can('shift.update');
     }
 
     /**

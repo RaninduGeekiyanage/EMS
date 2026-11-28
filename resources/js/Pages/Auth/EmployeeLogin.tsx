@@ -80,9 +80,9 @@ export default function EmployeeLogin({ status }: Props) {
                                     {errors.login}
                                 </p>
                             )}
-                            {errors.email && !errors.login && (
+                            {(errors as Record<string, string | undefined>).email && !errors.login && (
                                 <p className="mt-1.5 text-xs text-rose-400 font-medium">
-                                    {errors.email}
+                                    {(errors as Record<string, string | undefined>).email}
                                 </p>
                             )}
                         </div>

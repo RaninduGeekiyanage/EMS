@@ -10,7 +10,7 @@ final class StorePublicHolidayRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() === null || $this->user()->can('work-calendar.manage');
+        return (bool) $this->user()?->can('work-calendar.manage');
     }
 
     /**

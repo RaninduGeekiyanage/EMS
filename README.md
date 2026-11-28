@@ -1,4 +1,4 @@
-﻿# EMS — Employee Management System
+# EMS — Employee Management System
 
 > Sri Lanka Attendance & Payroll Management Platform
 
@@ -21,9 +21,11 @@ EPF/ETF Acts, APIT Income Tax).
 ## Modules
 | Module | Code | Status | Description |
 |--------|------|--------|-------------|
-| Organization & Employee Master | M01 | 🔴 Not Started | Company, branches, departments, employees, pay structures |
-| Attendance Management System | M02 | 🔴 Not Started | Shifts, text-file import, OT, leave management |
-| Payroll | M03 | 🔴 Not Started | Monthly/Daily/Hourly payroll, EPF/ETF, APIT, bank files |
+| Core Auth, Multi-Tenancy & IAM | M00 / M00-AC | 🟢 Complete & Hardened | Super Admin, Tenant isolation, Spatie Roles & HOD matrix |
+| Organization & Employee Master | M01 | 🟢 Complete & Hardened | Company, branches, departments, employees, pay structures |
+| Attendance Management System | M02 | 🟢 Complete & Hardened | Shifts, rosters, biometric/CSV import, OT, SL work calendar, leave |
+| Payroll & Compliance | M03 | 🟢 Complete & Hardened | Monthly/Daily/Hourly payroll, EPF/ETF, APIT, payslips, bank files |
+| Enterprise Suite & ESS | M04 | 🟢 Complete & Hardened | Regularizations, OT approvals, short leaves, C-Off, pay items, loans, KPIs, ESS |
 
 ## Build Order (Strict)
 ```
@@ -61,5 +63,5 @@ D:\Projects\EMS\
 ```
 
 ## Current Phase
-**Phase 1 — Documentation Complete. Starting Development.**
-Active Module: **M01 — Organization & Employee Master**
+**M00–M04 Complete & Post-Audit Hardened — Ready for Phase H Feature Development**
+See `docs/audit/README.md` for audit findings, completed remediation milestones, and upcoming statutory export priorities (`EPF C-Form`, `ETF R4`, `APIT T-10`).

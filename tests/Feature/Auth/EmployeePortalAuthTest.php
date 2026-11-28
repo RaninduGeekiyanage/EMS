@@ -23,6 +23,7 @@ final class EmployeePortalAuthTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
 
         $this->tenant = Tenant::create([
             'name' => 'Ceylon Tea Corp',

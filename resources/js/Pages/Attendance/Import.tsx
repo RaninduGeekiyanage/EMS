@@ -959,10 +959,12 @@ export default function Import({
                                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
                                     {/* Profile Selector */}
                                     <div>
-                                        <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+                                        <label htmlFor="staging-profile-id" className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
                                             Biometric Profile Mapping
                                         </label>
                                         <select
+                                            id="staging-profile-id"
+                                            name="profile_id"
                                             value={stagingProfileId}
                                             onChange={(e) => setStagingProfileId(e.target.value)}
                                             className="w-full text-xs px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 focus:border-amber-500 focus:outline-none text-slate-200"
@@ -978,10 +980,12 @@ export default function Import({
 
                                     {/* Date From */}
                                     <div>
-                                        <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+                                        <label htmlFor="staging-start-date" className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
                                             Start Date (Optional)
                                         </label>
                                         <input
+                                            id="staging-start-date"
+                                            name="start_date"
                                             type="date"
                                             value={stagingStartDate}
                                             onChange={(e) => setStagingStartDate(e.target.value)}
@@ -991,10 +995,12 @@ export default function Import({
 
                                     {/* Date To */}
                                     <div>
-                                        <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+                                        <label htmlFor="staging-end-date" className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
                                             End Date (Optional)
                                         </label>
                                         <input
+                                            id="staging-end-date"
+                                            name="end_date"
                                             type="date"
                                             value={stagingEndDate}
                                             onChange={(e) => setStagingEndDate(e.target.value)}
@@ -1004,10 +1010,12 @@ export default function Import({
 
                                     {/* Device SN filter */}
                                     <div>
-                                        <label className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+                                        <label htmlFor="staging-device-sn" className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
                                             Terminal / Device SN
                                         </label>
                                         <input
+                                            id="staging-device-sn"
+                                            name="device_sn"
                                             type="text"
                                             value={stagingDeviceSn}
                                             onChange={(e) => setStagingDeviceSn(e.target.value)}
@@ -1019,9 +1027,11 @@ export default function Import({
 
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                                     <div className="flex items-center gap-3">
-                                        <label className="text-xs text-slate-400 flex items-center gap-1.5">
+                                        <label htmlFor="staging-buffer-status" className="text-xs text-slate-400 flex items-center gap-1.5">
                                             <span>Buffer Status:</span>
                                             <select
+                                                id="staging-buffer-status"
+                                                name="staging_status"
                                                 value={stagingStatus}
                                                 onChange={(e) => setStagingStatus(e.target.value)}
                                                 className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 focus:border-amber-500 focus:outline-none font-medium"
@@ -1381,6 +1391,9 @@ export default function Import({
                             <div className="relative mt-1">
                                 <Search className="w-4 h-4 text-slate-500 absolute left-3 top-2.5" />
                                 <input
+                                    id="biometric-emp-search"
+                                    name="employee_search"
+                                    aria-label="Search employee by name or employee number"
                                     type="text"
                                     value={empSearch}
                                     onChange={(e) => setEmpSearch(e.target.value)}

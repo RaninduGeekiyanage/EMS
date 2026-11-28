@@ -88,6 +88,8 @@ final class BiometricDatabaseStagingTest extends TestCase
 
     public function test_biometric_ingest_single_punch_persists_raw_record(): void
     {
+        config(['services.biometric.api_key' => 'test-biometric-secret']);
+
         $payload = [
             'tenant_id' => $this->tenant->id,
             'device_sn' => 'ZK-GATE-01',
@@ -96,7 +98,8 @@ final class BiometricDatabaseStagingTest extends TestCase
             'punch_type' => 'in',
         ];
 
-        $response = $this->postJson('/api/biometric/ingest', $payload);
+        $response = $this->withHeader('X-API-Key', 'test-biometric-secret')
+            ->postJson('/api/biometric/ingest', $payload);
 
         $response->assertStatus(201)
             ->assertJson([
@@ -116,6 +119,8 @@ final class BiometricDatabaseStagingTest extends TestCase
 
     public function test_biometric_ingest_batch_array_and_skips_duplicates(): void
     {
+        config(['services.biometric.api_key' => 'test-biometric-secret']);
+
         $batch = [
             'tenant_id' => $this->tenant->id,
             'device_sn' => 'ZK-GATE-01',
@@ -133,13 +138,15 @@ final class BiometricDatabaseStagingTest extends TestCase
             ],
         ];
 
-        $res1 = $this->postJson('/api/biometric/ingest', $batch);
+        $res1 = $this->withHeader('X-API-Key', 'test-biometric-secret')
+            ->postJson('/api/biometric/ingest', $batch);
         $res1->assertStatus(201)->assertJson(['staged_count' => 2]);
 
         $this->assertEquals(2, RawBiometricPunch::where('tenant_id', $this->tenant->id)->count());
 
         // Re-posting identical records should skip duplicate entries
-        $res2 = $this->postJson('/api/biometric/ingest', $batch);
+        $res2 = $this->withHeader('X-API-Key', 'test-biometric-secret')
+            ->postJson('/api/biometric/ingest', $batch);
         $res2->assertStatus(201)->assertJson(['staged_count' => 0, 'skipped_count' => 2]);
 
         $this->assertEquals(2, RawBiometricPunch::where('tenant_id', $this->tenant->id)->count());

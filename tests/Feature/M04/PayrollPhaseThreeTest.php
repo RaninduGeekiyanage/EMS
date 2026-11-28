@@ -344,10 +344,10 @@ final class PayrollPhaseThreeTest extends TestCase
         // Allowances: Recurring BRA (1,000 + 2,500) + Variable Bonus (5,000) = 8,500.00
         // Gross Pay = 80,000 + 6,000 + 8,500 = 94,500.00
         //
-        // EPF Eligible Earnings = 80,000 (Basic) + 1,000 (BRA 2005) + 2,500 (BRA 2016) = 83,500.00
+        // EPF & ETF Eligible Earnings = 80,000 (Basic) + 1,000 (BRA 2005) + 2,500 (BRA 2016) = 83,500.00
         // Employee EPF (8%) = 83,500 * 0.08 = 6,680.00
         // Employer EPF (12%) = 83,500 * 0.12 = 10,020.00
-        // Employer ETF (3%) = 94,500 * 0.03 = 2,835.00
+        // Employer ETF (3%) = 83,500 * 0.03 = 2,505.00 (excludes OT & non-ETF bonus)
         //
         // Loan installment deducted = 10,000.00
         //
@@ -372,7 +372,7 @@ final class PayrollPhaseThreeTest extends TestCase
         $this->assertEquals(83500.00, (float) $payrollEmp->epf_eligible_earnings);
         $this->assertEquals(6680.00, (float) $payrollEmp->epf_employee);
         $this->assertEquals(10020.00, (float) $payrollEmp->epf_employer);
-        $this->assertEquals(2835.00, (float) $payrollEmp->etf_employer);
+        $this->assertEquals(2505.00, (float) $payrollEmp->etf_employer);
         $this->assertEquals(10000.00, (float) $payrollEmp->other_deductions);
         $this->assertEquals(77820.00, (float) $payrollEmp->net_pay);
 

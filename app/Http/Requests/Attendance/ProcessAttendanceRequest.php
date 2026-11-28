@@ -10,7 +10,7 @@ final class ProcessAttendanceRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() === null || $this->user()->can('attendance.import') || $this->user()->can('attendance.correct');
+        return (bool) $this->user()?->canAny(['attendance.import', 'attendance.correct']);
     }
 
     /**

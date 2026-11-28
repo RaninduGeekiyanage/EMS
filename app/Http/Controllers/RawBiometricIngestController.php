@@ -19,35 +19,42 @@ final class RawBiometricIngestController extends Controller
      */
     public function ingest(Request $request): JsonResponse
     {
-        // 1. Resolve tenant
-        $tenantId = $request->header('X-Tenant-ID')
-            ?? $request->input('tenant_id')
-            ?? session('tenant_id')
-            ?? (app()->bound('current_tenant_id') ? app('current_tenant_id') : null);
-
-        if (! $tenantId) {
-            $tenant = Tenant::first();
-            $tenantId = $tenant?->id;
+        // 1. Fail closed on API authentication first
+        $expectedToken = (string) (config('services.biometric.api_key') ?? env('BIOMETRIC_API_KEY', ''));
+        if ($expectedToken === '') {
+            return response()->json([
+                'success' => false,
+                'message' => 'Biometric ingestion API key is not configured on the server.',
+            ], 503);
         }
+
+        $providedToken = (string) ($request->bearerToken() ?? $request->header('X-API-Key') ?? $request->input('api_key', ''));
+        if (! hash_equals($expectedToken, $providedToken)) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unauthorized: Invalid biometric ingestion API key.',
+            ], 401);
+        }
+
+        // 2. Require explicit active tenant identification (never guess Tenant::first())
+        $tenantId = $request->header('X-Tenant-ID')
+            ?? $request->input('tenant_id');
 
         if (! $tenantId) {
             return response()->json([
                 'success' => false,
                 'message' => 'Tenant identification required. Provide X-Tenant-ID header or tenant_id field.',
-            ], 400);
+            ], 422);
         }
 
-        // 2. Optional token authentication check if BIOMETRIC_API_SECRET is set or configured in tenant settings
-        $expectedToken = config('services.biometric.api_key') ?? env('BIOMETRIC_API_KEY');
-        if (! empty($expectedToken)) {
-            $providedToken = $request->bearerToken() ?? $request->header('X-API-Key') ?? $request->input('api_key');
-            if ($providedToken !== $expectedToken) {
-                return response()->json([
-                    'success' => false,
-                    'message' => 'Unauthorized: Invalid biometric ingestion API key.',
-                ], 401);
-            }
+        $tenant = Tenant::where('id', $tenantId)->where('is_active', true)->first();
+        if ($tenant === null) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Unknown or inactive tenant specified.',
+            ], 404);
         }
+        $tenantId = $tenant->id;
 
         // 3. Extract punches from payload
         $deviceSn = $request->input('device_sn') ?? $request->input('device_id') ?? $request->input('serial_number');

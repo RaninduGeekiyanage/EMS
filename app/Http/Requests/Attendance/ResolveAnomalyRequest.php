@@ -10,7 +10,11 @@ final class ResolveAnomalyRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return (bool) $this->user()?->canAny([
+            'attendance.correct',
+            'attendance.hr_confirm_regularization',
+            'hr.bypass_all',
+        ]);
     }
 
     /**
@@ -19,7 +23,7 @@ final class ResolveAnomalyRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'mechanism' => ['required', 'string', 'in:paid_waiver,retro_leave,no_pay'],
+            'mechanism' => ['required', 'string', 'in:paid_waiver,retro_leave,no_pay,confirm_shift'],
             'leave_type_id' => ['required_if:mechanism,retro_leave', 'nullable', 'string', 'exists:leave_types,id'],
             'justification' => ['required', 'string', 'min:3', 'max:1000'],
         ];

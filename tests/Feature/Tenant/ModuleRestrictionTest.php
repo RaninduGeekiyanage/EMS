@@ -59,6 +59,8 @@ final class ModuleRestrictionTest extends TestCase
             'password' => Hash::make('password123'),
             'tenant_id' => $tenant->id,
         ]);
+        setPermissionsTeamId($tenant->id);
+        $user->assignRole('Staff');
 
         $response = $this->actingAs($user)
             ->withSession(['tenant_id' => $tenant->id])

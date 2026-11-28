@@ -466,7 +466,14 @@ final class ShiftSwapService
 
         $isDepartmentHod = $swapRequest->department_id !== null && DepartmentHead::where('tenant_id', $tenantId)
             ->where('department_id', $swapRequest->department_id)
-            ->whereHas('employee', fn ($q) => $q->where('email', $user->email))
+            ->where(function ($q) use ($user): void {
+                if (! empty($user->employee_id)) {
+                    $q->where('employee_id', $user->employee_id);
+                }
+                if (! empty($user->email)) {
+                    $q->orWhereHas('employee', fn ($eq) => $eq->where('email', $user->email));
+                }
+            })
             ->exists();
 
         $hasDepartmentPermission = $user->can('shift_swap.approve_department');

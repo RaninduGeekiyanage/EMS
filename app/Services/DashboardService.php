@@ -93,10 +93,27 @@ final class DashboardService
 
         // M03 Payroll Metrics (if enabled)
         if ($tenant === null || $tenant->is_payroll_enabled) {
+            $now = CarbonImmutable::now();
+            $pendingLeavesCount = LeaveRequest::where('status', 'pending')->count();
+            $unmappedPinsCount = Employee::where('employment_status', 'active')
+                ->where(function ($q): void {
+                    $q->whereNull('biometric_device_id')->orWhere('biometric_device_id', '');
+                })
+                ->count();
+            $unapprovedOtCount = AttendanceDaily::whereYear('attendance_date', $now->year)
+                ->whereMonth('attendance_date', $now->month)
+                ->where('ot_hours', '>', 0)
+                ->whereNull('approved_ot_hours')
+                ->where('ot_approval_status', '!=', 'rejected')
+                ->count();
+
             $data['payroll'] = [
-                'current_period' => CarbonImmutable::now()->format('F Y'),
-                'is_ready' => true,
-                'statutory_compliant' => true,
+                'current_period' => $now->format('F Y'),
+                'is_ready' => $activeEmployees > 0 && $pendingLeavesCount === 0 && $unapprovedOtCount === 0,
+                'statutory_compliant' => (bool) ($tenant?->getSetting('epf_enabled', true) ?? true),
+                'pending_leaves_count' => $pendingLeavesCount,
+                'unmapped_pins_count' => $unmappedPinsCount,
+                'unapproved_ot_count' => $unapprovedOtCount,
             ];
         }
 

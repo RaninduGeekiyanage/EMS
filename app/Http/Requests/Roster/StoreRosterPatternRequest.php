@@ -10,7 +10,7 @@ final class StoreRosterPatternRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() === null || $this->user()->can('roster.create');
+        return (bool) $this->user()?->can('roster.create');
     }
 
     protected function prepareForValidation(): void

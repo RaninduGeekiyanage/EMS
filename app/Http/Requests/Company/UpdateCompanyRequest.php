@@ -13,7 +13,7 @@ final class UpdateCompanyRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->can('company.update');
     }
 
     /**

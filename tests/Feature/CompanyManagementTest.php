@@ -8,12 +8,32 @@ use App\Models\Branch;
 use App\Models\Company;
 use App\Models\Department;
 use App\Models\Tenant;
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 final class CompanyManagementTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(RolesAndPermissionsSeeder::class);
+    }
+
+    private function actingAsOwnerFor(Tenant $tenant): User
+    {
+        $owner = User::factory()->create([
+            'tenant_id' => $tenant->id,
+            'is_super_admin' => false,
+        ]);
+        setPermissionsTeamId($tenant->id);
+        $owner->assignRole('Company Owner');
+
+        return $owner;
+    }
 
     public function test_displays_company_profile_for_active_tenant(): void
     {
@@ -23,7 +43,9 @@ final class CompanyManagementTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->withHeaders([
+        $owner = $this->actingAsOwnerFor($tenant);
+
+        $response = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->get('/company/profile');
 
@@ -46,7 +68,9 @@ final class CompanyManagementTest extends TestCase
             'name' => 'Original Name',
         ]);
 
-        $response = $this->withHeaders([
+        $owner = $this->actingAsOwnerFor($tenant);
+
+        $response = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->put("/company/{$company->id}", [
             'name' => 'Lanka Logistics Holdings PVT LTD',
@@ -80,8 +104,10 @@ final class CompanyManagementTest extends TestCase
             'name' => 'Apex Main',
         ]);
 
+        $owner = $this->actingAsOwnerFor($tenant);
+
         // Create branch
-        $createResponse = $this->withHeaders([
+        $createResponse = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->post('/branches', [
             'company_id' => (string) $company->id,
@@ -99,7 +125,7 @@ final class CompanyManagementTest extends TestCase
         $this->assertTrue($branch->is_head_office);
 
         // Update branch
-        $updateResponse = $this->withHeaders([
+        $updateResponse = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->put("/branches/{$branch->id}", [
             'name' => 'Kandy Regional Office',
@@ -114,7 +140,7 @@ final class CompanyManagementTest extends TestCase
         ]);
 
         // Delete branch (soft delete)
-        $deleteResponse = $this->withHeaders([
+        $deleteResponse = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->delete("/branches/{$branch->id}");
 
@@ -132,14 +158,16 @@ final class CompanyManagementTest extends TestCase
             'is_active' => true,
         ]);
 
+        $owner = $this->actingAsOwnerFor($tenant);
+
         // 1. Index
-        $indexResponse = $this->withHeaders([
+        $indexResponse = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->get('/departments');
         $indexResponse->assertStatus(200);
 
         // 2. Create Parent
-        $parentResponse = $this->withHeaders([
+        $parentResponse = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->post('/departments', [
             'name' => 'Human Resources',
@@ -152,7 +180,7 @@ final class CompanyManagementTest extends TestCase
         $this->assertNotNull($parent);
 
         // 3. Create Child
-        $childResponse = $this->withHeaders([
+        $childResponse = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->post('/departments', [
             'name' => 'Talent Acquisition',
@@ -167,7 +195,7 @@ final class CompanyManagementTest extends TestCase
         $this->assertEquals($parent->id, $child->parent_id);
 
         // 4. Update
-        $updateResponse = $this->withHeaders([
+        $updateResponse = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->put("/departments/{$child->id}", [
             'name' => 'Talent Acquisition & Onboarding',
@@ -179,7 +207,7 @@ final class CompanyManagementTest extends TestCase
         ]);
 
         // 5. Delete
-        $deleteResponse = $this->withHeaders([
+        $deleteResponse = $this->actingAs($owner)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->delete("/departments/{$child->id}");
         $deleteResponse->assertRedirect();
@@ -213,8 +241,10 @@ final class CompanyManagementTest extends TestCase
         // Switch to Tenant B session/request
         session()->flush();
 
+        $ownerB = $this->actingAsOwnerFor($tenantB);
+
         // Tenant B requests departments index
-        $response = $this->withHeaders([
+        $response = $this->actingAs($ownerB)->withHeaders([
             'X-Tenant-ID' => (string) $tenantB->id,
         ])->get('/departments');
 

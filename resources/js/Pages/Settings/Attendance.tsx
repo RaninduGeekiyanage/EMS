@@ -26,6 +26,8 @@ interface AttendanceSettingsData {
     auto_detect_shift: boolean;
     allow_early_in_as_ot: boolean;
     overtime_minimum_minutes: number;
+    short_leave_monthly_quota: number;
+    short_leave_max_minutes: number;
 }
 
 interface Props {
@@ -45,6 +47,8 @@ export default function AttendanceSettings({
         auto_detect_shift: initialSettings.auto_detect_shift ?? true,
         allow_early_in_as_ot: initialSettings.allow_early_in_as_ot ?? false,
         overtime_minimum_minutes: initialSettings.overtime_minimum_minutes ?? 15,
+        short_leave_monthly_quota: initialSettings.short_leave_monthly_quota ?? 2,
+        short_leave_max_minutes: initialSettings.short_leave_max_minutes ?? 120,
     });
 
     const handleSubmit = (e: React.FormEvent) => {
@@ -67,6 +71,8 @@ export default function AttendanceSettings({
             auto_detect_shift: true,
             allow_early_in_as_ot: false,
             overtime_minimum_minutes: 15,
+            short_leave_monthly_quota: 2,
+            short_leave_max_minutes: 120,
         });
     };
 
@@ -386,6 +392,72 @@ export default function AttendanceSettings({
                             <Info className="w-4 h-4 text-indigo-500 flex-shrink-0 mt-0.5" />
                             <span>
                                 If set to 15 minutes, an employee working 14 minutes past shift end receives 0h OT. If they work 16 minutes, overtime is granted and calculated according to standard statutory OT rules.
+                            </span>
+                        </div>
+                    </div>
+
+                    {/* Setting 7: Short Leave Policy Quotas */}
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-4">
+                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <div className="flex items-center gap-2">
+                                    <h2 className="text-base font-bold text-slate-900 dark:text-white">
+                                        Short Leave Monthly Policy & Limits
+                                    </h2>
+                                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
+                                        Strict Enforcement
+                                    </span>
+                                </div>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
+                                    Maximum number of short leaves permitted per employee per calendar month and maximum duration per instance. Strictly enforced at both request and approval stages (no bypass).
+                                </p>
+                            </div>
+
+                            <div className="flex flex-wrap items-center gap-4">
+                                <div>
+                                    <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
+                                        Monthly Quota
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            min="1"
+                                            max="10"
+                                            step="1"
+                                            value={form.data.short_leave_monthly_quota}
+                                            disabled={!canManage}
+                                            onChange={(e) => form.setData('short_leave_monthly_quota', parseInt(e.target.value) || 1)}
+                                            className="w-28 text-center text-sm font-bold font-mono py-2 px-3 pr-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                                        />
+                                        <span className="absolute right-3 top-2.5 text-xs text-slate-400">/mo</span>
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
+                                        Max Duration
+                                    </label>
+                                    <div className="relative">
+                                        <input
+                                            type="number"
+                                            min="15"
+                                            max="240"
+                                            step="15"
+                                            value={form.data.short_leave_max_minutes}
+                                            disabled={!canManage}
+                                            onChange={(e) => form.setData('short_leave_max_minutes', parseInt(e.target.value) || 15)}
+                                            className="w-28 text-center text-sm font-bold font-mono py-2 px-3 pr-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
+                                        />
+                                        <span className="absolute right-3 top-2.5 text-xs text-slate-400">min</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                            <Info className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
+                            <span>
+                                Once an employee exhausts their monthly quota, additional short leave requests and approvals are blocked—late arrivals or absences are treated as Late, Half-Day, or No-Pay.
                             </span>
                         </div>
                     </div>

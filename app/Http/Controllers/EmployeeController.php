@@ -31,16 +31,14 @@ final class EmployeeController extends Controller
      */
     public function index(Request $request): Response
     {
-        if ($request->user() !== null) {
-            $this->authorize('viewAny', \App\Models\Employee::class);
-        }
+        $this->authorize('viewAny', \App\Models\Employee::class);
 
         $filters = $request->only(['search', 'department_id', 'branch_id', 'employment_status']);
         $employees = $this->employeeService->paginateEmployees(15, $filters);
         $departments = $this->companyService->listDepartments();
         $branches = Branch::orderBy('name')->get();
 
-        $canViewSensitive = $request->user() === null || $request->user()->can('employee.view-sensitive');
+        $canViewSensitive = (bool) $request->user()?->can('employee.view-sensitive');
 
         if (! $canViewSensitive) {
             $employees->getCollection()->transform(function ($emp) {
@@ -65,9 +63,7 @@ final class EmployeeController extends Controller
      */
     public function create(Request $request): Response
     {
-        if ($request->user() !== null) {
-            $this->authorize('create', \App\Models\Employee::class);
-        }
+        $this->authorize('create', \App\Models\Employee::class);
 
         return Inertia::render('Employees/Create', [
             'nextEmpNo' => $this->employeeService->getNextEmpNo(),
@@ -92,9 +88,7 @@ final class EmployeeController extends Controller
      */
     public function store(StoreEmployeeRequest $request): RedirectResponse
     {
-        if ($request->user() !== null) {
-            $this->authorize('create', \App\Models\Employee::class);
-        }
+        $this->authorize('create', \App\Models\Employee::class);
 
         $employee = $this->employeeService->createEmployee(
             $request->employeeData(),
@@ -147,9 +141,7 @@ final class EmployeeController extends Controller
             abort(404, 'Employee not found.');
         }
 
-        if ($request->user() !== null) {
-            $this->authorize('update', $emp);
-        }
+        $this->authorize('update', $emp);
 
         return Inertia::render('Employees/Edit', [
             'employee' => $emp,
@@ -180,9 +172,7 @@ final class EmployeeController extends Controller
             abort(404, 'Employee not found.');
         }
 
-        if ($request->user() !== null) {
-            $this->authorize('update', $emp);
-        }
+        $this->authorize('update', $emp);
 
         $this->employeeService->updateEmployee(
             $employee,
@@ -206,9 +196,7 @@ final class EmployeeController extends Controller
             abort(404, 'Employee not found.');
         }
 
-        if ($request->user() !== null) {
-            $this->authorize('delete', $emp);
-        }
+        $this->authorize('delete', $emp);
 
         $this->employeeService->deleteEmployee($employee);
 

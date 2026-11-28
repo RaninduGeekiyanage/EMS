@@ -13,7 +13,7 @@ final class UpdateEvaluationRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->canAny(['evaluation.hod_submit', 'evaluation.hr_review']);
     }
 
     /**

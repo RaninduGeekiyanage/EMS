@@ -7,11 +7,13 @@ namespace App\Http\Controllers;
 use App\Models\AttendanceDaily;
 use App\Models\AttendanceRegularizationRequest;
 use App\Models\Employee;
+use App\Models\EmployeeEvaluation;
 use App\Models\EmployeeLoan;
 use App\Models\LeaveEntitlement;
 use App\Models\LeaveRequest;
 use App\Models\LeaveType;
 use App\Models\PayrollEmployee;
+use App\Models\PublicHoliday;
 use App\Models\Tenant;
 use App\Models\User;
 use App\Services\LeaveService;
@@ -135,7 +137,15 @@ final class PortalController extends Controller
                 ];
             })->toArray();
 
-            $kpis['total_scheduled'] = $dailyRecords->where('status', '!=', 'rest_day')->count();
+            $rosterScheduledCount = RosterEntry::where('tenant_id', $tenant->id)
+                ->where('employee_id', $employee->id)
+                ->whereBetween('roster_date', [$startDate->toDateString(), $endDate->toDateString()])
+                ->where('schedule_type', 'shift')
+                ->count();
+
+            $kpis['total_scheduled'] = $rosterScheduledCount > 0
+                ? $rosterScheduledCount
+                : $dailyRecords->where('status', '!=', 'rest_day')->count();
             $kpis['present_days'] = $dailyRecords->where('status', 'present')->count();
             $kpis['late_days'] = $dailyRecords->where('late_minutes', '>', 0)->count();
             $kpis['total_late_minutes'] = (int) $dailyRecords->sum('late_minutes');
@@ -371,7 +381,7 @@ final class PortalController extends Controller
                     'monthly_installment' => (float) $loan->monthly_installment,
                     'remaining_balance' => (float) $loan->remaining_balance,
                     'installment_count' => (int) $loan->installment_count,
-                    'paid_installments_count' => $loan->installments->where('status', 'paid')->count(),
+                    'paid_installments_count' => $loan->installments->whereIn('status', ['deducted', 'paid'])->count(),
                     'status' => $loan->status,
                     'disbursement_date' => $loan->disbursement_date?->format('Y-m-d'),
                 ];
@@ -511,6 +521,19 @@ final class PortalController extends Controller
                 ->get()
                 ->keyBy(fn ($r) => Carbon::parse($r->attendance_date)->format('Y-m-d'));
 
+            $holidays = PublicHoliday::where('tenant_id', $tenant->id)
+                ->whereBetween('holiday_date', [$start->toDateString(), $end->toDateString()])
+                ->get()
+                ->keyBy(fn ($h) => Carbon::parse($h->holiday_date)->format('Y-m-d'));
+
+            $approvedLeaves = LeaveRequest::where('tenant_id', $tenant->id)
+                ->where('employee_id', $employee->id)
+                ->where('status', 'approved')
+                ->where('start_date', '<=', $end->toDateString())
+                ->where('end_date', '>=', $start->toDateString())
+                ->with('leaveType:id,name,code')
+                ->get();
+
             $days = [];
             $curr = $start->copy();
             while ($curr->lte($end)) {
@@ -518,26 +541,38 @@ final class PortalController extends Controller
                 $att = $attendanceRecords->get($dateStr);
                 $roster = $rosterEntries->first(fn ($r) => Carbon::parse($r->roster_date)->format('Y-m-d') === $dateStr);
                 $reg = $regularizationRecords->get($dateStr);
+                $holiday = $holidays->get($dateStr);
+                $activeLeave = $approvedLeaves->first(function ($l) use ($curr): bool {
+                    return $curr->between(
+                        Carbon::parse($l->start_date)->startOfDay(),
+                        Carbon::parse($l->end_date)->endOfDay()
+                    );
+                });
 
-                $schedShift = $roster?->shift?->name ?? ($roster?->schedule_type === 'rest_day' ? 'Rest Day' : ($att?->shift?->name ?? 'General Shift'));
+                $schedShift = $roster?->shift?->name
+                    ?? ($roster?->schedule_type === 'rest_day' ? 'Rest Day'
+                        : ($holiday ? $holiday->name
+                            : ($att?->shift?->name ?? ($curr->isWeekend() ? 'Weekend / Off' : 'General Shift'))));
                 $schedStart = $roster?->shift?->start_time ?? $att?->shift?->start_time;
                 $schedEnd = $roster?->shift?->end_time ?? $att?->shift?->end_time;
 
                 $status = 'scheduled';
-                if ($curr->lte($limitDate)) {
-                    if ($att !== null) {
-                        $status = $att->status ?? 'present';
-                    } elseif ($roster?->schedule_type === 'rest_day') {
-                        $status = 'rest_day';
-                    } else {
-                        $status = 'absent';
-                    }
-                } elseif ($roster?->schedule_type === 'rest_day') {
+                if ($att !== null) {
+                    $status = $att->status ?? 'present';
+                } elseif ($activeLeave !== null) {
+                    $status = $activeLeave->is_half_day ? 'half_day' : 'leave';
+                } elseif ($holiday !== null) {
+                    $status = 'holiday';
+                } elseif ($roster?->schedule_type === 'rest_day' || ($roster === null && $curr->isWeekend())) {
                     $status = 'rest_day';
+                } elseif ($curr->lte($limitDate)) {
+                    $status = ($roster !== null && $roster->schedule_type === 'shift') ? 'absent' : 'unscheduled';
                 }
 
                 $punchIn = $att?->check_in ? Carbon::parse($att->check_in)->format('H:i') : null;
                 $punchOut = $att?->check_out ? Carbon::parse($att->check_out)->format('H:i') : null;
+                $leaveTypeName = $activeLeave?->leaveType?->name
+                    ?? (is_array($att?->calculation_breakdown) ? ($att->calculation_breakdown['leave_type'] ?? null) : null);
 
                 $days[] = [
                     'date' => $dateStr,
@@ -553,9 +588,9 @@ final class PortalController extends Controller
                     'early_departure_minutes' => (int) ($att?->early_departure_minutes ?? 0),
                     'status' => $status,
                     'is_late' => (bool) (($att?->late_minutes ?? 0) > 0 || $att?->status === 'late'),
-                    'is_half_day' => (bool) ($att?->status === 'half_day'),
-                    'has_missing_punch' => (bool) ($att && (! $att->check_in || ! $att->check_out) && $status !== 'rest_day'),
-                    'leave_type_name' => null,
+                    'is_half_day' => (bool) ($status === 'half_day' || $att?->status === 'half_day'),
+                    'has_missing_punch' => (bool) ($att && (! $att->check_in || ! $att->check_out) && ! in_array($status, ['rest_day', 'holiday', 'leave'], true)),
+                    'leave_type_name' => $leaveTypeName,
                     'has_regularization' => $reg !== null,
                     'regularization_status' => $reg?->status,
                 ];
@@ -666,6 +701,53 @@ final class PortalController extends Controller
             'recent_requests' => $recentRequests,
             'latest_payslip' => $latestPayslip,
             'leave_types' => $leaveTypes,
+        ]);
+    }
+
+    /**
+     * Display confirmed/reviewed performance evaluations for the authenticated employee (ESS).
+     */
+    public function myEvaluations(Request $request): InertiaResponse
+    {
+        /** @var Tenant $tenant */
+        $tenant = app('current_tenant');
+        /** @var User $user */
+        $user = Auth::user();
+
+        $employee = $this->resolveCurrentEmployee($user, $tenant);
+
+        $evaluations = [];
+        if ($employee !== null) {
+            $evaluations = EmployeeEvaluation::where('tenant_id', $tenant->id)
+                ->where('employee_id', $employee->id)
+                ->whereIn('status', ['confirmed', 'hr_confirmed', 'approved', 'submitted'])
+                ->with(['evaluator:id,name', 'hrReviewer:id,name'])
+                ->latest('evaluation_date')
+                ->get()
+                ->map(fn (EmployeeEvaluation $e): array => [
+                    'id' => $e->id,
+                    'evaluation_period' => $e->evaluation_period,
+                    'evaluation_date' => $e->evaluation_date?->format('Y-m-d'),
+                    'overall_score' => (float) $e->overall_score,
+                    'grade' => $e->grade,
+                    'status' => $e->status,
+                    'hod_comments' => $e->hod_comments,
+                    'hr_comments' => $e->hr_comments,
+                    'evaluator_name' => $e->evaluator?->name,
+                    'hr_reviewer_name' => $e->hrReviewer?->name,
+                ])
+                ->toArray();
+        }
+
+        return Inertia::render('Portal/MyEvaluations', [
+            'employee' => $employee ? [
+                'id' => $employee->id,
+                'emp_no' => $employee->emp_no,
+                'full_name' => $employee->full_name,
+                'department_name' => $employee->department?->name,
+                'designation_name' => $employee->designation?->title ?? $employee->designation?->name,
+            ] : null,
+            'evaluations' => $evaluations,
         ]);
     }
 }

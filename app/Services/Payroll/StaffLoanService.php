@@ -179,13 +179,25 @@ final class StaffLoanService
         $month = (int) $payrollRun->period_month;
 
         DB::transaction(function () use ($payrollRun, $year, $month): void {
+            // Only deduct installments for employees in this run who actually had payable earnings/deductions
+            $eligibleEmployeeIds = $payrollRun->payrollEmployees()
+                ->where('gross_pay', '>', 0)
+                ->where('other_deductions', '>', 0)
+                ->pluck('employee_id')
+                ->all();
+
+            if (empty($eligibleEmployeeIds)) {
+                return;
+            }
+
             $installments = EmployeeLoanInstallment::query()
                 ->where('tenant_id', $payrollRun->tenant_id)
                 ->where('due_year', $year)
                 ->where('due_month', $month)
                 ->where('status', 'scheduled')
-                ->whereHas('loan', function ($q): void {
-                    $q->where('status', 'active');
+                ->whereHas('loan', function ($q) use ($eligibleEmployeeIds): void {
+                    $q->where('status', 'active')
+                        ->whereIn('employee_id', $eligibleEmployeeIds);
                 })
                 ->get();
 
@@ -198,6 +210,32 @@ final class StaffLoanService
                 ]);
 
                 $installment->loan->recalculateBalance();
+            }
+        });
+    }
+
+    /**
+     * Revert deducted installments linked to a payroll run when recalculated or deleted as draft.
+     */
+    public function revertInstallmentsForRun(PayrollRun $payrollRun): void
+    {
+        DB::transaction(function () use ($payrollRun): void {
+            $installments = EmployeeLoanInstallment::query()
+                ->where('tenant_id', $payrollRun->tenant_id)
+                ->where('payroll_run_id', $payrollRun->id)
+                ->where('status', 'deducted')
+                ->with('loan')
+                ->get();
+
+            foreach ($installments as $installment) {
+                $installment->update([
+                    'payroll_run_id' => null,
+                    'paid_amount' => 0.00,
+                    'status' => 'scheduled',
+                    'deducted_at' => null,
+                ]);
+
+                $installment->loan?->recalculateBalance();
             }
         });
     }

@@ -8,12 +8,32 @@ use App\Enums\EmploymentType;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Tenant;
+use App\Models\User;
+use Database\Seeders\RolesAndPermissionsSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
 final class EmployeeCrudTest extends TestCase
 {
     use RefreshDatabase;
+
+    protected function setUp(): void
+    {
+        parent::setUp();
+        $this->seed(RolesAndPermissionsSeeder::class);
+    }
+
+    private function actingAsManagerFor(Tenant $tenant): User
+    {
+        $manager = User::factory()->create([
+            'tenant_id' => $tenant->id,
+            'is_super_admin' => false,
+        ]);
+        setPermissionsTeamId($tenant->id);
+        $manager->assignRole('HR Manager');
+
+        return $manager;
+    }
 
     public function test_displays_employee_index_with_filters(): void
     {
@@ -24,6 +44,7 @@ final class EmployeeCrudTest extends TestCase
         ]);
 
         session(['tenant_id' => $tenant->id]);
+        $manager = $this->actingAsManagerFor($tenant);
 
         $dept = Department::create([
             'tenant_id' => $tenant->id,
@@ -40,7 +61,7 @@ final class EmployeeCrudTest extends TestCase
             'employment_status' => 'active',
         ]);
 
-        $response = $this->withHeaders([
+        $response = $this->actingAs($manager)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->get('/employees?search=Nuwan');
 
@@ -55,7 +76,9 @@ final class EmployeeCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->withHeaders([
+        $manager = $this->actingAsManagerFor($tenant);
+
+        $response = $this->actingAs($manager)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->get('/employees/create');
 
@@ -75,7 +98,9 @@ final class EmployeeCrudTest extends TestCase
             'name' => 'Engineering',
         ]);
 
-        $response = $this->withHeaders([
+        $manager = $this->actingAsManagerFor($tenant);
+
+        $response = $this->actingAs($manager)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->post('/employees', [
             'emp_no' => 'EMP-0050',
@@ -129,7 +154,9 @@ final class EmployeeCrudTest extends TestCase
             'is_active' => true,
         ]);
 
-        $response = $this->withHeaders([
+        $manager = $this->actingAsManagerFor($tenant);
+
+        $response = $this->actingAs($manager)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->post('/employees', [
             'emp_no' => 'EMP-0051',
@@ -163,7 +190,9 @@ final class EmployeeCrudTest extends TestCase
             'employment_status' => 'active',
         ]);
 
-        $response = $this->withHeaders([
+        $manager = $this->actingAsManagerFor($tenant);
+
+        $response = $this->actingAs($manager)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->put("/employees/{$employee->id}", [
             'full_name' => 'New Full Name',
@@ -197,7 +226,9 @@ final class EmployeeCrudTest extends TestCase
             'employment_status' => 'active',
         ]);
 
-        $response = $this->withHeaders([
+        $manager = $this->actingAsManagerFor($tenant);
+
+        $response = $this->actingAs($manager)->withHeaders([
             'X-Tenant-ID' => (string) $tenant->id,
         ])->delete("/employees/{$employee->id}");
 
@@ -234,8 +265,10 @@ final class EmployeeCrudTest extends TestCase
 
         session()->flush();
 
+        $managerB = $this->actingAsManagerFor($tenantB);
+
         // Tenant B requests employees list
-        $response = $this->withHeaders([
+        $response = $this->actingAs($managerB)->withHeaders([
             'X-Tenant-ID' => (string) $tenantB->id,
         ])->get('/employees');
 

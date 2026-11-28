@@ -37,11 +37,16 @@ final class EmployeeEvaluationController extends Controller
         $status = $request->string('status')->toString() ?: 'all';
         $search = $request->string('search')->toString() ?: '';
 
-        // Determine if user is an HOD
-        $employeeUser = Employee::query()
-            ->where('tenant_id', $tenantId)
-            ->where('email', $user->email)
-            ->first();
+        // Determine if user is an HOD (match linked employee_id first, then email fallback)
+        $employeeUser = null;
+        if (! empty($user->employee_id)) {
+            $employeeUser = Employee::where('tenant_id', $tenantId)->find($user->employee_id);
+        }
+        if ($employeeUser === null && ! empty($user->email)) {
+            $employeeUser = Employee::where('tenant_id', $tenantId)
+                ->where('email', $user->email)
+                ->first();
+        }
 
         $hodDepartmentIds = [];
         if ($employeeUser) {

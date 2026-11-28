@@ -54,8 +54,24 @@ final class PayrollCalculationService
             throw new InvalidArgumentException("Invalid period month: {$month}. Must be between 1 and 12.");
         }
 
-        $startDate = Carbon::createFromDate($year, $month, 1)->startOfMonth();
-        $endDate = Carbon::createFromDate($year, $month, 1)->endOfMonth();
+        $periodAnchor = Carbon::createFromDate($year, $month, 1);
+        $cutoffMode = (string) $tenant->getSetting('payroll_cutoff_mode', 'calendar_month');
+        $cutoffStartDay = (int) $tenant->getSetting('payroll_cutoff_start_day', 1);
+        $cutoffEndDay = (int) $tenant->getSetting('payroll_cutoff_end_day', 31);
+
+        if ($cutoffMode === 'custom_cycle') {
+            if ($cutoffStartDay > $cutoffEndDay) {
+                $prevMonth = $periodAnchor->copy()->subMonthNoOverflow();
+                $startDate = $prevMonth->copy()->day(min($cutoffStartDay, $prevMonth->daysInMonth))->startOfDay();
+                $endDate = $periodAnchor->copy()->day(min($cutoffEndDay, $periodAnchor->daysInMonth))->endOfDay();
+            } else {
+                $startDate = $periodAnchor->copy()->day(min(max(1, $cutoffStartDay), $periodAnchor->daysInMonth))->startOfDay();
+                $endDate = $periodAnchor->copy()->day(min(max(1, $cutoffEndDay), $periodAnchor->daysInMonth))->endOfDay();
+            }
+        } else {
+            $startDate = $periodAnchor->copy()->startOfMonth();
+            $endDate = $periodAnchor->copy()->endOfMonth();
+        }
 
         // 1. Tenant configuration & dynamic parameters
         $isCompanyEpfEnabled = (bool) $tenant->getSetting('epf_enabled', true);
@@ -68,7 +84,7 @@ final class PayrollCalculationService
         // M04 Dynamic Overtime Multipliers & Approvals
         $otRateSingle = (float) $tenant->getSetting('payroll_ot_rate_single', 1.50);
         $otRateDouble = (float) $tenant->getSetting('payroll_ot_rate_double', 2.00);
-        $requireApprovedOt = (bool) $tenant->getSetting('payroll_require_approved_ot', false);
+        $requireApprovedOt = (bool) $tenant->getSetting('payroll_require_approved_ot', true);
 
         // 2. Active employees
         $employees = Employee::query()
@@ -100,7 +116,9 @@ final class PayrollCalculationService
                 wagesBoardNoPayDivisor: $wagesBoardNoPayDivisor,
                 otRateSingle: $otRateSingle,
                 otRateDouble: $otRateDouble,
-                requireApprovedOt: $requireApprovedOt
+                requireApprovedOt: $requireApprovedOt,
+                periodYear: $year,
+                periodMonth: $month
             );
 
             $processedEmployees[] = $calc;
@@ -116,7 +134,7 @@ final class PayrollCalculationService
         $summary = [
             'period_year' => $year,
             'period_month' => $month,
-            'period_label' => $startDate->format('F Y'),
+            'period_label' => $periodAnchor->format('F Y'),
             'employee_count' => count($processedEmployees),
             'total_gross' => round($totalGross, 2),
             'total_net' => round($totalNet, 2),
@@ -158,6 +176,8 @@ final class PayrollCalculationService
             }
 
             if ($existing !== null) {
+                // Revert any prior loan installment deductions linked to this run before recalculating
+                $this->loanService->revertInstallmentsForRun($existing);
                 // Delete previous employee calculations for this run
                 $existing->payrollEmployees()->forceDelete();
                 $payrollRun = $existing;
@@ -243,15 +263,19 @@ final class PayrollCalculationService
         Carbon $startDate,
         Carbon $endDate,
         bool $isCompanyEpfEnabled = true,
-        float $epfEmployeeRate = 0.08,
-        float $epfEmployerRate = 0.12,
-        float $etfEmployerRate = 0.03,
+        float $epfEmployeeRate = 8.00,
+        float $epfEmployerRate = 12.00,
+        float $etfEmployerRate = 3.00,
         float $shopOfficeNoPayDivisor = 30.0,
         float $wagesBoardNoPayDivisor = 26.0,
         float $otRateSingle = 1.50,
         float $otRateDouble = 2.00,
-        bool $requireApprovedOt = false
+        bool $requireApprovedOt = true,
+        ?int $periodYear = null,
+        ?int $periodMonth = null
     ): array {
+        $periodYear = $periodYear ?? $endDate->year;
+        $periodMonth = $periodMonth ?? $endDate->month;
         $paymentInfo = $employee->paymentInfo;
         $epfInfo = $employee->epfInfo;
         $designation = $employee->designation;
@@ -289,12 +313,13 @@ final class PayrollCalculationService
         $otHours = 0.00;
         $doubleOtHours = 0.00;
         $totalWorkedHours = 0.00;
+        $attendanceWarning = null;
 
         if ($attendanceLogs->isNotEmpty()) {
             foreach ($attendanceLogs as $log) {
                 $status = (string) $log->status;
                 $breakdown = is_array($log->calculation_breakdown) ? $log->calculation_breakdown : [];
-                $isPaid = $breakdown['is_paid'] ?? true;
+                $isPaid = $log->is_paid !== null ? (bool) $log->is_paid : (bool) ($breakdown['is_paid'] ?? true);
                 $isScheduledHalfDay = $breakdown['is_scheduled_half_day'] ?? false;
 
                 if ($status === 'leave') {
@@ -303,8 +328,12 @@ final class PayrollCalculationService
                     } else {
                         $noPayDays += 1.00;
                     }
-                } elseif (in_array($status, ['present', 'holiday', 'rest_day'], true)) {
-                    $workedDays += 1.00;
+                } elseif (in_array($status, ['present', 'late', 'holiday', 'rest_day'], true)) {
+                    if ($isPaid) {
+                        $workedDays += 1.00;
+                    } else {
+                        $noPayDays += 1.00;
+                    }
                 } elseif ($status === 'half_day') {
                     if ($isScheduledHalfDay || $isPaid) {
                         $workedDays += 1.00;
@@ -320,11 +349,11 @@ final class PayrollCalculationService
                 if ($requireApprovedOt) {
                     $dayOt = $log->approved_ot_hours !== null
                         ? (float) $log->approved_ot_hours
-                        : ($log->ot_approval_status === 'rejected' ? 0.00 : 0.00);
+                        : 0.00;
 
                     $dayDoubleOt = $log->approved_double_ot_hours !== null
                         ? (float) $log->approved_double_ot_hours
-                        : ($log->ot_approval_status === 'rejected' ? 0.00 : 0.00);
+                        : 0.00;
                 } else {
                     $dayOt = $log->approved_ot_hours !== null
                         ? (float) $log->approved_ot_hours
@@ -340,14 +369,32 @@ final class PayrollCalculationService
                 $totalWorkedHours += (float) $log->worked_hours;
             }
         } else {
-            // Default fallback if no daily logs exist
-            if ($paymentMode === 'monthly') {
-                $workedDays = 26.00;
-                $noPayDays = 0.00;
-            } else {
-                $workedDays = 0.00;
-                $noPayDays = 0.00;
+            $workedDays = 0.00;
+            $noPayDays = 0.00;
+            $attendanceWarning = 'No daily attendance records found for this payroll period.';
+        }
+
+        // Compute base earned basic salary BEFORE evaluating percentage_of_basic pay items
+        $noPayDeduction = 0.00;
+        $earnedBasic = 0.00;
+
+        if ($paymentMode === 'monthly') {
+            $divisor = $laborAct === 'wages_board' ? $wagesBoardNoPayDivisor : $shopOfficeNoPayDivisor;
+            if ($noPayDays > 0 && $divisor > 0) {
+                $noPayDeduction = round(($basicSalary / $divisor) * $noPayDays, 2);
             }
+            $earnedBasic = max(0.00, round($basicSalary - $noPayDeduction, 2));
+            $percentageBase = $basicSalary;
+        } elseif ($paymentMode === 'daily') {
+            $earnedBasic = round($dailyRate * $workedDays, 2);
+            $basicSalary = $earnedBasic;
+            $percentageBase = $earnedBasic;
+        } else {
+            // Hourly mode
+            $regularHours = max(0.00, $totalWorkedHours - ($otHours + $doubleOtHours));
+            $earnedBasic = round($hourlyRate * $regularHours, 2);
+            $basicSalary = $earnedBasic;
+            $percentageBase = $earnedBasic;
         }
 
         // 3. Dynamic Overtime Pay
@@ -363,6 +410,7 @@ final class PayrollCalculationService
 
         $recurringEarningsTotal = 0.00;
         $recurringEpfEarnings = 0.00;
+        $recurringEtfEarnings = 0.00;
         $recurringTaxableEarnings = 0.00;
         $recurringNonTaxableEarnings = 0.00;
         $recurringDeductionsTotal = 0.00;
@@ -376,13 +424,16 @@ final class PayrollCalculationService
 
             $amount = (float) $empPayItem->amount;
             if ($payItem->calculation_type === 'percentage_of_basic' && $payItem->percentage !== null) {
-                $amount = round($basicSalary * ((float) $payItem->percentage / 100.0), 2);
+                $amount = round($percentageBase * ((float) $payItem->percentage / 100.0), 2);
             }
 
             if ($payItem->item_type === 'earning') {
                 $recurringEarningsTotal += $amount;
                 if ($payItem->is_epf_eligible) {
                     $recurringEpfEarnings += $amount;
+                }
+                if ($payItem->is_etf_eligible) {
+                    $recurringEtfEarnings += $amount;
                 }
                 if ($payItem->is_taxable) {
                     $recurringTaxableEarnings += $amount;
@@ -397,6 +448,7 @@ final class PayrollCalculationService
                     'type' => 'earning',
                     'amount' => $amount,
                     'is_epf' => $payItem->is_epf_eligible,
+                    'is_etf' => $payItem->is_etf_eligible,
                     'is_taxable' => $payItem->is_taxable,
                 ];
             } elseif ($payItem->item_type === 'deduction') {
@@ -415,13 +467,14 @@ final class PayrollCalculationService
         $variableAdjustments = PayrollMonthlyAdjustment::query()
             ->where('tenant_id', $employee->tenant_id)
             ->where('employee_id', $employee->id)
-            ->where('period_year', $startDate->year)
-            ->where('period_month', $startDate->month)
+            ->where('period_year', $periodYear)
+            ->where('period_month', $periodMonth)
             ->whereIn('status', ['approved', 'processed'])
             ->get();
 
         $variableAdditionsTotal = 0.00;
         $variableEpfAdditions = 0.00;
+        $variableEtfAdditions = 0.00;
         $variableTaxableAdditions = 0.00;
         $variableNonTaxableAdditions = 0.00;
         $variableDeductionsTotal = 0.00;
@@ -433,6 +486,9 @@ final class PayrollCalculationService
                 $variableAdditionsTotal += $adjAmount;
                 if ($adj->is_epf_eligible) {
                     $variableEpfAdditions += $adjAmount;
+                }
+                if ($adj->is_etf_eligible) {
+                    $variableEtfAdditions += $adjAmount;
                 }
                 if ($adj->is_taxable) {
                     $variableTaxableAdditions += $adjAmount;
@@ -446,6 +502,7 @@ final class PayrollCalculationService
                     'type' => 'addition',
                     'amount' => $adjAmount,
                     'is_epf' => $adj->is_epf_eligible,
+                    'is_etf' => $adj->is_etf_eligible,
                     'is_taxable' => $adj->is_taxable,
                 ];
             } elseif ($adj->entry_type === 'deduction') {
@@ -462,8 +519,8 @@ final class PayrollCalculationService
         // 6. M04-P04: Active Staff Loan Installments
         $loanInstallments = EmployeeLoanInstallment::query()
             ->where('tenant_id', $employee->tenant_id)
-            ->where('due_year', $startDate->year)
-            ->where('due_month', $startDate->month)
+            ->where('due_year', $periodYear)
+            ->where('due_month', $periodMonth)
             ->whereIn('status', ['scheduled', 'deducted'])
             ->whereHas('loan', function ($q) use ($employee): void {
                 $q->where('employee_id', $employee->id)
@@ -488,34 +545,13 @@ final class PayrollCalculationService
             ];
         }
 
-        // Aggregate allowances
+        // Aggregate allowances, gross pay & statutory bases
         $totalAllowances = round($recurringEarningsTotal + $variableAdditionsTotal, 2);
-        $noPayDeduction = 0.00;
-        $earnedBasic = 0.00;
+        $grossPay = round($earnedBasic + $otPay + $totalAllowances, 2);
+        $epfEligibleEarnings = round($earnedBasic + $recurringEpfEarnings + $variableEpfAdditions, 2);
+        $etfEligibleEarnings = round($earnedBasic + $recurringEtfEarnings + $variableEtfAdditions, 2);
 
-        if ($paymentMode === 'monthly') {
-            $divisor = $laborAct === 'wages_board' ? $wagesBoardNoPayDivisor : $shopOfficeNoPayDivisor;
-            if ($noPayDays > 0 && $divisor > 0) {
-                $noPayDeduction = round(($basicSalary / $divisor) * $noPayDays, 2);
-            }
-            $earnedBasic = max(0.00, round($basicSalary - $noPayDeduction, 2));
-            $grossPay = round($earnedBasic + $otPay + $totalAllowances, 2);
-            $epfEligibleEarnings = round($earnedBasic + $recurringEpfEarnings + $variableEpfAdditions, 2);
-        } elseif ($paymentMode === 'daily') {
-            $earnedBasic = round($dailyRate * $workedDays, 2);
-            $grossPay = round($earnedBasic + $otPay + $totalAllowances, 2);
-            $epfEligibleEarnings = round($earnedBasic + $recurringEpfEarnings + $variableEpfAdditions, 2);
-            $basicSalary = $dailyRate;
-        } else {
-            // Hourly mode
-            $regularHours = max(0.00, $totalWorkedHours - ($otHours + $doubleOtHours));
-            $earnedBasic = round($hourlyRate * $regularHours, 2);
-            $grossPay = round($earnedBasic + $otPay + $totalAllowances, 2);
-            $epfEligibleEarnings = round($earnedBasic + $recurringEpfEarnings + $variableEpfAdditions, 2);
-            $basicSalary = $hourlyRate;
-        }
-
-        // 7. Statutory EPF & ETF
+        // 7. Statutory EPF & ETF (ETF computed strictly on ETF-eligible earnings excluding OT)
         $isEmployeeEpfMember = (bool) ($epfInfo?->is_epf_member ?? true);
         $statutory = $this->epfEtfCalculator->calculate(
             epfEligibleEarnings: $epfEligibleEarnings,
@@ -524,7 +560,8 @@ final class PayrollCalculationService
             isEmployeeEpfMember: $isEmployeeEpfMember,
             employeeRateOverride: $epfEmployeeRate,
             employerEpfRateOverride: $epfEmployerRate,
-            etfRateOverride: $etfEmployerRate
+            etfRateOverride: $etfEmployerRate,
+            etfEligibleEarnings: $etfEligibleEarnings
         );
 
         $isEpfEligible = $statutory['is_epf_eligible'];
@@ -562,6 +599,7 @@ final class PayrollCalculationService
                 'ot_hours' => $otHours,
                 'double_ot_hours' => $doubleOtHours,
                 'total_worked_hours' => $totalWorkedHours,
+                'warning' => $attendanceWarning,
             ],
             'overtime' => [
                 'single_hours' => $otHours,

@@ -138,7 +138,11 @@ export default function Index({
                 period_month: runForm.data.period_month,
             })
             .then((res) => {
-                setPreviewData(res.data.summary);
+                setPreviewData({
+                    ...res.data.summary,
+                    pending_ot_count: res.data.pending_ot_count ?? 0,
+                    pending_ot_hours: res.data.pending_ot_hours ?? 0,
+                });
             })
             .catch((err) => {
                 console.error(err);
@@ -558,6 +562,19 @@ export default function Index({
                                             </span>
                                         </div>
                                     </div>
+                                    {previewData.pending_ot_count > 0 && (
+                                        <div className="mt-2 p-2.5 rounded-lg bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] flex items-center justify-between gap-2">
+                                            <span>
+                                                <strong>{previewData.pending_ot_count}</strong> attendance record(s) have <strong>{previewData.pending_ot_hours}h</strong> of unapproved OT. Pending OT is excluded until approved.
+                                            </span>
+                                            <Link
+                                                href="/attendance/anomalies?tab=overtime"
+                                                className="px-2.5 py-1 rounded bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 font-semibold whitespace-nowrap transition"
+                                            >
+                                                Review OT
+                                            </Link>
+                                        </div>
+                                    )}
                                 </div>
                             )}
 

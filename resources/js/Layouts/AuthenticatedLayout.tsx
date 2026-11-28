@@ -141,12 +141,29 @@ export default function AuthenticatedLayout({
 
     const isSuperAdmin = Boolean(auth?.user?.is_super_admin);
     const isOwner = Boolean(auth?.user?.is_company_owner);
+    const userPermissions = auth?.user?.permissions ?? [];
+    const hasPerm = (permission: string) => isSuperAdmin || isOwner || userPermissions.includes(permission);
+    const hasAnyPerm = (list: string[]) => isSuperAdmin || isOwner || list.some((p) => userPermissions.includes(p));
+
     const isHod = Boolean(
-        auth?.user?.is_hod ||
-        auth?.user?.roles?.includes('Supervisor') ||
+        hasAnyPerm([
+            'attendance.hod_approve_ot',
+            'attendance.hr_confirm_ot',
+            'attendance.hod_approve_regularization',
+            'attendance.hr_confirm_regularization',
+            'leave.approve',
+            'shift_swap.approve_department',
+            'shift_swap.approve_all',
+            'evaluation.hod_submit',
+            'evaluation.hr_review',
+            'evaluation.view',
+            'hr.bypass_all',
+        ]) ||
+        (auth?.user?.is_hod && !userPermissions.length) ||
         isSuperAdmin ||
         isOwner
     );
+
     const canManage = Boolean(
         auth?.user?.can_manage ||
         auth?.user?.roles?.includes('Company Admin') ||
@@ -156,18 +173,60 @@ export default function AuthenticatedLayout({
         isOwner
     );
 
-    const canAccessAttendanceSettings = Boolean(
-        isSuperAdmin ||
-        isOwner ||
-        auth?.user?.roles?.includes('Company Admin') ||
-        auth?.user?.permissions?.includes('attendance.settings.view')
-    );
-
-    const canAccessSettings = Boolean(
+    const canAccessExecutiveDashboard = Boolean(
         isSuperAdmin ||
         isOwner ||
         auth?.user?.roles?.includes('Company Admin') ||
         auth?.user?.roles?.includes('HR Manager') ||
+        auth?.user?.roles?.includes('HR Executive') ||
+        hasAnyPerm(['payroll.view', 'user.view', 'access-control.view', 'employee.create'])
+    );
+
+    const canAccessWorkforceSection = hasAnyPerm([
+        'employee.create',
+        'employee.update',
+        'department.create',
+        'department.update',
+        'company.update',
+        'user.view',
+        'user.manage',
+        'access-control.view',
+        'access-control.manage',
+    ]);
+
+    const canAccessAmsSection = Boolean(
+        auth?.tenant?.is_ams_enabled &&
+        hasAnyPerm(['shift.view', 'roster.view', 'attendance.view', 'attendance.import', 'work-calendar.view'])
+    );
+
+    const canAccessPayrollSection = Boolean(
+        auth?.tenant?.is_payroll_enabled &&
+        hasPerm('payroll.view')
+    );
+
+    const canAccessReportsSection = hasAnyPerm([
+        'employee.view-sensitive',
+        'payroll.view',
+        'user.view',
+        'employee.create',
+    ]);
+
+    const canAccessAttendanceSettings = Boolean(
+        isSuperAdmin ||
+        isOwner ||
+        auth?.user?.roles?.includes('Company Admin') ||
+        hasAnyPerm(['attendance.settings.view', 'attendance.settings.manage'])
+    );
+
+    const canAccessBiometricSettings = Boolean(
+        isSuperAdmin ||
+        isOwner ||
+        auth?.user?.roles?.includes('Company Admin') ||
+        hasAnyPerm(['biometric-device.view', 'biometric-device.manage'])
+    );
+
+    const canAccessSettings = Boolean(
+        canAccessBiometricSettings ||
         canAccessAttendanceSettings
     );
 
@@ -186,9 +245,11 @@ export default function AuthenticatedLayout({
         }
     };
 
+    const cleanTitle = title ? title.replace(/\s+[—-]\s+EMS$/i, '') : 'Workspace';
+
     return (
         <div className={`min-h-screen ${fullHeight ? 'xl:h-screen xl:overflow-hidden' : ''} bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col selection:bg-indigo-500 selection:text-white transition-colors duration-200`}>
-            <Head title={title ? `${title} — EMS` : 'EMS'} />
+            <Head title={cleanTitle} />
 
             {/* Impersonation Banner for Super Admin */}
             {auth?.is_impersonating && (
@@ -246,9 +307,8 @@ export default function AuthenticatedLayout({
 
                     {/* Navigation Menu Links */}
                     <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-5">
-                        {/* Overview Section */}
                         {/* Overview (Reserved for Management / HR / Admins) */}
-                        {canManage && (
+                        {canAccessExecutiveDashboard && (
                             <div className="space-y-1">
                                 {!collapsed && (
                                     <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
@@ -286,6 +346,12 @@ export default function AuthenticatedLayout({
                                 <Receipt className="w-4 h-4 flex-shrink-0 text-emerald-500 dark:text-emerald-400" />
                                 {!collapsed && <span>My Payslips</span>}
                             </Link>
+                            {hasPerm('evaluation.view_own') && (
+                                <Link href="/portal/evaluations" className={navItemClass('/portal/evaluations')} title="My Performance Appraisals">
+                                    <Award className="w-4 h-4 flex-shrink-0 text-amber-500 dark:text-amber-400" />
+                                    {!collapsed && <span>My Appraisals</span>}
+                                </Link>
+                            )}
                         </div>
 
                         {/* Group 2: Team Approvals (HODs / Supervisors) */}
@@ -297,106 +363,142 @@ export default function AuthenticatedLayout({
                                         <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 font-mono">HOD</span>
                                     </p>
                                 )}
-                                <Link href="/attendance/anomalies" className={navItemClass('/attendance/anomalies')} title="Exceptions & Overtime Approvals">
-                                    <AlertTriangle className="w-4 h-4 flex-shrink-0 text-amber-500" />
-                                    {!collapsed && <span>Exceptions & OT Approvals</span>}
-                                </Link>
-                                <Link href="/attendance/regularizations" className={navItemClass('/attendance/regularizations')} title="Attendance Regularization Requests">
-                                    <CalendarRange className="w-4 h-4 flex-shrink-0 text-cyan-400" />
-                                    {!collapsed && <span>Regularization Claims</span>}
-                                </Link>
-                                <Link href="/leave/requests" className={navItemClass('/leave/requests')} title="Leave Applications Review">
-                                    <Palmtree className="w-4 h-4 flex-shrink-0 text-teal-400" />
-                                    {!collapsed && <span>Leave Approvals</span>}
-                                </Link>
-                                <Link href="/roster/shift-swaps" className={navItemClass('/roster/shift-swaps')} title="Shift Swap Review">
-                                    <ArrowLeftRight className="w-4 h-4 flex-shrink-0 text-indigo-400" />
-                                    {!collapsed && <span>Shift Swap Reviews</span>}
-                                </Link>
-                                <Link href="/evaluations" className={navItemClass('/evaluations')} title="Performance & KPI Appraisals">
-                                    <Award className="w-4 h-4 flex-shrink-0 text-amber-500" />
-                                    {!collapsed && <span>Team Appraisals</span>}
-                                </Link>
+                                {hasAnyPerm(['attendance.hod_approve_ot', 'attendance.hr_confirm_ot', 'attendance.correct', 'attendance.view', 'hr.bypass_all']) && (
+                                    <Link href="/attendance/anomalies" className={navItemClass('/attendance/anomalies')} title="Exceptions & Overtime Approvals">
+                                        <AlertTriangle className="w-4 h-4 flex-shrink-0 text-amber-500" />
+                                        {!collapsed && <span>Exceptions & OT Approvals</span>}
+                                    </Link>
+                                )}
+                                {hasAnyPerm(['attendance.hod_approve_regularization', 'attendance.hr_confirm_regularization', 'attendance.view', 'hr.bypass_all']) && (
+                                    <Link href="/attendance/regularizations" className={navItemClass('/attendance/regularizations')} title="Attendance Regularization Requests">
+                                        <CalendarRange className="w-4 h-4 flex-shrink-0 text-cyan-400" />
+                                        {!collapsed && <span>Regularization Claims</span>}
+                                    </Link>
+                                )}
+                                {hasAnyPerm(['leave.approve', 'leave.manage-types', 'hr.bypass_all']) && (
+                                    <Link href="/leave/requests" className={navItemClass('/leave/requests')} title="Leave Applications Review">
+                                        <Palmtree className="w-4 h-4 flex-shrink-0 text-teal-400" />
+                                        {!collapsed && <span>Leave Approvals</span>}
+                                    </Link>
+                                )}
+                                {hasAnyPerm(['shift_swap.view', 'shift_swap.approve_department', 'shift_swap.approve_all']) && (
+                                    <Link href="/roster/shift-swaps" className={navItemClass('/roster/shift-swaps')} title="Shift Swap Review">
+                                        <ArrowLeftRight className="w-4 h-4 flex-shrink-0 text-indigo-400" />
+                                        {!collapsed && <span>Shift Swap Reviews</span>}
+                                    </Link>
+                                )}
+                                {hasAnyPerm(['evaluation.view', 'evaluation.hod_submit', 'evaluation.hr_review']) && (
+                                    <Link href="/evaluations" className={navItemClass('/evaluations')} title="Performance & KPI Appraisals">
+                                        <Award className="w-4 h-4 flex-shrink-0 text-amber-500" />
+                                        {!collapsed && <span>Team Appraisals</span>}
+                                    </Link>
+                                )}
                             </div>
                         )}
 
-                        {/* Group 3: Management Modules (HR & Administrators) */}
+                        {/* Group 3: Management Modules (Permission-Gated) */}
                         {canManage && (
                             <>
                                 {/* Workforce & Organization */}
-                                <div className="space-y-1 pt-1">
-                                    {!collapsed && (
-                                        <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                                            Workforce & Org
-                                        </p>
-                                    )}
-                                    <Link href="/employees" className={navItemClass('/employees')} title="Employees">
-                                        <Users className="w-4 h-4 flex-shrink-0" />
-                                        {!collapsed && <span>Employees Master</span>}
-                                    </Link>
-                                    <Link href="/departments" className={navItemClass('/departments')} title="Departments & HODs">
-                                        <FolderTree className="w-4 h-4 flex-shrink-0" />
-                                        {!collapsed && <span>Departments & HODs</span>}
-                                    </Link>
-                                    <Link href="/company/profile" className={navItemClass('/company/profile')} title="Company Profile">
-                                        <Building2 className="w-4 h-4 flex-shrink-0" />
-                                        {!collapsed && <span>Company Profile</span>}
-                                    </Link>
-                                    <Link href="/users" className={navItemClass('/users')} title="User Accounts">
-                                        <UserCheck className="w-4 h-4 flex-shrink-0" />
-                                        {!collapsed && <span>User Accounts</span>}
-                                    </Link>
-                                    <Link href="/access-control" className={navItemClass('/access-control')} title="Access Control & Permissions">
-                                        <ShieldCheck className="w-4 h-4 flex-shrink-0" />
-                                        {!collapsed && <span>Roles & Permissions</span>}
-                                    </Link>
-                                </div>
+                                {canAccessWorkforceSection && (
+                                    <div className="space-y-1 pt-1">
+                                        {!collapsed && (
+                                            <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                                                Workforce & Org
+                                            </p>
+                                        )}
+                                        {hasPerm('employee.view') && (
+                                            <Link href="/employees" className={navItemClass('/employees')} title="Employees">
+                                                <Users className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>Employees Master</span>}
+                                            </Link>
+                                        )}
+                                        {hasPerm('department.view') && (
+                                            <Link href="/departments" className={navItemClass('/departments')} title="Departments & HODs">
+                                                <FolderTree className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>Departments & HODs</span>}
+                                            </Link>
+                                        )}
+                                        {hasAnyPerm(['company.update', 'company.view']) && hasAnyPerm(['company.update', 'user.view', 'employee.create']) && (
+                                            <Link href="/company/profile" className={navItemClass('/company/profile')} title="Company Profile">
+                                                <Building2 className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>Company Profile</span>}
+                                            </Link>
+                                        )}
+                                        {hasAnyPerm(['user.view', 'user.manage']) && (
+                                            <Link href="/users" className={navItemClass('/users')} title="User Accounts">
+                                                <UserCheck className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>User Accounts</span>}
+                                            </Link>
+                                        )}
+                                        {hasAnyPerm(['access-control.view', 'access-control.manage']) && (
+                                            <Link href="/access-control" className={navItemClass('/access-control')} title="Access Control & Permissions">
+                                                <ShieldCheck className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>Roles & Permissions</span>}
+                                            </Link>
+                                        )}
+                                    </div>
+                                )}
 
                                 {/* Time & Attendance (AMS) */}
-                                {auth?.tenant?.is_ams_enabled && (
+                                {canAccessAmsSection && (
                                     <div className="space-y-1 pt-1">
                                         {!collapsed && (
                                             <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                                                 Time & Attendance
                                             </p>
                                         )}
-                                        <Link href="/shifts" className={navItemClass('/shifts')} title="Shift Definitions & Master Timings">
-                                            <Clock className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Shift Master</span>}
-                                        </Link>
-                                        <Link href="/roster/patterns" className={navItemClass('/roster/patterns')} title="Shift Groups & Rotation Templates">
-                                            <Sparkles className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Shift Groups & Patterns</span>}
-                                        </Link>
-                                        <Link href="/roster" className={navItemClass('/roster')} title="Monthly Duty Roster Calendar">
-                                            <CalendarRange className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Duty Roster</span>}
-                                        </Link>
-                                        <Link href="/attendance/daily" className={navItemClass('/attendance/daily')} title="Daily Attendance Ledger">
-                                            <CalendarCheck className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Daily Attendance</span>}
-                                        </Link>
-                                        <Link href="/attendance/timesheet" className={navItemClass('/attendance/timesheet')} title="Monthly Timesheets & Reconciliation">
-                                            <Calendar className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Monthly Timesheet</span>}
-                                        </Link>
-                                        <Link href="/attendance/logs" className={navItemClass('/attendance/logs')} title="Biometric Raw Punch Logs">
-                                            <Fingerprint className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Attendance Logs</span>}
-                                        </Link>
-                                        <Link href="/attendance/import" className={navItemClass('/attendance/import')} title="Biometric Ingestion">
-                                            <FileSpreadsheet className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Biometric Import</span>}
-                                        </Link>
-                                        <Link href="/work-calendar" className={navItemClass('/work-calendar')} title="Work Calendar & Holidays">
-                                            <CalendarDays className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Work Calendar & Holidays</span>}
-                                        </Link>
+                                        {hasPerm('shift.view') && (
+                                            <Link href="/shifts" className={navItemClass('/shifts')} title="Shift Definitions & Master Timings">
+                                                <Clock className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>Shift Master</span>}
+                                            </Link>
+                                        )}
+                                        {hasPerm('roster.view') && (
+                                            <>
+                                                <Link href="/roster/patterns" className={navItemClass('/roster/patterns')} title="Shift Groups & Rotation Templates">
+                                                    <Sparkles className="w-4 h-4 flex-shrink-0" />
+                                                    {!collapsed && <span>Shift Groups & Patterns</span>}
+                                                </Link>
+                                                <Link href="/roster" className={navItemClass('/roster')} title="Monthly Duty Roster Calendar">
+                                                    <CalendarRange className="w-4 h-4 flex-shrink-0" />
+                                                    {!collapsed && <span>Duty Roster</span>}
+                                                </Link>
+                                            </>
+                                        )}
+                                        {hasPerm('attendance.view') && (
+                                            <>
+                                                <Link href="/attendance/daily" className={navItemClass('/attendance/daily')} title="Daily Attendance Ledger">
+                                                    <CalendarCheck className="w-4 h-4 flex-shrink-0" />
+                                                    {!collapsed && <span>Daily Attendance</span>}
+                                                </Link>
+                                                <Link href="/attendance/timesheet" className={navItemClass('/attendance/timesheet')} title="Monthly Timesheets & Reconciliation">
+                                                    <Calendar className="w-4 h-4 flex-shrink-0" />
+                                                    {!collapsed && <span>Monthly Timesheet</span>}
+                                                </Link>
+                                                <Link href="/attendance/logs" className={navItemClass('/attendance/logs')} title="Biometric Raw Punch Logs">
+                                                    <Fingerprint className="w-4 h-4 flex-shrink-0" />
+                                                    {!collapsed && <span>Attendance Logs</span>}
+                                                </Link>
+                                            </>
+                                        )}
+                                        {hasPerm('attendance.import') && (
+                                            <Link href="/attendance/import" className={navItemClass('/attendance/import')} title="Biometric Ingestion">
+                                                <FileSpreadsheet className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>Biometric Import</span>}
+                                            </Link>
+                                        )}
+                                        {hasPerm('work-calendar.view') && (
+                                            <Link href="/work-calendar" className={navItemClass('/work-calendar')} title="Work Calendar & Holidays">
+                                                <CalendarDays className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>Work Calendar & Holidays</span>}
+                                            </Link>
+                                        )}
                                     </div>
                                 )}
 
                                 {/* Payroll & Finance */}
-                                {auth?.tenant?.is_payroll_enabled && (
+                                {canAccessPayrollSection && (
                                     <div className="space-y-1 pt-1">
                                         {!collapsed && (
                                             <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
@@ -423,17 +525,19 @@ export default function AuthenticatedLayout({
                                 )}
 
                                 {/* Reports & Analytics */}
-                                <div className="space-y-1 pt-1">
-                                    {!collapsed && (
-                                        <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                                            Intelligence & Reports
-                                        </p>
-                                    )}
-                                    <Link href="/reports/custom" className={navItemClass('/reports/custom')} title="Custom HR Report Builder">
-                                        <FileText className="w-4 h-4 flex-shrink-0" />
-                                        {!collapsed && <span>Custom HR Builder</span>}
-                                    </Link>
-                                </div>
+                                {canAccessReportsSection && (
+                                    <div className="space-y-1 pt-1">
+                                        {!collapsed && (
+                                            <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                                                Intelligence & Reports
+                                            </p>
+                                        )}
+                                        <Link href="/reports/custom" className={navItemClass('/reports/custom')} title="Custom HR Report Builder">
+                                            <FileText className="w-4 h-4 flex-shrink-0" />
+                                            {!collapsed && <span>Custom HR Builder</span>}
+                                        </Link>
+                                    </div>
+                                )}
 
                                 {/* Settings */}
                                 {canAccessSettings && (
@@ -443,10 +547,12 @@ export default function AuthenticatedLayout({
                                                 Settings
                                             </p>
                                         )}
-                                        <Link href="/settings/biometric" className={navItemClass('/settings/biometric')} title="Biometric Device Configuration">
-                                            <Cpu className="w-4 h-4 flex-shrink-0" />
-                                            {!collapsed && <span>Biometric Config</span>}
-                                        </Link>
+                                        {canAccessBiometricSettings && (
+                                            <Link href="/settings/biometric" className={navItemClass('/settings/biometric')} title="Biometric Device Configuration">
+                                                <Cpu className="w-4 h-4 flex-shrink-0" />
+                                                {!collapsed && <span>Biometric Config</span>}
+                                            </Link>
+                                        )}
                                         {canAccessAttendanceSettings && (
                                             <Link href="/settings/attendance" className={navItemClass('/settings/attendance')} title="Attendance Policy & Engine Settings">
                                                 <SlidersHorizontal className="w-4 h-4 flex-shrink-0" />
@@ -550,7 +656,7 @@ export default function AuthenticatedLayout({
 
                     <nav className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
                         {/* Executive Overview (Management / HR only) */}
-                        {canManage && (
+                        {canAccessExecutiveDashboard && (
                             <div className="space-y-1">
                                 <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                                     Executive Suite
@@ -583,6 +689,12 @@ export default function AuthenticatedLayout({
                                 <Receipt className="w-4 h-4 flex-shrink-0 text-emerald-500 dark:text-emerald-400" />
                                 <span>My Payslips</span>
                             </Link>
+                            {hasPerm('evaluation.view_own') && (
+                                <Link href="/portal/evaluations" className={navItemClass('/portal/evaluations')} onClick={() => setMobileOpen(false)}>
+                                    <Award className="w-4 h-4 flex-shrink-0 text-amber-500 dark:text-amber-400" />
+                                    <span>My Appraisals</span>
+                                </Link>
+                            )}
                         </div>
 
                         {/* Group 2: Team Approvals (HODs / Supervisors) */}
@@ -592,99 +704,135 @@ export default function AuthenticatedLayout({
                                     <span>Team Approvals</span>
                                     <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/10 text-amber-400 font-mono">HOD</span>
                                 </p>
-                                <Link href="/attendance/anomalies" className={navItemClass('/attendance/anomalies')} onClick={() => setMobileOpen(false)}>
-                                    <AlertTriangle className="w-4 h-4 flex-shrink-0 text-amber-500" />
-                                    <span>Exceptions & OT Approvals</span>
-                                </Link>
-                                <Link href="/attendance/regularizations" className={navItemClass('/attendance/regularizations')} onClick={() => setMobileOpen(false)}>
-                                    <CalendarRange className="w-4 h-4 flex-shrink-0 text-cyan-400" />
-                                    <span>Regularization Claims</span>
-                                </Link>
-                                <Link href="/leave/requests" className={navItemClass('/leave/requests')} onClick={() => setMobileOpen(false)}>
-                                    <Palmtree className="w-4 h-4 flex-shrink-0 text-teal-400" />
-                                    <span>Leave Approvals</span>
-                                </Link>
-                                <Link href="/roster/shift-swaps" className={navItemClass('/roster/shift-swaps')} onClick={() => setMobileOpen(false)}>
-                                    <ArrowLeftRight className="w-4 h-4 flex-shrink-0 text-indigo-400" />
-                                    <span>Shift Swap Reviews</span>
-                                </Link>
-                                <Link href="/evaluations" className={navItemClass('/evaluations')} onClick={() => setMobileOpen(false)}>
-                                    <Award className="w-4 h-4 flex-shrink-0 text-amber-500" />
-                                    <span>Team Appraisals</span>
-                                </Link>
+                                {hasAnyPerm(['attendance.hod_approve_ot', 'attendance.hr_confirm_ot', 'attendance.correct', 'attendance.view', 'hr.bypass_all']) && (
+                                    <Link href="/attendance/anomalies" className={navItemClass('/attendance/anomalies')} onClick={() => setMobileOpen(false)}>
+                                        <AlertTriangle className="w-4 h-4 flex-shrink-0 text-amber-500" />
+                                        <span>Exceptions & OT Approvals</span>
+                                    </Link>
+                                )}
+                                {hasAnyPerm(['attendance.hod_approve_regularization', 'attendance.hr_confirm_regularization', 'attendance.view', 'hr.bypass_all']) && (
+                                    <Link href="/attendance/regularizations" className={navItemClass('/attendance/regularizations')} onClick={() => setMobileOpen(false)}>
+                                        <CalendarRange className="w-4 h-4 flex-shrink-0 text-cyan-400" />
+                                        <span>Regularization Claims</span>
+                                    </Link>
+                                )}
+                                {hasAnyPerm(['leave.approve', 'leave.manage-types', 'hr.bypass_all']) && (
+                                    <Link href="/leave/requests" className={navItemClass('/leave/requests')} onClick={() => setMobileOpen(false)}>
+                                        <Palmtree className="w-4 h-4 flex-shrink-0 text-teal-400" />
+                                        <span>Leave Approvals</span>
+                                    </Link>
+                                )}
+                                {hasAnyPerm(['shift_swap.view', 'shift_swap.approve_department', 'shift_swap.approve_all']) && (
+                                    <Link href="/roster/shift-swaps" className={navItemClass('/roster/shift-swaps')} onClick={() => setMobileOpen(false)}>
+                                        <ArrowLeftRight className="w-4 h-4 flex-shrink-0 text-indigo-400" />
+                                        <span>Shift Swap Reviews</span>
+                                    </Link>
+                                )}
+                                {hasAnyPerm(['evaluation.view', 'evaluation.hod_submit', 'evaluation.hr_review']) && (
+                                    <Link href="/evaluations" className={navItemClass('/evaluations')} onClick={() => setMobileOpen(false)}>
+                                        <Award className="w-4 h-4 flex-shrink-0 text-amber-500" />
+                                        <span>Team Appraisals</span>
+                                    </Link>
+                                )}
                             </div>
                         )}
 
-                        {/* Group 3: Management Modules (HR & Administrators) */}
+                        {/* Group 3: Management Modules (Permission-Gated) */}
                         {canManage && (
                             <>
-                                <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
-                                    <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                                        Workforce & Org
-                                    </p>
-                                    <Link href="/employees" className={navItemClass('/employees')} onClick={() => setMobileOpen(false)}>
-                                        <Users className="w-4 h-4 flex-shrink-0" />
-                                        <span>Employees Master</span>
-                                    </Link>
-                                    <Link href="/departments" className={navItemClass('/departments')} onClick={() => setMobileOpen(false)}>
-                                        <FolderTree className="w-4 h-4 flex-shrink-0" />
-                                        <span>Departments & HODs</span>
-                                    </Link>
-                                    <Link href="/company/profile" className={navItemClass('/company/profile')} onClick={() => setMobileOpen(false)}>
-                                        <Building2 className="w-4 h-4 flex-shrink-0" />
-                                        <span>Company Profile</span>
-                                    </Link>
-                                    <Link href="/users" className={navItemClass('/users')} onClick={() => setMobileOpen(false)}>
-                                        <UserCheck className="w-4 h-4 flex-shrink-0" />
-                                        <span>User Accounts</span>
-                                    </Link>
-                                    <Link href="/access-control" className={navItemClass('/access-control')} onClick={() => setMobileOpen(false)}>
-                                        <ShieldCheck className="w-4 h-4 flex-shrink-0" />
-                                        <span>Roles & Permissions</span>
-                                    </Link>
-                                </div>
+                                {canAccessWorkforceSection && (
+                                    <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
+                                        <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                                            Workforce & Org
+                                        </p>
+                                        {hasPerm('employee.view') && (
+                                            <Link href="/employees" className={navItemClass('/employees')} onClick={() => setMobileOpen(false)}>
+                                                <Users className="w-4 h-4 flex-shrink-0" />
+                                                <span>Employees Master</span>
+                                            </Link>
+                                        )}
+                                        {hasPerm('department.view') && (
+                                            <Link href="/departments" className={navItemClass('/departments')} onClick={() => setMobileOpen(false)}>
+                                                <FolderTree className="w-4 h-4 flex-shrink-0" />
+                                                <span>Departments & HODs</span>
+                                            </Link>
+                                        )}
+                                        {hasAnyPerm(['company.update', 'user.view', 'employee.create']) && (
+                                            <Link href="/company/profile" className={navItemClass('/company/profile')} onClick={() => setMobileOpen(false)}>
+                                                <Building2 className="w-4 h-4 flex-shrink-0" />
+                                                <span>Company Profile</span>
+                                            </Link>
+                                        )}
+                                        {hasAnyPerm(['user.view', 'user.manage']) && (
+                                            <Link href="/users" className={navItemClass('/users')} onClick={() => setMobileOpen(false)}>
+                                                <UserCheck className="w-4 h-4 flex-shrink-0" />
+                                                <span>User Accounts</span>
+                                            </Link>
+                                        )}
+                                        {hasAnyPerm(['access-control.view', 'access-control.manage']) && (
+                                            <Link href="/access-control" className={navItemClass('/access-control')} onClick={() => setMobileOpen(false)}>
+                                                <ShieldCheck className="w-4 h-4 flex-shrink-0" />
+                                                <span>Roles & Permissions</span>
+                                            </Link>
+                                        )}
+                                    </div>
+                                )}
 
-                                {auth?.tenant?.is_ams_enabled && (
+                                {canAccessAmsSection && (
                                     <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
                                         <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                                             Time & Attendance
                                         </p>
-                                        <Link href="/shifts" className={navItemClass('/shifts')} onClick={() => setMobileOpen(false)}>
-                                            <Clock className="w-4 h-4 flex-shrink-0" />
-                                            <span>Shift Master</span>
-                                        </Link>
-                                        <Link href="/roster/patterns" className={navItemClass('/roster/patterns')} onClick={() => setMobileOpen(false)}>
-                                            <Sparkles className="w-4 h-4 flex-shrink-0" />
-                                            <span>Shift Groups & Patterns</span>
-                                        </Link>
-                                        <Link href="/roster" className={navItemClass('/roster')} onClick={() => setMobileOpen(false)}>
-                                            <CalendarRange className="w-4 h-4 flex-shrink-0" />
-                                            <span>Duty Roster</span>
-                                        </Link>
-                                        <Link href="/attendance/daily" className={navItemClass('/attendance/daily')} onClick={() => setMobileOpen(false)}>
-                                            <CalendarCheck className="w-4 h-4 flex-shrink-0" />
-                                            <span>Daily Attendance</span>
-                                        </Link>
-                                        <Link href="/attendance/timesheet" className={navItemClass('/attendance/timesheet')} onClick={() => setMobileOpen(false)}>
-                                            <Calendar className="w-4 h-4 flex-shrink-0" />
-                                            <span>Monthly Timesheet</span>
-                                        </Link>
-                                        <Link href="/attendance/logs" className={navItemClass('/attendance/logs')} onClick={() => setMobileOpen(false)}>
-                                            <Fingerprint className="w-4 h-4 flex-shrink-0" />
-                                            <span>Attendance Logs</span>
-                                        </Link>
-                                        <Link href="/attendance/import" className={navItemClass('/attendance/import')} onClick={() => setMobileOpen(false)}>
-                                            <FileSpreadsheet className="w-4 h-4 flex-shrink-0" />
-                                            <span>Biometric Import</span>
-                                        </Link>
-                                        <Link href="/work-calendar" className={navItemClass('/work-calendar')} onClick={() => setMobileOpen(false)}>
-                                            <CalendarDays className="w-4 h-4 flex-shrink-0" />
-                                            <span>Work Calendar</span>
-                                        </Link>
+                                        {hasPerm('shift.view') && (
+                                            <Link href="/shifts" className={navItemClass('/shifts')} onClick={() => setMobileOpen(false)}>
+                                                <Clock className="w-4 h-4 flex-shrink-0" />
+                                                <span>Shift Master</span>
+                                            </Link>
+                                        )}
+                                        {hasPerm('roster.view') && (
+                                            <>
+                                                <Link href="/roster/patterns" className={navItemClass('/roster/patterns')} onClick={() => setMobileOpen(false)}>
+                                                    <Sparkles className="w-4 h-4 flex-shrink-0" />
+                                                    <span>Shift Groups & Patterns</span>
+                                                </Link>
+                                                <Link href="/roster" className={navItemClass('/roster')} onClick={() => setMobileOpen(false)}>
+                                                    <CalendarRange className="w-4 h-4 flex-shrink-0" />
+                                                    <span>Duty Roster</span>
+                                                </Link>
+                                            </>
+                                        )}
+                                        {hasPerm('attendance.view') && (
+                                            <>
+                                                <Link href="/attendance/daily" className={navItemClass('/attendance/daily')} onClick={() => setMobileOpen(false)}>
+                                                    <CalendarCheck className="w-4 h-4 flex-shrink-0" />
+                                                    <span>Daily Attendance</span>
+                                                </Link>
+                                                <Link href="/attendance/timesheet" className={navItemClass('/attendance/timesheet')} onClick={() => setMobileOpen(false)}>
+                                                    <Calendar className="w-4 h-4 flex-shrink-0" />
+                                                    <span>Monthly Timesheet</span>
+                                                </Link>
+                                                <Link href="/attendance/logs" className={navItemClass('/attendance/logs')} onClick={() => setMobileOpen(false)}>
+                                                    <Fingerprint className="w-4 h-4 flex-shrink-0" />
+                                                    <span>Attendance Logs</span>
+                                                </Link>
+                                            </>
+                                        )}
+                                        {hasPerm('attendance.import') && (
+                                            <Link href="/attendance/import" className={navItemClass('/attendance/import')} onClick={() => setMobileOpen(false)}>
+                                                <FileSpreadsheet className="w-4 h-4 flex-shrink-0" />
+                                                <span>Biometric Import</span>
+                                            </Link>
+                                        )}
+                                        {hasPerm('work-calendar.view') && (
+                                            <Link href="/work-calendar" className={navItemClass('/work-calendar')} onClick={() => setMobileOpen(false)}>
+                                                <CalendarDays className="w-4 h-4 flex-shrink-0" />
+                                                <span>Work Calendar</span>
+                                            </Link>
+                                        )}
                                     </div>
                                 )}
 
-                                {auth?.tenant?.is_payroll_enabled && (
+                                {canAccessPayrollSection && (
                                     <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
                                         <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                                             Payroll & Finance
@@ -708,25 +856,29 @@ export default function AuthenticatedLayout({
                                     </div>
                                 )}
 
-                                <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
-                                    <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
-                                        Intelligence & Reports
-                                    </p>
-                                    <Link href="/reports/custom" className={navItemClass('/reports/custom')} onClick={() => setMobileOpen(false)}>
-                                        <FileText className="w-4 h-4 flex-shrink-0" />
-                                        <span>Custom HR Builder</span>
-                                    </Link>
-                                </div>
+                                {canAccessReportsSection && (
+                                    <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
+                                        <p className="px-3 text-[10px] font-bold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
+                                            Intelligence & Reports
+                                        </p>
+                                        <Link href="/reports/custom" className={navItemClass('/reports/custom')} onClick={() => setMobileOpen(false)}>
+                                            <FileText className="w-4 h-4 flex-shrink-0" />
+                                            <span>Custom HR Builder</span>
+                                        </Link>
+                                    </div>
+                                )}
 
                                 {canAccessSettings && (
                                     <div className="space-y-1 pt-2 border-t border-slate-200 dark:border-slate-800">
                                         <p className="px-3 text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider">
                                             Settings
                                         </p>
-                                        <Link href="/settings/biometric" className={navItemClass('/settings/biometric')} onClick={() => setMobileOpen(false)}>
-                                            <Cpu className="w-4 h-4 flex-shrink-0" />
-                                            <span>Biometric Config</span>
-                                        </Link>
+                                        {canAccessBiometricSettings && (
+                                            <Link href="/settings/biometric" className={navItemClass('/settings/biometric')} onClick={() => setMobileOpen(false)}>
+                                                <Cpu className="w-4 h-4 flex-shrink-0" />
+                                                <span>Biometric Config</span>
+                                            </Link>
+                                        )}
                                         {canAccessAttendanceSettings && (
                                             <Link href="/settings/attendance" className={navItemClass('/settings/attendance')} onClick={() => setMobileOpen(false)}>
                                                 <SlidersHorizontal className="w-4 h-4 flex-shrink-0" />

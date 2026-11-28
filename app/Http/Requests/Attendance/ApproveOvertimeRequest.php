@@ -10,7 +10,11 @@ final class ApproveOvertimeRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() !== null;
+        return (bool) $this->user()?->canAny([
+            'attendance.hod_approve_ot',
+            'attendance.hr_confirm_ot',
+            'hr.bypass_all',
+        ]);
     }
 
     /**

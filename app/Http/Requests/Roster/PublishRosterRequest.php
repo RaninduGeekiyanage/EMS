@@ -10,7 +10,7 @@ final class PublishRosterRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user() === null || $this->user()->can('roster.publish');
+        return (bool) $this->user()?->can('roster.publish');
     }
 
     /**

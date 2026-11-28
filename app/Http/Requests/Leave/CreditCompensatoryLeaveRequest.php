@@ -13,7 +13,7 @@ final class CreditCompensatoryLeaveRequest extends FormRequest
      */
     public function authorize(): bool
     {
-        return true;
+        return (bool) $this->user()?->canAny(['leave.manage-types', 'leave.approve']);
     }
 
     /**

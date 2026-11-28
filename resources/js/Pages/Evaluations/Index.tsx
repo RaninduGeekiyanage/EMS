@@ -485,6 +485,9 @@ export default function EvaluationsIndex({
                         <div className="relative w-full md:w-80">
                             <Search className="w-4 h-4 absolute left-3 top-3 text-slate-500" />
                             <input
+                                id="evaluations-search"
+                                name="search"
+                                aria-label="Search evaluations by employee name or ID"
                                 type="text"
                                 value={searchTerm}
                                 onChange={(e) => setSearchTerm(e.target.value)}
@@ -498,6 +501,9 @@ export default function EvaluationsIndex({
                         <div className="flex flex-wrap items-center gap-2 w-full md:w-auto">
                             {/* Period Filter */}
                             <select
+                                id="evaluations-period-filter"
+                                name="period"
+                                aria-label="Filter by Evaluation Period"
                                 value={selectedPeriod}
                                 onChange={(e) => {
                                     setSelectedPeriod(e.target.value);
@@ -515,6 +521,9 @@ export default function EvaluationsIndex({
 
                             {/* Department Filter */}
                             <select
+                                id="evaluations-department-filter"
+                                name="department_id"
+                                aria-label="Filter by Department"
                                 value={selectedDept}
                                 onChange={(e) => {
                                     setSelectedDept(e.target.value);
@@ -532,6 +541,9 @@ export default function EvaluationsIndex({
 
                             {/* Status Filter */}
                             <select
+                                id="evaluations-status-filter"
+                                name="status"
+                                aria-label="Filter by Evaluation Status"
                                 value={selectedStatus}
                                 onChange={(e) => {
                                     setSelectedStatus(e.target.value);
