@@ -7,13 +7,20 @@
         <title inertia>{{ config('app.name', 'EMS') }}</title>
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <!-- Theme Detection to prevent FOUC -->
+        <!-- Theme & Font Size Detection to prevent FOUC -->
         <script>
             if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
             } else {
                 document.documentElement.classList.remove('dark');
             }
+            (function () {
+                var fs = localStorage.getItem('ems_font_size');
+                if (fs !== 'small' && fs !== 'medium' && fs !== 'large') {
+                    fs = 'small';
+                }
+                document.documentElement.setAttribute('data-font-size', fs);
+            })();
         </script>
 
         <!-- Scripts & Styles -->

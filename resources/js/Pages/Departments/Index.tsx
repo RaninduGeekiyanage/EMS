@@ -179,39 +179,39 @@ export default function Index({ departmentTree, departments, employees = [] }: P
 
                         <div>
                             <div className="flex items-center gap-2">
-                                <h4 className="text-sm font-semibold text-white tracking-tight">
+                                <h4 className="text-sm font-semibold text-slate-900 dark:text-white tracking-tight">
                                     {dept.name}
                                 </h4>
                                 {dept.code && (
-                                    <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">
+                                    <span className="text-[0.625rem] font-mono px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
                                         {dept.code}
                                     </span>
                                 )}
                                 {!dept.is_active && (
-                                    <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                                    <span className="text-[0.625rem] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-rose-500/10 text-rose-400 border border-rose-500/20">
                                         Inactive
                                     </span>
                                 )}
                             </div>
 
                             {dept.cost_center && (
-                                <p className="text-xs text-slate-400 mt-1 flex items-center gap-1.5">
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 flex items-center gap-1.5">
                                     <DollarSign className="w-3.5 h-3.5 text-emerald-400" />
-                                    Cost Center: <span className="text-slate-300 font-mono">{dept.cost_center}</span>
+                                    Cost Center: <span className="text-slate-700 dark:text-slate-300 font-mono">{dept.cost_center}</span>
                                 </p>
                             )}
 
                             {/* HOD Indicator Badge */}
                             {dept.head?.employee ? (
                                 <div className="mt-2 flex items-center gap-2">
-                                    <span className="text-[11px] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-lg flex items-center gap-1.5 shadow-sm">
+                                    <span className="text-[0.6875rem] font-medium text-amber-300 bg-amber-500/10 border border-amber-500/20 px-2.5 py-0.5 rounded-lg flex items-center gap-1.5 shadow-sm">
                                         <Crown className="w-3 h-3 text-amber-400" />
-                                        HOD: {dept.head.employee.full_name} <span className="font-mono text-[10px] text-amber-400/80">({dept.head.employee.emp_no})</span>
+                                        HOD: {dept.head.employee.full_name} <span className="font-mono text-[0.625rem] text-amber-400/80">({dept.head.employee.emp_no})</span>
                                     </span>
                                     <button
                                         type="button"
                                         onClick={() => openHodModal(dept)}
-                                        className="text-[10px] text-slate-400 hover:text-white underline transition"
+                                        className="text-[0.625rem] text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white underline transition"
                                     >
                                         Change
                                     </button>
@@ -221,7 +221,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                                     <button
                                         type="button"
                                         onClick={() => openHodModal(dept)}
-                                        className="text-[11px] text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 px-2 py-0.5 rounded-lg transition"
+                                        className="text-[0.6875rem] text-indigo-400 hover:text-indigo-300 font-medium flex items-center gap-1 bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/20 px-2 py-0.5 rounded-lg transition"
                                     >
                                         <UserCheck className="w-3 h-3" />
                                         Assign HOD
@@ -233,7 +233,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
 
                     <div className="flex items-center gap-2">
                         {hasChildren && (
-                            <span className="text-xs text-slate-400 px-2.5 py-1 rounded-lg bg-slate-800/80 border border-slate-700 hidden sm:inline-block">
+                            <span className="text-xs text-slate-500 dark:text-slate-400 px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 hidden sm:inline-block">
                                 {dept.children?.length} sub-{dept.children?.length === 1 ? 'unit' : 'units'}
                             </span>
                         )}
@@ -242,7 +242,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                             type="button"
                             onClick={() => openCreateModal(dept.id)}
                             title="Add Sub-Department"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-slate-800 transition"
+                            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                         >
                             <Plus className="w-4 h-4" />
                         </button>
@@ -250,7 +250,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                             type="button"
                             onClick={() => openEditModal(dept)}
                             title="Edit Department"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-200 hover:bg-slate-800 transition"
+                            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                         >
                             <Edit2 className="w-4 h-4" />
                         </button>
@@ -258,7 +258,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                             type="button"
                             onClick={() => handleDelete(dept.id)}
                             title="Delete Department"
-                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
+                            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                         >
                             <Trash2 className="w-4 h-4" />
                         </button>
@@ -266,7 +266,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                 </div>
 
                 {hasChildren && (
-                    <div className="space-y-1 relative pl-2 border-l border-slate-800/80 ml-4">
+                    <div className="space-y-1 relative pl-2 border-l border-slate-200 dark:border-slate-800/80 ml-4">
                         {dept.children?.map((child) => renderDepartmentNode(child, level + 1))}
                     </div>
                 )}
@@ -276,23 +276,23 @@ export default function Index({ departmentTree, departments, employees = [] }: P
 
     return (
         <AuthenticatedLayout title="Departments Hierarchy" backUrl="/company/profile">
-            <div className="max-w-7xl mx-auto space-y-8">
+            <div className="w-full space-y-2.5 fhd:space-y-4">
                 {/* Header Subnavigation Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800/80">
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-400 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                            <Network className="w-5 h-5 text-white" />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 fhd:gap-4 pb-1.5 fhd:pb-2 border-b border-slate-200 dark:border-slate-800/80">
+                    <div className="flex items-center gap-2.5 fhd:gap-3">
+                        <div className="w-8 h-8 fhd:w-10 fhd:h-10 rounded-lg fhd:rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-400 flex items-center justify-center shadow-md fhd:shadow-lg shadow-indigo-500/20 shrink-0">
+                            <Network className="w-4 h-4 fhd:w-5 fhd:h-5 text-slate-900 dark:text-white" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h1 className="text-xl font-bold tracking-tight text-white">
+                                <h1 className="text-base sm:text-lg fhd:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                                     Departments & Cost Centers
                                 </h1>
-                                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                <span className="text-[0.6875rem] fhd:text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                     Organization Tree
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 leading-tight">
                                 Multi-level departmental hierarchy, reporting trees, and cost allocation
                             </p>
                         </div>
@@ -301,7 +301,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                     <div className="flex items-center gap-3">
                         <Link
                             href="/company/profile"
-                            className="text-xs font-medium text-slate-400 hover:text-slate-200 px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 transition"
+                            className="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 transition"
                         >
                             ← Company Profile
                         </Link>
@@ -316,22 +316,22 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                     </div>
                 </div>
                 {/* Intro summary card */}
-                <div className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800/80 mb-8 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+                <div className="p-6 rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 mb-4 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
                     <div>
-                        <h2 className="text-lg font-bold text-white">Organizational Hierarchy</h2>
-                        <p className="text-xs text-slate-400 mt-1">
+                        <h2 className="text-lg font-bold text-slate-900 dark:text-white">Organizational Hierarchy</h2>
+                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                             Departments are linked to cost centers and employee reporting lines. Sub-departments inherit parent cost-allocations unless overridden.
                         </p>
                     </div>
-                    <div className="flex items-center gap-4 text-xs text-slate-400 bg-slate-950/60 px-4 py-2.5 rounded-2xl border border-slate-800">
+                    <div className="flex items-center gap-4 text-xs text-slate-500 dark:text-slate-400 bg-slate-50 dark:bg-slate-950/60 px-4 py-2.5 rounded-2xl border border-slate-200 dark:border-slate-800">
                         <div>
                             <span className="text-slate-500">Total Units:</span>{' '}
-                            <span className="font-bold text-white">{departments.length}</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{departments.length}</span>
                         </div>
-                        <div className="w-px h-4 bg-slate-800" />
+                        <div className="w-px h-4 bg-slate-100 dark:bg-slate-800" />
                         <div>
                             <span className="text-slate-500">Top-Level:</span>{' '}
-                            <span className="font-bold text-white">{departmentTree.length}</span>
+                            <span className="font-bold text-slate-900 dark:text-white">{departmentTree.length}</span>
                         </div>
                     </div>
                 </div>
@@ -341,10 +341,10 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                     {departmentTree.map((rootDept) => renderDepartmentNode(rootDept, 0))}
 
                     {departmentTree.length === 0 && (
-                        <div className="p-16 text-center rounded-3xl bg-slate-900/40 border border-slate-800/60 text-slate-400">
+                        <div className="p-16 text-center rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/60 text-slate-500 dark:text-slate-400">
                             <FolderTree className="w-12 h-12 mx-auto text-slate-600 mb-3" />
-                            <h3 className="text-base font-semibold text-white">No Departments Defined</h3>
-                            <p className="text-xs text-slate-400 mt-1">
+                            <h3 className="text-base font-semibold text-slate-900 dark:text-white">No Departments Defined</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                                 Begin building your organization structure by adding the first department.
                             </p>
                             <button
@@ -360,16 +360,16 @@ export default function Index({ departmentTree, departments, employees = [] }: P
 
             {/* Department Modal */}
             {isModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-                    <div className="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-800 p-6 shadow-2xl relative">
-                        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                            <h3 className="text-base font-bold text-white">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/80 backdrop-blur-sm">
+                    <div className="w-full max-w-md md:max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto relative">
+                        <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                 {editingDepartment ? 'Edit Department' : 'Create Department'}
                             </h3>
                             <button
                                 type="button"
                                 onClick={() => setIsModalOpen(false)}
-                                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                                className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
                             >
                                 <X className="w-5 h-5" />
                             </button>
@@ -377,7 +377,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
 
                         <form onSubmit={handleSubmit} className="mt-6 space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     Department Name *
                                 </label>
                                 <input
@@ -386,7 +386,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                                     onChange={(e) => form.setData('name', e.target.value)}
                                     required
                                     placeholder="e.g. Operations, Finance, Human Resources"
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
                                 {form.errors.name && (
                                     <p className="text-xs text-rose-400 mt-1">{form.errors.name}</p>
@@ -395,7 +395,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                         Department Code
                                     </label>
                                     <input
@@ -403,11 +403,11 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                                         value={form.data.code}
                                         onChange={(e) => form.setData('code', e.target.value)}
                                         placeholder="DEP-OPS"
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                         Cost Center
                                     </label>
                                     <input
@@ -415,19 +415,19 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                                         value={form.data.cost_center}
                                         onChange={(e) => form.setData('cost_center', e.target.value)}
                                         placeholder="CC-101"
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     Parent Department
                                 </label>
                                 <select
                                     value={form.data.parent_id || ''}
                                     onChange={(e) => form.setData('parent_id', e.target.value || null)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                 >
                                     <option value="">None (Top Level Root Department)</option>
                                     {departments
@@ -441,22 +441,22 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                             </div>
 
                             <div className="pt-2">
-                                <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-300">
+                                <label className="flex items-center gap-2 cursor-pointer text-xs font-medium text-slate-700 dark:text-slate-300">
                                     <input
                                         type="checkbox"
                                         checked={form.data.is_active}
                                         onChange={(e) => form.setData('is_active', e.target.checked)}
-                                        className="w-4 h-4 rounded border-slate-700 text-indigo-600 focus:ring-0 focus:ring-offset-0 bg-slate-950"
+                                        className="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-0 focus:ring-offset-0 bg-slate-50 dark:bg-slate-950"
                                     />
                                     Active Department
                                 </label>
                             </div>
 
-                            <div className="pt-6 border-t border-slate-800 flex items-center justify-end gap-3">
+                            <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
                                 <button
                                     type="button"
                                     onClick={() => setIsModalOpen(false)}
-                                    className="px-4 py-2 text-xs font-medium text-slate-400 hover:text-slate-200"
+                                    className="px-4 py-2 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                                 >
                                     Cancel
                                 </button>
@@ -475,26 +475,26 @@ export default function Index({ departmentTree, departments, employees = [] }: P
 
             {/* Department Head (HOD) Assignment Modal */}
             {isHodModalOpen && selectedDeptForHod && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-                    <div className="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-800 p-6 shadow-2xl relative">
-                        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                            <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/80 backdrop-blur-sm">
+                    <div className="w-full max-w-md md:max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto relative">
+                        <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                 <Crown className="w-5 h-5 text-amber-400" />
                                 Department Head (HOD)
                             </h3>
                             <button
                                 type="button"
                                 onClick={() => setIsHodModalOpen(false)}
-                                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800 transition"
+                                className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                             >
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
 
-                        <div className="mt-4 p-3 rounded-xl bg-slate-950/60 border border-slate-800 text-xs text-slate-300">
-                            Department: <span className="font-bold text-white">{selectedDeptForHod.name}</span>
+                        <div className="mt-4 p-3 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300">
+                            Department: <span className="font-bold text-slate-900 dark:text-white">{selectedDeptForHod.name}</span>
                             {selectedDeptForHod.head?.employee && (
-                                <p className="mt-1 text-slate-400">
+                                <p className="mt-1 text-slate-500 dark:text-slate-400">
                                     Current HOD: <span className="text-amber-300 font-semibold">{selectedDeptForHod.head.employee.full_name}</span>
                                 </p>
                             )}
@@ -502,13 +502,13 @@ export default function Index({ departmentTree, departments, employees = [] }: P
 
                         <form onSubmit={handleHodSubmit} className="mt-5 space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                     Select Authorized Department Head
                                 </label>
                                 <select
                                     value={hodForm.data.employee_id}
                                     onChange={(e) => hodForm.setData('employee_id', e.target.value)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                     required
                                 >
                                     <option value="">-- Choose Employee --</option>
@@ -523,7 +523,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                                 )}
                             </div>
 
-                            <div className="pt-4 border-t border-slate-800 flex items-center justify-between">
+                            <div className="pt-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between">
                                 {selectedDeptForHod.head?.employee ? (
                                     <button
                                         type="button"
@@ -539,7 +539,7 @@ export default function Index({ departmentTree, departments, employees = [] }: P
                                     <button
                                         type="button"
                                         onClick={() => setIsHodModalOpen(false)}
-                                        className="px-4 py-2 text-xs font-medium text-slate-400 hover:text-slate-200"
+                                        className="px-4 py-2 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                                     >
                                         Cancel
                                     </button>

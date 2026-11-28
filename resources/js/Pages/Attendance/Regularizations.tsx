@@ -166,88 +166,88 @@ export default function Regularizations({
         <AuthenticatedLayout title="Attendance Regularization Ledger">
             <Head title="Attendance Regularizations" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
+            <div className="w-full space-y-2.5 fhd:space-y-4">
                 {/* Header */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4">
                     <div>
-                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                        <div className="flex items-center gap-2 text-[0.6875rem] fhd:text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                             <Link href="/attendance/anomalies" className="hover:underline flex items-center gap-1">
-                                <ArrowLeft className="w-3.5 h-3.5" />
+                                <ArrowLeft className="w-3 h-3 fhd:w-3.5 fhd:h-3.5" />
                                 <span>Exceptions Center</span>
                             </Link>
                             <span>•</span>
                             <span>M04-A</span>
                         </div>
-                        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-1">
+                        <h1 className="text-base sm:text-lg fhd:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight mt-0.5 fhd:mt-1 leading-tight">
                             Attendance Regularizations
                         </h1>
-                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                        <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 leading-tight">
                             Missing punch claims, unapproved half-day adjustments, and outstation on-duty gate passes.
                         </p>
                     </div>
 
                     <button
                         onClick={() => { reset(); setCreateModalOpen(true); }}
-                        className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs font-semibold px-4 py-2 rounded-xl shadow-md transition"
+                        className="inline-flex items-center gap-1.5 fhd:gap-2 bg-gradient-to-r from-indigo-600 to-sky-600 hover:from-indigo-500 hover:to-sky-500 text-white text-xs font-semibold px-3 py-1.5 fhd:px-4 fhd:py-2 rounded-lg fhd:rounded-xl shadow-md transition self-start md:self-auto"
                     >
-                        <Plus className="w-4 h-4" />
+                        <Plus className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                         <span>New Regularization</span>
                     </button>
                 </div>
 
                 {/* KPI stats */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 fhd:gap-4">
                     <button
                         onClick={() => { setStatusFilter('pending_hod'); applyFilter('status', 'pending_hod'); }}
-                        className={`text-left p-4 rounded-2xl border transition shadow-sm ${
+                        className={`text-left px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl border transition shadow-sm flex items-center justify-between gap-2 fhd:block ${
                             statusFilter === 'pending_hod'
                                 ? 'border-amber-500 bg-amber-50/40 dark:bg-amber-950/20'
                                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
                         }`}
                     >
-                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Stage 1: Pending HOD</span>
-                        <p className="text-2xl font-bold text-amber-600 dark:text-amber-400 mt-1">{stats.pending_hod}</p>
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Stage 1: Pending HOD</span>
+                        <p className="text-base fhd:text-2xl font-bold text-amber-600 dark:text-amber-400 font-mono fhd:font-sans fhd:mt-1 shrink-0">{stats.pending_hod}</p>
                     </button>
 
                     <button
                         onClick={() => { setStatusFilter('pending_hr'); applyFilter('status', 'pending_hr'); }}
-                        className={`text-left p-4 rounded-2xl border transition shadow-sm ${
+                        className={`text-left px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl border transition shadow-sm flex items-center justify-between gap-2 fhd:block ${
                             statusFilter === 'pending_hr'
                                 ? 'border-sky-500 bg-sky-50/40 dark:bg-sky-950/20'
                                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
                         }`}
                     >
-                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Stage 2: Pending HR</span>
-                        <p className="text-2xl font-bold text-sky-600 dark:text-sky-400 mt-1">{stats.pending_hr}</p>
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Stage 2: Pending HR</span>
+                        <p className="text-base fhd:text-2xl font-bold text-sky-600 dark:text-sky-400 font-mono fhd:font-sans fhd:mt-1 shrink-0">{stats.pending_hr}</p>
                     </button>
 
                     <button
                         onClick={() => { setStatusFilter('approved'); applyFilter('status', 'approved'); }}
-                        className={`text-left p-4 rounded-2xl border transition shadow-sm ${
+                        className={`text-left px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl border transition shadow-sm flex items-center justify-between gap-2 fhd:block ${
                             statusFilter === 'approved'
                                 ? 'border-emerald-500 bg-emerald-50/40 dark:bg-emerald-950/20'
                                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
                         }`}
                     >
-                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Approved & Synced</span>
-                        <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-1">{stats.approved}</p>
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Approved & Synced</span>
+                        <p className="text-base fhd:text-2xl font-bold text-emerald-600 dark:text-emerald-400 font-mono fhd:font-sans fhd:mt-1 shrink-0">{stats.approved}</p>
                     </button>
 
                     <button
                         onClick={() => { setStatusFilter('rejected'); applyFilter('status', 'rejected'); }}
-                        className={`text-left p-4 rounded-2xl border transition shadow-sm ${
+                        className={`text-left px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl border transition shadow-sm flex items-center justify-between gap-2 fhd:block ${
                             statusFilter === 'rejected'
                                 ? 'border-red-500 bg-red-50/40 dark:bg-red-950/20'
                                 : 'border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900'
                         }`}
                     >
-                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Rejected Requests</span>
-                        <p className="text-2xl font-bold text-red-600 dark:text-red-400 mt-1">{stats.rejected}</p>
+                        <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Rejected Requests</span>
+                        <p className="text-base fhd:text-2xl font-bold text-red-600 dark:text-red-400 font-mono fhd:font-sans fhd:mt-1 shrink-0">{stats.rejected}</p>
                     </button>
                 </div>
 
                 {/* Filter Toolbar */}
-                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-3 rounded-2xl shadow-sm flex flex-wrap items-center gap-3 text-xs">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 px-3 py-2 fhd:p-3 rounded-xl fhd:rounded-2xl shadow-sm flex flex-wrap items-center gap-2.5 fhd:gap-3 text-xs">
                     <select
                         value={statusFilter}
                         onChange={(e) => { setStatusFilter(e.target.value); applyFilter('status', e.target.value); }}
@@ -294,7 +294,7 @@ export default function Regularizations({
                             No attendance regularization requests found for the selected criteria.
                         </div>
                     ) : (
-                        <div className="overflow-x-auto">
+                        <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                             <table className="w-full text-left text-xs">
                                 <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800">
                                     <tr>
@@ -317,16 +317,16 @@ export default function Regularizations({
                                                 <div className="font-semibold text-slate-900 dark:text-white">
                                                     {r.employee?.full_name ?? '—'}
                                                 </div>
-                                                <div className="text-[10px] text-slate-400">
+                                                <div className="text-[0.625rem] text-slate-500 dark:text-slate-400">
                                                     {r.employee?.emp_no} • {r.employee?.department?.name}
                                                 </div>
                                             </td>
                                             <td className="py-3 px-4">
-                                                <span className="uppercase text-[10px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
+                                                <span className="uppercase text-[0.625rem] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
                                                     {r.request_type.replace('_', ' ')}
                                                 </span>
                                             </td>
-                                            <td className="py-3 px-4 font-mono text-[11px]">
+                                            <td className="py-3 px-4 font-mono text-[0.6875rem]">
                                                 {r.requested_check_in ? r.requested_check_in.substring(11, 16) : '—'}
                                                 {' → '}
                                                 {r.requested_check_out ? r.requested_check_out.substring(11, 16) : '—'}
@@ -336,19 +336,19 @@ export default function Regularizations({
                                             </td>
                                             <td className="py-3 px-4">
                                                 <div className="flex flex-col gap-0.5">
-                                                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider w-fit ${
+                                                    <span className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold uppercase tracking-wider w-fit ${
                                                         r.status === 'approved'
-                                                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                            ? 'bg-emerald-100 text-emerald-700 dark:text-emerald-300'
                                                             : r.status === 'pending_hr'
-                                                            ? 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                                                            ? 'bg-sky-100 text-sky-700 dark:text-sky-300'
                                                             : r.status === 'pending_hod'
-                                                            ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
-                                                            : 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+                                                            ? 'bg-amber-100 text-amber-700 dark:text-amber-300'
+                                                            : 'bg-red-100 text-red-700 dark:text-red-300'
                                                     }`}>
                                                         {r.status.replace('_', ' ')}
                                                     </span>
                                                     {r.is_bypassed_by_hr && (
-                                                        <span className="text-[9px] text-amber-600 dark:text-amber-400 font-bold">
+                                                        <span className="text-[0.5625rem] text-amber-600 dark:text-amber-400 font-bold">
                                                             HR Bypassed
                                                         </span>
                                                     )}
@@ -387,7 +387,7 @@ export default function Regularizations({
             {/* Create Regularization Modal */}
             {createModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                             <div>
                                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -397,7 +397,7 @@ export default function Regularizations({
                                     Submit missing punch or outstation gate pass request.
                                 </p>
                             </div>
-                            <button onClick={() => setCreateModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setCreateModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-600">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -476,7 +476,7 @@ export default function Regularizations({
                                     placeholder="Enter reason..."
                                     className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-xs"
                                 />
-                                {errors.reason && <p className="text-red-500 text-[11px] mt-1">{errors.reason}</p>}
+                                {errors.reason && <p className="text-red-500 text-[0.6875rem] mt-1">{errors.reason}</p>}
                             </div>
 
                             <div className="flex items-center justify-end gap-3 pt-2">
@@ -503,7 +503,7 @@ export default function Regularizations({
             {/* Action Regularization Modal */}
             {actionModalOpen && selectedReq && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                             <div>
                                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -513,14 +513,14 @@ export default function Regularizations({
                                     {selectedReq.employee?.full_name} • {selectedReq.attendance_date}
                                 </p>
                             </div>
-                            <button onClick={() => setActionModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setActionModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-600">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
 
                         <form onSubmit={submitAction} className="space-y-4 text-xs">
                             <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1">
-                                <p className="text-slate-400">Request Reason:</p>
+                                <p className="text-slate-500 dark:text-slate-400">Request Reason:</p>
                                 <p className="font-semibold text-slate-800 dark:text-slate-200">{selectedReq.reason}</p>
                             </div>
 
@@ -555,7 +555,7 @@ export default function Regularizations({
                             </div>
 
                             {actionRole === 'hr' && selectedReq.status === 'pending_hod' && (
-                                <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-900 dark:text-amber-200 text-[11px] font-medium flex items-center gap-2">
+                                <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-900 dark:text-amber-200 text-[0.6875rem] font-medium flex items-center gap-2">
                                     <ShieldAlert className="w-4 h-4 text-amber-500 flex-shrink-0" />
                                     <span>HR Direct Bypass: Approving now skips HOD review and immediately syncs punch ledger.</span>
                                 </div>

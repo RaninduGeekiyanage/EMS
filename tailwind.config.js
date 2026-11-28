@@ -8,7 +8,11 @@ export default {
     './resources/js/**/*.{ts,tsx,js,jsx}',
   ],
   theme: {
-    extend: {},
+    extend: {
+      screens: {
+        fhd: { raw: '(min-width: 1536px) and (min-height: 820px)' },
+      },
+    },
   },
   plugins: [],
 }

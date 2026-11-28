@@ -352,7 +352,7 @@ export default function EvaluationsIndex({
                             Confirmed by HR
                         </span>
                         {bypassed && (
-                            <span className="text-[10px] text-amber-400 font-medium flex items-center gap-1">
+                            <span className="text-[0.625rem] text-amber-400 font-medium flex items-center gap-1">
                                 <ShieldCheck className="w-3 h-3" /> HR Direct Bypass
                             </span>
                         )}
@@ -367,7 +367,7 @@ export default function EvaluationsIndex({
                 );
             case 'draft':
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-400 border border-slate-500/30">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-500 dark:text-slate-400 border border-slate-500/30">
                         <Edit3 className="w-3.5 h-3.5" />
                         Draft
                     </span>
@@ -381,7 +381,7 @@ export default function EvaluationsIndex({
                 );
             default:
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-400">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-500/15 text-slate-500 dark:text-slate-400">
                         {status}
                     </span>
                 );
@@ -392,30 +392,30 @@ export default function EvaluationsIndex({
         <AuthenticatedLayout>
             <Head title="Performance & KPI Evaluations" />
 
-            <div className="space-y-6">
+            <div className="space-y-2.5 fhd:space-y-4">
                 {/* Header banner */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 p-6 rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-500/20 shadow-xl">
-                    <div className="space-y-1">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4 px-4 py-2.5 fhd:p-6 rounded-xl fhd:rounded-2xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 border border-indigo-500/20 shadow-md fhd:shadow-xl">
+                    <div className="space-y-0.5 fhd:space-y-1">
                         <div className="flex items-center gap-2">
-                            <span className="p-2 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
-                                <Award className="w-6 h-6" />
+                            <span className="p-1.5 fhd:p-2 rounded-lg fhd:rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
+                                <Award className="w-4 h-4 fhd:w-6 fhd:h-6" />
                             </span>
-                            <h1 className="text-xl font-bold text-white tracking-tight">
+                            <h1 className="text-base sm:text-lg fhd:text-xl font-bold text-white tracking-tight leading-tight">
                                 Performance & KPI Evaluations
                             </h1>
                         </div>
-                        <p className="text-xs text-slate-400">
+                        <p className="text-[0.6875rem] fhd:text-xs text-slate-400 leading-tight">
                             Two-tier HOD appraisal scoring, multi-criteria KPI weighting, and HR executive sign-off engine.
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 fhd:gap-3">
                         {canSubmit && (
                             <button
                                 onClick={() => openCreateModal()}
-                                className="flex items-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-lg shadow-indigo-600/30 transition transform active:scale-95"
+                                className="flex items-center gap-1.5 fhd:gap-2 px-3 py-1.5 fhd:px-4 fhd:py-2.5 rounded-lg fhd:rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-semibold shadow-md fhd:shadow-lg shadow-indigo-600/30 transition transform active:scale-95"
                             >
-                                <Plus className="w-4 h-4" />
+                                <Plus className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                                 New Appraisal
                             </button>
                         )}
@@ -423,45 +423,45 @@ export default function EvaluationsIndex({
                 </div>
 
                 {/* 4 Metric Cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 lg:grid-cols-4 gap-2.5 fhd:gap-4">
                     {/* Total Evaluations */}
-                    <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 shadow-sm flex flex-col justify-between">
-                        <div className="flex items-center justify-between text-slate-400 text-xs">
+                    <div className="p-4 rounded-xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between">
+                        <div className="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs">
                             <span>Total Appraisals</span>
                             <Award className="w-4 h-4 text-indigo-400" />
                         </div>
                         <div className="mt-2 flex items-baseline justify-between">
-                            <span className="text-2xl font-bold text-white">{statistics.total}</span>
-                            <span className="text-[10px] text-slate-500">All evaluation periods</span>
+                            <span className="text-2xl font-bold text-slate-900 dark:text-white">{statistics.total}</span>
+                            <span className="text-[0.625rem] text-slate-500">All evaluation periods</span>
                         </div>
                     </div>
 
                     {/* Pending HR Review */}
-                    <div className="p-4 rounded-xl bg-slate-900/60 border border-amber-500/20 shadow-sm flex flex-col justify-between">
+                    <div className="p-4 rounded-xl bg-white dark:bg-slate-900/85 border border-amber-500/20 shadow-sm flex flex-col justify-between">
                         <div className="flex items-center justify-between text-amber-400 text-xs font-medium">
                             <span>Pending HR Review</span>
                             <Clock className="w-4 h-4 text-amber-400" />
                         </div>
                         <div className="mt-2 flex items-baseline justify-between">
                             <span className="text-2xl font-bold text-amber-300">{statistics.pending_hr}</span>
-                            <span className="text-[10px] text-amber-500/80">Awaiting executive review</span>
+                            <span className="text-[0.625rem] text-amber-500/80">Awaiting executive review</span>
                         </div>
                     </div>
 
                     {/* Confirmed Appraisals */}
-                    <div className="p-4 rounded-xl bg-slate-900/60 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
+                    <div className="p-4 rounded-xl bg-white dark:bg-slate-900/85 border border-emerald-500/20 shadow-sm flex flex-col justify-between">
                         <div className="flex items-center justify-between text-emerald-400 text-xs font-medium">
                             <span>Confirmed & Finalized</span>
                             <CheckCircle2 className="w-4 h-4 text-emerald-400" />
                         </div>
                         <div className="mt-2 flex items-baseline justify-between">
                             <span className="text-2xl font-bold text-emerald-300">{statistics.confirmed}</span>
-                            <span className="text-[10px] text-emerald-500/80">Locked official records</span>
+                            <span className="text-[0.625rem] text-emerald-500/80">Locked official records</span>
                         </div>
                     </div>
 
                     {/* Company Average Score */}
-                    <div className="p-4 rounded-xl bg-slate-900/60 border border-blue-500/20 shadow-sm flex flex-col justify-between">
+                    <div className="p-4 rounded-xl bg-white dark:bg-slate-900/85 border border-blue-500/20 shadow-sm flex flex-col justify-between">
                         <div className="flex items-center justify-between text-blue-400 text-xs font-medium">
                             <span>Company Average Score</span>
                             <Sparkles className="w-4 h-4 text-blue-400" />
@@ -471,7 +471,7 @@ export default function EvaluationsIndex({
                                 <span className="text-2xl font-bold text-blue-300">
                                     {statistics.average_score.toFixed(1)}
                                 </span>
-                                <span className="text-xs text-slate-400">/ 100</span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400">/ 100</span>
                             </div>
                             {statistics.average_grade !== '-' && renderGradeBadge(statistics.average_grade)}
                         </div>
@@ -479,7 +479,7 @@ export default function EvaluationsIndex({
                 </div>
 
                 {/* Filters & Search Control Bar */}
-                <div className="p-4 rounded-xl bg-slate-900/60 border border-slate-800 space-y-3">
+                <div className="p-4 rounded-xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 space-y-3">
                     <div className="flex flex-col md:flex-row items-center justify-between gap-3">
                         {/* Search Input */}
                         <div className="relative w-full md:w-80">
@@ -493,7 +493,7 @@ export default function EvaluationsIndex({
                                 onChange={(e) => setSearchTerm(e.target.value)}
                                 onKeyDown={(e) => e.key === 'Enter' && applyFilters(undefined, undefined, undefined, searchTerm)}
                                 placeholder="Search employee name or ID..."
-                                className="w-full pl-9 pr-4 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                                className="w-full pl-9 pr-4 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                             />
                         </div>
 
@@ -509,7 +509,7 @@ export default function EvaluationsIndex({
                                     setSelectedPeriod(e.target.value);
                                     applyFilters(e.target.value, undefined, undefined, undefined);
                                 }}
-                                className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+                                className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-indigo-500"
                             >
                                 <option value="all">All Evaluation Periods</option>
                                 {standardPeriods.map((p) => (
@@ -529,7 +529,7 @@ export default function EvaluationsIndex({
                                     setSelectedDept(e.target.value);
                                     applyFilters(undefined, e.target.value, undefined, undefined);
                                 }}
-                                className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+                                className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-indigo-500"
                             >
                                 <option value="all">All Departments</option>
                                 {departments.map((d) => (
@@ -549,7 +549,7 @@ export default function EvaluationsIndex({
                                     setSelectedStatus(e.target.value);
                                     applyFilters(undefined, undefined, e.target.value, undefined);
                                 }}
-                                className="px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-xs text-slate-300 focus:outline-none focus:border-indigo-500"
+                                className="px-3 py-2 rounded-lg bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-700 dark:text-slate-300 focus:outline-none focus:border-indigo-500"
                             >
                                 <option value="all">All Statuses</option>
                                 <option value="submitted_to_hr">Pending HR Review</option>
@@ -560,7 +560,7 @@ export default function EvaluationsIndex({
 
                             <button
                                 onClick={() => applyFilters(selectedPeriod, selectedDept, selectedStatus, searchTerm)}
-                                className="px-3 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-300 transition"
+                                className="px-3 py-2 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-xs font-medium text-slate-700 dark:text-slate-300 transition"
                             >
                                 Apply
                             </button>
@@ -569,11 +569,11 @@ export default function EvaluationsIndex({
                 </div>
 
                 {/* Evaluations Table */}
-                <div className="rounded-xl bg-slate-900/60 border border-slate-800 overflow-hidden shadow-sm">
-                    <div className="overflow-x-auto">
+                <div className="rounded-xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+                    <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                         <table className="w-full text-left border-collapse">
                             <thead>
-                                <tr className="border-b border-slate-800 bg-slate-950/40 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                                <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 text-[0.6875rem] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                                     <th className="py-3 px-4">Employee</th>
                                     <th className="py-3 px-4">Period & Date</th>
                                     <th className="py-3 px-4">Overall Score</th>
@@ -583,7 +583,7 @@ export default function EvaluationsIndex({
                                     <th className="py-3 px-4 text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-800/60 text-xs text-slate-300">
+                            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-xs text-slate-700 dark:text-slate-300">
                                 {evaluations.data.length === 0 ? (
                                     <tr>
                                         <td colSpan={7} className="py-12 text-center text-slate-500">
@@ -596,7 +596,7 @@ export default function EvaluationsIndex({
                                     </tr>
                                 ) : (
                                     evaluations.data.map((evalItem) => (
-                                        <tr key={evalItem.id} className="hover:bg-slate-800/30 transition">
+                                        <tr key={evalItem.id} className="hover:bg-slate-100/60 dark:hover:bg-slate-800/30 transition">
                                             {/* Employee */}
                                             <td className="py-3 px-4">
                                                 <div className="flex items-center gap-3">
@@ -604,10 +604,10 @@ export default function EvaluationsIndex({
                                                         {evalItem.employee.full_name.charAt(0).toUpperCase()}
                                                     </div>
                                                     <div>
-                                                        <div className="font-semibold text-slate-200">
+                                                        <div className="font-semibold text-slate-800 dark:text-slate-200">
                                                             {evalItem.employee.full_name}
                                                         </div>
-                                                        <div className="text-[11px] text-slate-500 flex items-center gap-2">
+                                                        <div className="text-[0.6875rem] text-slate-500 flex items-center gap-2">
                                                             <span>{evalItem.employee.emp_no}</span>
                                                             <span>•</span>
                                                             <span>{evalItem.employee.department?.name || 'No Dept'}</span>
@@ -618,10 +618,10 @@ export default function EvaluationsIndex({
 
                                             {/* Period & Date */}
                                             <td className="py-3 px-4">
-                                                <div className="font-medium text-slate-200">
+                                                <div className="font-medium text-slate-800 dark:text-slate-200">
                                                     {evalItem.evaluation_period}
                                                 </div>
-                                                <div className="text-[11px] text-slate-500">
+                                                <div className="text-[0.6875rem] text-slate-500">
                                                     {new Date(evalItem.evaluation_date).toLocaleDateString('en-GB', {
                                                         day: '2-digit',
                                                         month: 'short',
@@ -633,30 +633,30 @@ export default function EvaluationsIndex({
                                             {/* Score & Grade */}
                                             <td className="py-3 px-4">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="font-bold text-white text-sm">
+                                                    <span className="font-bold text-slate-900 dark:text-white text-sm">
                                                         {evalItem.overall_score.toFixed(1)}
                                                     </span>
-                                                    <span className="text-[11px] text-slate-500">/ 100</span>
+                                                    <span className="text-[0.6875rem] text-slate-500">/ 100</span>
                                                     {renderGradeBadge(evalItem.performance_grade)}
                                                 </div>
                                             </td>
 
                                             {/* Evaluator */}
                                             <td className="py-3 px-4">
-                                                <div className="text-slate-300 font-medium">
+                                                <div className="text-slate-700 dark:text-slate-300 font-medium">
                                                     {evalItem.evaluator?.name || 'Unknown Evaluator'}
                                                 </div>
-                                                <div className="text-[10px] text-slate-500">HOD / Manager</div>
+                                                <div className="text-[0.625rem] text-slate-500">HOD / Manager</div>
                                             </td>
 
                                             {/* HR Reviewer */}
                                             <td className="py-3 px-4">
                                                 {evalItem.hrReviewer ? (
                                                     <div>
-                                                        <div className="text-slate-300 font-medium">
+                                                        <div className="text-slate-700 dark:text-slate-300 font-medium">
                                                             {evalItem.hrReviewer.name}
                                                         </div>
-                                                        <div className="text-[10px] text-emerald-400">
+                                                        <div className="text-[0.625rem] text-emerald-400">
                                                             {evalItem.hr_actioned_at
                                                                 ? new Date(evalItem.hr_actioned_at).toLocaleDateString('en-GB', {
                                                                       day: '2-digit',
@@ -666,7 +666,7 @@ export default function EvaluationsIndex({
                                                         </div>
                                                     </div>
                                                 ) : (
-                                                    <span className="text-[11px] text-slate-500 italic">
+                                                    <span className="text-[0.6875rem] text-slate-500 italic">
                                                         Pending HR Sign-off
                                                     </span>
                                                 )}
@@ -684,7 +684,7 @@ export default function EvaluationsIndex({
                                                     <button
                                                         onClick={() => openDetailsDrawer(evalItem)}
                                                         title="View Appraisal Breakdown"
-                                                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                                        className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                                     >
                                                         <Eye className="w-4 h-4" />
                                                     </button>
@@ -695,7 +695,7 @@ export default function EvaluationsIndex({
                                                         target="_blank"
                                                         rel="noopener noreferrer"
                                                         title="Download Official PDF Record"
-                                                        className="p-1.5 rounded-lg text-slate-400 hover:text-indigo-400 hover:bg-slate-800 transition"
+                                                        className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                                     >
                                                         <Download className="w-4 h-4" />
                                                     </a>
@@ -728,7 +728,7 @@ export default function EvaluationsIndex({
                                                         <button
                                                             onClick={() => openCreateModal(evalItem)}
                                                             title="Edit Draft"
-                                                            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                                            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                                         >
                                                             <Edit3 className="w-4 h-4" />
                                                         </button>
@@ -743,7 +743,7 @@ export default function EvaluationsIndex({
                                                                 }
                                                             }}
                                                             title="Delete Draft"
-                                                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
+                                                            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                                         >
                                                             <Trash2 className="w-4 h-4" />
                                                         </button>
@@ -759,7 +759,7 @@ export default function EvaluationsIndex({
 
                     {/* Pagination */}
                     {evaluations.last_page > 1 && (
-                        <div className="p-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+                        <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                             <div>
                                 Showing Page {evaluations.current_page} of {evaluations.last_page} ({evaluations.total} records)
                             </div>
@@ -785,44 +785,44 @@ export default function EvaluationsIndex({
                 {/* MODAL 1: Create / Edit Appraisal Modal */}
                 {isAppraisalModalOpen && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto">
-                        <div className="relative w-full max-w-3xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden my-8">
+                        <div className="relative w-full max-w-3xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
                             {/* Modal Header */}
-                            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/60">
+                            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
                                 <div className="flex items-center gap-2">
                                     <div className="p-2 rounded-xl bg-indigo-500/20 text-indigo-400">
                                         <Award className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <h3 className="text-base font-bold text-white">
+                                        <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                             {editingEvaluation ? 'Edit Performance Appraisal' : 'New Performance & KPI Appraisal'}
                                         </h3>
-                                        <p className="text-xs text-slate-400">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">
                                             Structured multi-criteria evaluation with live score weighting
                                         </p>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setIsAppraisalModalOpen(false)}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                    className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                 >
                                     <X className="w-5 h-5" />
                                 </button>
                             </div>
 
                             {/* Modal Body */}
-                            <div className="p-6 space-y-6 max-h-[75vh] overflow-y-auto">
+                            <div className="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
                                 {/* Top Form Row: Employee, Period, Date */}
                                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                                     {/* Employee Selector */}
                                     <div>
-                                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                                             Employee *
                                         </label>
                                         <select
                                             disabled={Boolean(editingEvaluation)}
                                             value={data.employee_id}
                                             onChange={(e) => setData('employee_id', e.target.value)}
-                                            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-indigo-500 disabled:opacity-50"
+                                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-indigo-500 disabled:opacity-50"
                                         >
                                             <option value="">Select Employee...</option>
                                             {employees.map((emp) => (
@@ -832,13 +832,13 @@ export default function EvaluationsIndex({
                                             ))}
                                         </select>
                                         {errors.employee_id && (
-                                            <p className="text-[11px] text-rose-400 mt-1">{errors.employee_id}</p>
+                                            <p className="text-[0.6875rem] text-rose-400 mt-1">{errors.employee_id}</p>
                                         )}
                                     </div>
 
                                     {/* Period Selector */}
                                     <div>
-                                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                                             Evaluation Period *
                                         </label>
                                         <input
@@ -847,7 +847,7 @@ export default function EvaluationsIndex({
                                             value={data.evaluation_period}
                                             onChange={(e) => setData('evaluation_period', e.target.value)}
                                             placeholder="e.g. Annual 2026, Q1 2026"
-                                            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+                                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
                                         />
                                         <datalist id="period-options">
                                             {standardPeriods.map((p) => (
@@ -855,23 +855,23 @@ export default function EvaluationsIndex({
                                             ))}
                                         </datalist>
                                         {errors.evaluation_period && (
-                                            <p className="text-[11px] text-rose-400 mt-1">{errors.evaluation_period}</p>
+                                            <p className="text-[0.6875rem] text-rose-400 mt-1">{errors.evaluation_period}</p>
                                         )}
                                     </div>
 
                                     {/* Evaluation Date */}
                                     <div>
-                                        <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                                        <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                                             Evaluation Date *
                                         </label>
                                         <input
                                             type="date"
                                             value={data.evaluation_date}
                                             onChange={(e) => setData('evaluation_date', e.target.value)}
-                                            className="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 focus:outline-none focus:border-indigo-500"
+                                            className="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 focus:outline-none focus:border-indigo-500"
                                         />
                                         {errors.evaluation_date && (
-                                            <p className="text-[11px] text-rose-400 mt-1">{errors.evaluation_date}</p>
+                                            <p className="text-[0.6875rem] text-rose-400 mt-1">{errors.evaluation_date}</p>
                                         )}
                                     </div>
                                 </div>
@@ -883,17 +883,17 @@ export default function EvaluationsIndex({
                                             <Sparkles className="w-5 h-5" />
                                         </div>
                                         <div>
-                                            <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold">
+                                            <div className="text-[0.625rem] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold">
                                                 Live Calculated Overall Score
                                             </div>
-                                            <div className="text-2xl font-black text-white flex items-baseline gap-2">
+                                            <div className="text-2xl font-black text-slate-900 dark:text-white flex items-baseline gap-2">
                                                 {liveCalculatedScore.score.toFixed(1)}
-                                                <span className="text-xs font-normal text-slate-400">/ 100</span>
+                                                <span className="text-xs font-normal text-slate-500 dark:text-slate-400">/ 100</span>
                                             </div>
                                         </div>
                                     </div>
                                     <div className="text-right">
-                                        <div className="text-[10px] text-slate-400 uppercase tracking-wider font-semibold mb-1">
+                                        <div className="text-[0.625rem] text-slate-500 dark:text-slate-400 uppercase tracking-wider font-semibold mb-1">
                                             Predicted Grade
                                         </div>
                                         {renderGradeBadge(liveCalculatedScore.grade)}
@@ -902,7 +902,7 @@ export default function EvaluationsIndex({
 
                                 {/* Criteria Scoring Matrix */}
                                 <div className="space-y-4">
-                                    <h4 className="text-xs font-bold text-slate-200 uppercase tracking-wider flex items-center gap-2">
+                                    <h4 className="text-xs font-bold text-slate-800 dark:text-slate-200 uppercase tracking-wider flex items-center gap-2">
                                         <Sliders className="w-4 h-4 text-indigo-400" />
                                         Structured KPI & Competency Ratings
                                     </h4>
@@ -915,17 +915,17 @@ export default function EvaluationsIndex({
                                             return (
                                                 <div
                                                     key={crit.key}
-                                                    className="p-4 rounded-xl bg-slate-950 border border-slate-800/80 hover:border-slate-700 transition space-y-3"
+                                                    className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 hover:border-slate-300 dark:border-slate-700 transition space-y-3"
                                                 >
                                                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                                         <div>
-                                                            <div className="font-semibold text-slate-200 text-xs flex items-center gap-2">
+                                                            <div className="font-semibold text-slate-800 dark:text-slate-200 text-xs flex items-center gap-2">
                                                                 <span>{crit.title}</span>
-                                                                <span className="px-2 py-0.5 rounded text-[10px] bg-indigo-500/10 text-indigo-400 font-bold border border-indigo-500/20">
+                                                                <span className="px-2 py-0.5 rounded text-[0.625rem] bg-indigo-500/10 text-indigo-400 font-bold border border-indigo-500/20">
                                                                     Weight: {crit.weight}%
                                                                 </span>
                                                             </div>
-                                                            <p className="text-[11px] text-slate-400 mt-0.5">
+                                                            <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5">
                                                                 {crit.description}
                                                             </p>
                                                         </div>
@@ -933,11 +933,11 @@ export default function EvaluationsIndex({
                                                         {/* Score Display & Contribution */}
                                                         <div className="flex items-center gap-3 self-end sm:self-center">
                                                             <div className="text-right">
-                                                                <span className="text-base font-bold text-white">
+                                                                <span className="text-base font-bold text-slate-900 dark:text-white">
                                                                     {currentVal}
                                                                 </span>
-                                                                <span className="text-[10px] text-slate-400"> / 100</span>
-                                                                <div className="text-[10px] text-emerald-400 font-medium">
+                                                                <span className="text-[0.625rem] text-slate-500 dark:text-slate-400"> / 100</span>
+                                                                <div className="text-[0.625rem] text-emerald-400 font-medium">
                                                                     +{weightedContrib} pts
                                                                 </div>
                                                             </div>
@@ -946,7 +946,7 @@ export default function EvaluationsIndex({
 
                                                     {/* Slider */}
                                                     <div className="flex items-center gap-3">
-                                                        <span className="text-[10px] text-slate-500 font-semibold">0</span>
+                                                        <span className="text-[0.625rem] text-slate-500 font-semibold">0</span>
                                                         <input
                                                             type="range"
                                                             min={0}
@@ -963,9 +963,9 @@ export default function EvaluationsIndex({
                                                                     },
                                                                 });
                                                             }}
-                                                            className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg"
+                                                            className="w-full accent-indigo-500 cursor-pointer h-1.5 bg-slate-100 dark:bg-slate-800 rounded-lg"
                                                         />
-                                                        <span className="text-[10px] text-slate-500 font-semibold">100</span>
+                                                        <span className="text-[0.625rem] text-slate-500 font-semibold">100</span>
                                                     </div>
 
                                                     {/* Criterion Remarks */}
@@ -983,7 +983,7 @@ export default function EvaluationsIndex({
                                                                     },
                                                                 });
                                                             }}
-                                                            className="w-full px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-[11px] text-slate-300 placeholder-slate-600 focus:outline-none focus:border-indigo-500"
+                                                            className="w-full px-3 py-1.5 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[0.6875rem] text-slate-700 dark:text-slate-300 placeholder-slate-600 focus:outline-none focus:border-indigo-500"
                                                         />
                                                     </div>
                                                 </div>
@@ -994,7 +994,7 @@ export default function EvaluationsIndex({
 
                                 {/* General HOD Comments */}
                                 <div>
-                                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                                         Department Head (Evaluator) Qualitative Comments & Recommendations
                                     </label>
                                     <textarea
@@ -1002,17 +1002,17 @@ export default function EvaluationsIndex({
                                         value={data.hod_comments}
                                         onChange={(e) => setData('hod_comments', e.target.value)}
                                         placeholder="Highlight major achievements, areas for professional development, growth trajectory..."
-                                        className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                                        className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                                     />
                                 </div>
                             </div>
 
                             {/* Modal Footer */}
-                            <div className="flex items-center justify-between px-6 py-4 border-t border-slate-800 bg-slate-950/60">
+                            <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
                                 <button
                                     type="button"
                                     onClick={() => setIsAppraisalModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition"
+                                    className="px-4 py-2 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
                                 >
                                     Cancel
                                 </button>
@@ -1022,7 +1022,7 @@ export default function EvaluationsIndex({
                                         type="button"
                                         disabled={processing}
                                         onClick={() => handleSubmitAppraisal(false)}
-                                        className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold transition"
+                                        className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold transition"
                                     >
                                         Save as Draft
                                     </button>
@@ -1044,25 +1044,25 @@ export default function EvaluationsIndex({
                 {/* MODAL 2: HR Review & Sign-Off Modal */}
                 {isHrReviewModalOpen && activeEvaluation && (
                     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm overflow-y-auto">
-                        <div className="relative w-full max-w-2xl rounded-2xl bg-slate-900 border border-slate-800 shadow-2xl overflow-hidden my-8">
+                        <div className="relative w-full max-w-2xl xl:max-w-4xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden my-8">
                             {/* Modal Header */}
-                            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800 bg-slate-950/60">
+                            <div className="flex items-center justify-between px-6 py-4 border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
                                 <div className="flex items-center gap-2">
                                     <div className="p-2 rounded-xl bg-emerald-500/20 text-emerald-400">
                                         <ShieldCheck className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <h3 className="text-base font-bold text-white">
+                                        <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                             HR Executive Appraisal Sign-Off
                                         </h3>
-                                        <p className="text-xs text-slate-400">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">
                                             Review HOD submission, verify score consistency, and finalize official record
                                         </p>
                                     </div>
                                 </div>
                                 <button
                                     onClick={() => setIsHrReviewModalOpen(false)}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                    className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                 >
                                     <X className="w-5 h-5" />
                                 </button>
@@ -1071,20 +1071,20 @@ export default function EvaluationsIndex({
                             {/* Modal Body */}
                             <div className="p-6 space-y-5 max-h-[75vh] overflow-y-auto">
                                 {/* Employee Summary Box */}
-                                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+                                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
                                     <div>
-                                        <h4 className="text-sm font-bold text-white">
+                                        <h4 className="text-sm font-bold text-slate-900 dark:text-white">
                                             {activeEvaluation.employee.full_name}
                                         </h4>
-                                        <div className="text-xs text-slate-400 mt-0.5">
+                                        <div className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                             {activeEvaluation.employee.emp_no} • {activeEvaluation.employee.department?.name} • {activeEvaluation.evaluation_period}
                                         </div>
-                                        <div className="text-[11px] text-slate-500 mt-1">
+                                        <div className="text-[0.6875rem] text-slate-500 mt-1">
                                             Evaluated by {activeEvaluation.evaluator?.name || 'Department Head'} on {activeEvaluation.evaluation_date}
                                         </div>
                                     </div>
                                     <div className="text-right">
-                                        <div className="text-xl font-black text-white">
+                                        <div className="text-xl font-black text-slate-900 dark:text-white">
                                             {activeEvaluation.overall_score.toFixed(1)} / 100
                                         </div>
                                         {renderGradeBadge(activeEvaluation.performance_grade)}
@@ -1093,17 +1093,17 @@ export default function EvaluationsIndex({
 
                                 {/* HOD Comments Preview */}
                                 {activeEvaluation.hod_comments && (
-                                    <div className="p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 text-xs">
-                                        <span className="font-semibold text-slate-300 block mb-1">
+                                    <div className="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 text-xs">
+                                        <span className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
                                             HOD Evaluator Remarks:
                                         </span>
-                                        <p className="text-slate-400 italic">"{activeEvaluation.hod_comments}"</p>
+                                        <p className="text-slate-500 dark:text-slate-400 italic">"{activeEvaluation.hod_comments}"</p>
                                     </div>
                                 )}
 
                                 {/* Decision Selector */}
                                 <div>
-                                    <label className="block text-xs font-medium text-slate-300 mb-2">
+                                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-2">
                                         Sign-Off Decision *
                                     </label>
                                     <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
@@ -1150,7 +1150,7 @@ export default function EvaluationsIndex({
 
                                 {/* HR Comments */}
                                 <div>
-                                    <label className="block text-xs font-medium text-slate-300 mb-1.5">
+                                    <label className="block text-xs font-medium text-slate-700 dark:text-slate-300 mb-1.5">
                                         Human Resources Final Sign-Off Remarks
                                     </label>
                                     <textarea
@@ -1158,7 +1158,7 @@ export default function EvaluationsIndex({
                                         value={hrData.hr_comments}
                                         onChange={(e) => setHrData('hr_comments', e.target.value)}
                                         placeholder="Executive comments regarding promotion eligibility, salary increment, or performance notes..."
-                                        className="w-full p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                                        className="w-full p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-200 placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                                     />
                                 </div>
 
@@ -1174,11 +1174,11 @@ export default function EvaluationsIndex({
                             </div>
 
                             {/* Modal Footer */}
-                            <div className="flex items-center justify-between px-6 py-4 border-t border-slate-800 bg-slate-950/60">
+                            <div className="flex items-center justify-between px-6 py-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60">
                                 <button
                                     type="button"
                                     onClick={() => setIsHrReviewModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white transition"
+                                    className="px-4 py-2 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition"
                                 >
                                     Cancel
                                 </button>
@@ -1203,29 +1203,29 @@ export default function EvaluationsIndex({
                 {/* DRAWER: Detail Inspector */}
                 {isDetailDrawerOpen && activeEvaluation && (
                     <div className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs">
-                        <div className="w-full max-w-xl h-full bg-slate-900 border-l border-slate-800 p-6 overflow-y-auto space-y-6 shadow-2xl">
+                        <div className="w-full max-w-xl xl:max-w-3xl h-full bg-white dark:bg-slate-900 border-l border-slate-200 dark:border-slate-800 p-6 overflow-y-auto space-y-4 shadow-2xl">
                             {/* Drawer Header */}
-                            <div className="flex items-center justify-between pb-4 border-b border-slate-800">
+                            <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
                                 <div className="flex items-center gap-2">
                                     <Award className="w-5 h-5 text-indigo-400" />
-                                    <h3 className="text-base font-bold text-white">Appraisal Details</h3>
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">Appraisal Details</h3>
                                 </div>
                                 <button
                                     onClick={() => setIsDetailDrawerOpen(false)}
-                                    className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                    className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                 >
                                     <X className="w-5 h-5" />
                                 </button>
                             </div>
 
                             {/* Employee Profile Header */}
-                            <div className="p-4 rounded-xl bg-slate-950 border border-slate-800">
+                            <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800">
                                 <div className="flex items-center justify-between">
                                     <div>
-                                        <h4 className="text-base font-bold text-white">
+                                        <h4 className="text-base font-bold text-slate-900 dark:text-white">
                                             {activeEvaluation.employee.full_name}
                                         </h4>
-                                        <p className="text-xs text-slate-400 mt-0.5">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                             {activeEvaluation.employee.emp_no} • {activeEvaluation.employee.designation?.title || 'Staff'}
                                         </p>
                                         <p className="text-xs text-slate-500">
@@ -1233,7 +1233,7 @@ export default function EvaluationsIndex({
                                         </p>
                                     </div>
                                     <div className="text-right">
-                                        <div className="text-2xl font-black text-white">
+                                        <div className="text-2xl font-black text-slate-900 dark:text-white">
                                             {activeEvaluation.overall_score.toFixed(1)}
                                         </div>
                                         {renderGradeBadge(activeEvaluation.performance_grade)}
@@ -1243,32 +1243,32 @@ export default function EvaluationsIndex({
 
                             {/* Appraisal Metadata */}
                             <div className="grid grid-cols-2 gap-3 text-xs">
-                                <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
-                                    <span className="text-[10px] text-slate-500 uppercase block font-semibold">
+                                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                                    <span className="text-[0.625rem] text-slate-500 uppercase block font-semibold">
                                         Evaluation Period
                                     </span>
-                                    <span className="text-slate-200 font-medium">
+                                    <span className="text-slate-800 dark:text-slate-200 font-medium">
                                         {activeEvaluation.evaluation_period}
                                     </span>
                                 </div>
-                                <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
-                                    <span className="text-[10px] text-slate-500 uppercase block font-semibold">
+                                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                                    <span className="text-[0.625rem] text-slate-500 uppercase block font-semibold">
                                         Evaluation Date
                                     </span>
-                                    <span className="text-slate-200 font-medium">
+                                    <span className="text-slate-800 dark:text-slate-200 font-medium">
                                         {activeEvaluation.evaluation_date}
                                     </span>
                                 </div>
-                                <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
-                                    <span className="text-[10px] text-slate-500 uppercase block font-semibold">
+                                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                                    <span className="text-[0.625rem] text-slate-500 uppercase block font-semibold">
                                         Evaluator (HOD)
                                     </span>
-                                    <span className="text-slate-200 font-medium">
+                                    <span className="text-slate-800 dark:text-slate-200 font-medium">
                                         {activeEvaluation.evaluator?.name || 'N/A'}
                                     </span>
                                 </div>
-                                <div className="p-3 rounded-lg bg-slate-950/60 border border-slate-800">
-                                    <span className="text-[10px] text-slate-500 uppercase block font-semibold">
+                                <div className="p-3 rounded-lg bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                                    <span className="text-[0.625rem] text-slate-500 uppercase block font-semibold">
                                         Workflow Status
                                     </span>
                                     {renderStatusBadge(activeEvaluation.status, activeEvaluation.is_bypassed_by_hr)}
@@ -1277,21 +1277,21 @@ export default function EvaluationsIndex({
 
                             {/* Criteria Breakdown */}
                             <div className="space-y-3">
-                                <h4 className="text-xs font-bold text-slate-300 uppercase tracking-wider">
+                                <h4 className="text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                                     Criteria Breakdown
                                 </h4>
                                 <div className="space-y-2">
                                     {Object.entries(activeEvaluation.ratings_json || {}).map(([key, item]) => (
                                         <div
                                             key={key}
-                                            className="p-3 rounded-xl bg-slate-950 border border-slate-800 text-xs space-y-1.5"
+                                            className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs space-y-1.5"
                                         >
                                             <div className="flex items-center justify-between">
-                                                <div className="font-semibold text-slate-200">
+                                                <div className="font-semibold text-slate-800 dark:text-slate-200">
                                                     {item.title || key}
                                                 </div>
                                                 <div className="flex items-center gap-2">
-                                                    <span className="text-slate-400 font-mono">
+                                                    <span className="text-slate-500 dark:text-slate-400 font-mono">
                                                         {item.score} / 100
                                                     </span>
                                                     <span className="text-emerald-400 font-bold font-mono">
@@ -1300,7 +1300,7 @@ export default function EvaluationsIndex({
                                                 </div>
                                             </div>
                                             {item.remarks && (
-                                                <p className="text-[11px] text-slate-400 italic">
+                                                <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 italic">
                                                     "{item.remarks}"
                                                 </p>
                                             )}
@@ -1311,29 +1311,29 @@ export default function EvaluationsIndex({
 
                             {/* Qualitative Comments */}
                             {activeEvaluation.hod_comments && (
-                                <div className="p-4 rounded-xl bg-slate-950 border border-slate-800 text-xs">
-                                    <span className="font-semibold text-slate-300 block mb-1">
+                                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs">
+                                    <span className="font-semibold text-slate-700 dark:text-slate-300 block mb-1">
                                         HOD Observations & Comments:
                                     </span>
-                                    <p className="text-slate-400 whitespace-pre-wrap">
+                                    <p className="text-slate-500 dark:text-slate-400 whitespace-pre-wrap">
                                         {activeEvaluation.hod_comments}
                                     </p>
                                 </div>
                             )}
 
                             {activeEvaluation.hr_comments && (
-                                <div className="p-4 rounded-xl bg-slate-950 border border-indigo-500/20 text-xs">
+                                <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-indigo-500/20 text-xs">
                                     <span className="font-semibold text-indigo-300 block mb-1">
                                         HR Review Remarks:
                                     </span>
-                                    <p className="text-slate-400 whitespace-pre-wrap">
+                                    <p className="text-slate-500 dark:text-slate-400 whitespace-pre-wrap">
                                         {activeEvaluation.hr_comments}
                                     </p>
                                 </div>
                             )}
 
                             {/* PDF Button */}
-                            <div className="pt-4 border-t border-slate-800">
+                            <div className="pt-4 border-t border-slate-200 dark:border-slate-800">
                                 <a
                                     href={`/evaluations/${activeEvaluation.id}/pdf`}
                                     target="_blank"

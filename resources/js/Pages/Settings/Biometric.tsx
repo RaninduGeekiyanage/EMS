@@ -177,23 +177,23 @@ export default function Biometric({
         <AuthenticatedLayout title="Biometric Device Settings" backUrl="/attendance/import">
             <Head title="Biometric Device Settings — EMS" />
 
-            <div className="max-w-7xl mx-auto space-y-8 pb-12">
+            <div className="w-full space-y-2.5 fhd:space-y-4 pb-8 fhd:pb-12">
                 {/* Header */}
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-slate-200 dark:border-slate-800/80">
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-cyan-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                            <Cpu className="w-5 h-5 text-white" />
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 fhd:gap-4 pb-1.5 fhd:pb-2 border-b border-slate-200 dark:border-slate-800/80">
+                    <div className="flex items-center gap-2.5 fhd:gap-3">
+                        <div className="w-8 h-8 fhd:w-10 fhd:h-10 rounded-lg fhd:rounded-xl bg-gradient-to-tr from-cyan-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-md fhd:shadow-lg shadow-indigo-500/20 shrink-0">
+                            <Cpu className="w-4 h-4 fhd:w-5 fhd:h-5 text-slate-900 dark:text-white" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h1 className="text-xl font-bold tracking-tight text-slate-900 dark:text-white">
+                                <h1 className="text-base sm:text-lg fhd:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                                     Biometric Device Configuration
                                 </h1>
-                                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                <span className="text-[0.6875rem] fhd:text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
                                     Company Settings
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-500 dark:text-slate-400">
+                            <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 leading-tight">
                                 Configure biometric hardware profiles, delimiters, column mappings, and select the default ingestion format for this tenant.
                             </p>
                         </div>
@@ -250,20 +250,20 @@ export default function Biometric({
                 )}
 
                 {/* Active Ingestion Configuration Banner */}
-                <div className="p-6 rounded-3xl bg-gradient-to-br from-indigo-950/40 via-slate-900/60 to-slate-950/80 border border-indigo-500/30 backdrop-blur-md shadow-xl relative overflow-hidden">
+                <div className="p-3.5 fhd:p-6 rounded-xl fhd:rounded-2xl bg-gradient-to-br from-indigo-50 via-white to-slate-50 dark:from-indigo-950/40 dark:via-slate-900/60 dark:to-slate-950/80 border border-indigo-200 dark:border-indigo-500/30 backdrop-blur-md shadow-md fhd:shadow-xl relative overflow-hidden">
                     <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
 
-                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                    <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4">
                         <div>
-                            <div className="flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-indigo-400">
-                                <Sparkles className="w-4 h-4 text-indigo-400" />
+                            <div className="flex items-center gap-2 text-[0.6875rem] fhd:text-xs font-bold uppercase tracking-wider text-indigo-400">
+                                <Sparkles className="w-3.5 h-3.5 fhd:w-4 fhd:h-4 text-indigo-400" />
                                 <span>Default System Biometric Configuration</span>
-                                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[10px] font-semibold lowercase">
+                                <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 text-[0.625rem] font-semibold lowercase">
                                     active
                                 </span>
                             </div>
 
-                            <h2 className="text-xl font-extrabold text-white mt-2">
+                            <h2 className="text-base fhd:text-xl font-extrabold text-slate-900 dark:text-white mt-1 fhd:mt-2">
                                 {activeCustomProfile
                                     ? activeCustomProfile.name
                                     : activeStandardAdapter
@@ -271,10 +271,10 @@ export default function Biometric({
                                     : 'ZKTeco Standard DAT'}
                             </h2>
 
-                            <p className="text-xs text-slate-400 mt-1 max-w-2xl">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-2xl">
                                 {activeCustomProfile ? (
                                     <>
-                                        Hardware Profile: <strong className="text-slate-200">{activeCustomProfile.device_brand.toUpperCase()}</strong>
+                                        Hardware Profile: <strong className="text-slate-800 dark:text-slate-200">{activeCustomProfile.device_brand.toUpperCase()}</strong>
                                         {activeCustomProfile.model_name ? ` (${activeCustomProfile.model_name})` : ''} • Source:{' '}
                                         <span className="font-semibold text-cyan-400">
                                             {activeCustomProfile.source_type === 'database_staging' ? 'Direct DB Staging' : 'File Log Export'}
@@ -296,7 +296,7 @@ export default function Biometric({
                         </div>
 
                         <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                            <div className="px-3.5 py-2 rounded-xl bg-slate-900/80 border border-slate-700/80 text-xs text-slate-300 flex items-center gap-2">
+                            <div className="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900/85 border border-slate-300 dark:border-slate-700/80 text-xs text-slate-700 dark:text-slate-300 flex items-center gap-2">
                                 <Info className="w-4 h-4 text-indigo-400 flex-shrink-0" />
                                 <span>Applied automatically at <Link href="/attendance/import" className="text-indigo-400 underline hover:text-indigo-300">attendance/import</Link></span>
                             </div>
@@ -315,7 +315,7 @@ export default function Biometric({
                                 <span className="font-bold text-amber-300 text-sm">
                                     {pendingStagingCount.toLocaleString()} Unprocessed Biometric {pendingStagingCount === 1 ? 'Punch' : 'Punches'} in Staging
                                 </span>
-                                <p className="text-slate-400 text-xs mt-0.5">
+                                <p className="text-slate-500 dark:text-slate-400 text-xs mt-0.5">
                                     Hardware or background daemons have pushed records into the staging table waiting to be synchronized into your company attendance ledger.
                                 </p>
                             </div>
@@ -359,7 +359,7 @@ export default function Biometric({
 
                     {profilesList.length === 0 ? (
                         <div className="p-8 rounded-2xl border-2 border-dashed border-slate-200 dark:border-slate-800 bg-white/40 dark:bg-slate-950/40 text-center">
-                            <Cpu className="w-10 h-10 text-slate-400 mx-auto mb-2 opacity-50" />
+                            <Cpu className="w-10 h-10 text-slate-500 dark:text-slate-400 mx-auto mb-2 opacity-50" />
                             <h4 className="text-sm font-bold text-slate-800 dark:text-slate-200">
                                 No custom device profiles configured yet
                             </h4>
@@ -404,11 +404,11 @@ export default function Biometric({
                                                         {prof.device_brand}
                                                     </span>
                                                     {isStaging ? (
-                                                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                                                        <span className="text-[0.625rem] font-bold px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/30 flex items-center gap-1">
                                                             <Database className="w-2.5 h-2.5" /> Staging DB
                                                         </span>
                                                     ) : (
-                                                        <span className="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">
+                                                        <span className="text-[0.625rem] font-bold px-2 py-0.5 rounded-full bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">
                                                             File Log
                                                         </span>
                                                     )}
@@ -416,7 +416,7 @@ export default function Biometric({
 
                                                 <div className="flex items-center gap-1">
                                                     {isCurrentDefault ? (
-                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                                                        <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                                                             <Check className="w-3 h-3" /> Active Default
                                                         </span>
                                                     ) : (
@@ -425,7 +425,7 @@ export default function Biometric({
                                                                 type="button"
                                                                 disabled={isSettingDefault === prof.id}
                                                                 onClick={() => handleSetDefault('configurable', prof.id)}
-                                                                className="px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 dark:hover:bg-indigo-600 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1"
+                                                                className="px-2 py-1 rounded-lg text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 dark:hover:bg-indigo-600 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1"
                                                                 title="Set as active default device for attendance imports"
                                                             >
                                                                 {isSettingDefault === prof.id ? (
@@ -474,20 +474,20 @@ export default function Biometric({
                                                     : `${prof.delimiter_type.toUpperCase()} Delimited`}
                                             </p>
 
-                                            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-[11px] font-mono">
+                                            <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-[0.6875rem] font-mono">
                                                 {isStaging ? (
                                                     <>
-                                                        <span className="text-amber-500 dark:text-amber-400 font-mono text-[10px]">
+                                                        <span className="text-amber-500 dark:text-amber-400 font-mono text-[0.625rem]">
                                                             table: raw_biometric_punches
                                                         </span>
-                                                        <span className="text-slate-500 text-[10px] font-sans">
+                                                        <span className="text-slate-500 text-[0.625rem] font-sans">
                                                             Direct Staging
                                                         </span>
                                                     </>
                                                 ) : (
                                                     <>
                                                         <span className="text-cyan-600 dark:text-cyan-400">.{prof.file_extension}</span>
-                                                        <span className="text-slate-500 text-[10px] font-sans">
+                                                        <span className="text-slate-500 text-[0.625rem] font-sans">
                                                             {prof.date_mode === 'separate' ? 'Split Date+Time' : 'Combined DateTime'}
                                                         </span>
                                                     </>
@@ -534,7 +534,7 @@ export default function Biometric({
                                             </span>
 
                                             {isCurrentDefault ? (
-                                                <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                                                <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                                                     <Check className="w-3 h-3" /> Active Default
                                                 </span>
                                             ) : (
@@ -543,7 +543,7 @@ export default function Biometric({
                                                         type="button"
                                                         disabled={isSettingDefault === adapter.key}
                                                         onClick={() => handleSetDefault(adapter.key, null)}
-                                                        className="px-2 py-1 rounded-lg text-[11px] font-semibold text-slate-700 dark:text-slate-300 hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 dark:hover:bg-indigo-600 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1"
+                                                        className="px-2 py-1 rounded-lg text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 dark:hover:bg-indigo-600 border border-slate-200 dark:border-slate-700 transition flex items-center gap-1"
                                                     >
                                                         {isSettingDefault === adapter.key ? (
                                                             <Loader2 className="w-3 h-3 animate-spin" />
@@ -564,11 +564,11 @@ export default function Biometric({
                                         </p>
                                     </div>
 
-                                    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-[11px] font-mono text-indigo-600 dark:text-indigo-400">
+                                    <div className="mt-4 pt-3 border-t border-slate-200 dark:border-slate-800/80 flex items-center justify-between text-[0.6875rem] font-mono text-indigo-600 dark:text-indigo-400">
                                         <span>{adapter.extension}</span>
                                         <a
                                             href={`/attendance/import/template/${adapter.key === 'excel' ? 'csv' : adapter.key}`}
-                                            className="text-[11px] font-sans text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1"
+                                            className="text-[0.6875rem] font-sans text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1"
                                         >
                                             <Download className="w-3 h-3" /> Sample
                                         </a>
@@ -630,14 +630,14 @@ export default function Biometric({
                         </div>
                     </div>
 
-                    <div className="p-5 rounded-2xl bg-slate-950 border border-slate-800 text-xs relative overflow-hidden">
+                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs relative overflow-hidden">
                         {docTab === 'sql' && (
                             <div className="space-y-3">
-                                <div className="flex items-center justify-between text-slate-400">
+                                <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
                                     <div className="flex items-center gap-2">
                                         <Code2 className="w-4 h-4 text-cyan-400" />
-                                        <span className="font-semibold text-slate-200">Local Polling Service / Direct SQL Insert</span>
-                                        <span className="text-[10px] text-slate-500 font-mono">table: raw_biometric_punches</span>
+                                        <span className="font-semibold text-slate-800 dark:text-slate-200">Local Polling Service / Direct SQL Insert</span>
+                                        <span className="text-[0.625rem] text-slate-500 font-mono">table: raw_biometric_punches</span>
                                     </div>
                                     <button
                                         type="button"
@@ -647,13 +647,13 @@ export default function Biometric({
                                                 `INSERT INTO raw_biometric_punches (\n    id, tenant_id, device_sn, raw_user_id, punch_time, punch_type, status, created_at, updated_at\n) VALUES (\n    CONCAT(HEX(RANDOM_BYTES(16))), -- or ULID string\n    'YOUR_TENANT_ID',\n    'ZK-LOBBY-01',\n    '10042',\n    '2026-09-26 08:30:15',\n    'in',\n    'pending',\n    NOW(),\n    NOW()\n);`
                                             )
                                         }
-                                        className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 font-mono text-[11px]"
+                                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 font-mono text-[0.6875rem]"
                                     >
                                         <Copy className="w-3 h-3" />
                                         {copiedKey === 'sql' ? 'Copied!' : 'Copy SQL'}
                                     </button>
                                 </div>
-                                <pre className="font-mono text-cyan-300 text-[11px] overflow-x-auto p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 leading-relaxed">
+                                <pre className="font-mono text-cyan-300 text-[0.6875rem] overflow-x-auto p-4 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/80 leading-relaxed">
 {`-- Insert biometric punches directly into the staging table from your on-premise sync service:
 INSERT INTO raw_biometric_punches (
     id, tenant_id, device_sn, raw_user_id, punch_time, punch_type, status, created_at, updated_at
@@ -669,7 +669,7 @@ INSERT INTO raw_biometric_punches (
     NOW()
 );`}
                                 </pre>
-                                <p className="text-[11px] text-slate-400">
+                                <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                     Punched records inserted with <code className="text-amber-400 font-mono">status = 'pending'</code> will be automatically staged and matched to employees during synchronization.
                                 </p>
                             </div>
@@ -677,11 +677,11 @@ INSERT INTO raw_biometric_punches (
 
                         {docTab === 'curl' && (
                             <div className="space-y-3">
-                                <div className="flex items-center justify-between text-slate-400">
+                                <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
                                     <div className="flex items-center gap-2">
                                         <Terminal className="w-4 h-4 text-emerald-400" />
-                                        <span className="font-semibold text-slate-200">REST API Webhook Ingestion</span>
-                                        <span className="text-[10px] text-emerald-400 font-mono">POST /api/biometric/ingest</span>
+                                        <span className="font-semibold text-slate-800 dark:text-slate-200">REST API Webhook Ingestion</span>
+                                        <span className="text-[0.625rem] text-emerald-400 font-mono">POST /api/biometric/ingest</span>
                                     </div>
                                     <button
                                         type="button"
@@ -691,13 +691,13 @@ INSERT INTO raw_biometric_punches (
                                                 `curl -X POST "${window.location.origin}/api/biometric/ingest" \\\n  -H "Content-Type: application/json" \\\n  -H "Accept: application/json" \\\n  -d '{\n    "device_sn": "ZK-LOBBY-01",\n    "punches": [\n      {\n        "raw_user_id": "10042",\n        "punch_time": "2026-09-26 08:30:15",\n        "punch_type": "in"\n      },\n      {\n        "raw_user_id": "10043",\n        "punch_time": "2026-09-26 08:31:02",\n        "punch_type": "auto"\n      }\n    ]\n  }'`
                                             )
                                         }
-                                        className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 font-mono text-[11px]"
+                                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 font-mono text-[0.6875rem]"
                                     >
                                         <Copy className="w-3 h-3" />
                                         {copiedKey === 'curl' ? 'Copied!' : 'Copy cURL'}
                                     </button>
                                 </div>
-                                <pre className="font-mono text-emerald-300 text-[11px] overflow-x-auto p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 leading-relaxed">
+                                <pre className="font-mono text-emerald-300 text-[0.6875rem] overflow-x-auto p-4 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/80 leading-relaxed">
 {`curl -X POST "${typeof window !== 'undefined' ? window.location.origin : ''}/api/biometric/ingest" \\
   -H "Content-Type: application/json" \\
   -H "Accept: application/json" \\
@@ -717,7 +717,7 @@ INSERT INTO raw_biometric_punches (
     ]
   }'`}
                                 </pre>
-                                <p className="text-[11px] text-slate-400">
+                                <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                     Responds with <code className="text-emerald-400 font-mono">{`{"success": true, "inserted_count": 2}`}</code>. Duplicate timestamps for the same user and device are automatically skipped.
                                 </p>
                             </div>
@@ -725,11 +725,11 @@ INSERT INTO raw_biometric_punches (
 
                         {docTab === 'ping' && (
                             <div className="space-y-3">
-                                <div className="flex items-center justify-between text-slate-400">
+                                <div className="flex items-center justify-between text-slate-500 dark:text-slate-400">
                                     <div className="flex items-center gap-2">
                                         <Cpu className="w-4 h-4 text-purple-400" />
-                                        <span className="font-semibold text-slate-200">Terminal Heartbeat Check</span>
-                                        <span className="text-[10px] text-purple-400 font-mono">GET /api/biometric/ping</span>
+                                        <span className="font-semibold text-slate-800 dark:text-slate-200">Terminal Heartbeat Check</span>
+                                        <span className="text-[0.625rem] text-purple-400 font-mono">GET /api/biometric/ping</span>
                                     </div>
                                     <button
                                         type="button"
@@ -739,17 +739,17 @@ INSERT INTO raw_biometric_punches (
                                                 `curl -X GET "${window.location.origin}/api/biometric/ping?device_sn=ZK-LOBBY-01" \\\n  -H "Accept: application/json"`
                                             )
                                         }
-                                        className="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 font-mono text-[11px]"
+                                        className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 font-mono text-[0.6875rem]"
                                     >
                                         <Copy className="w-3 h-3" />
                                         {copiedKey === 'ping' ? 'Copied!' : 'Copy Ping'}
                                     </button>
                                 </div>
-                                <pre className="font-mono text-purple-300 text-[11px] overflow-x-auto p-4 rounded-xl bg-slate-900/90 border border-slate-800/80 leading-relaxed">
+                                <pre className="font-mono text-purple-300 text-[0.6875rem] overflow-x-auto p-4 rounded-xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800/80 leading-relaxed">
 {`curl -X GET "${typeof window !== 'undefined' ? window.location.origin : ''}/api/biometric/ping?device_sn=ZK-LOBBY-01" \\
   -H "Accept: application/json"`}
                                 </pre>
-                                <p className="text-[11px] text-slate-400">
+                                <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                     Verifies connectivity and returns server UTC timestamp and tenant matching status.
                                 </p>
                             </div>

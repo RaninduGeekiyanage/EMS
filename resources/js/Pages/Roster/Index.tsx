@@ -913,15 +913,15 @@ export default function Index({
     // Render an individual row in the matrix
     const renderMatrixRow = (row: MatrixRow) => {
         return (
-            <tr key={row.employee.id} className="hover:bg-slate-800/40 transition">
+            <tr key={row.employee.id} className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition">
                 {/* Employee Name (Sticky Left) */}
-                <td className="sticky left-0 z-20 bg-slate-900 px-3.5 py-2 border-r border-slate-800 max-w-[260px] group/empcell">
+                <td className="sticky left-0 z-20 bg-white dark:bg-slate-900 px-3.5 py-2 border-r border-slate-200 dark:border-slate-800 max-w-[260px] group/empcell">
                     <div className="flex items-center justify-between gap-1.5">
                         <div className="min-w-0 flex-1">
-                            <div className="font-bold text-white truncate text-xs">
+                            <div className="font-bold text-slate-900 dark:text-white truncate text-xs">
                                 {row.employee.full_name}
                             </div>
-                            <div className="text-[10px] text-slate-400 font-mono truncate flex items-center gap-1.5 mt-0.5">
+                            <div className="text-[0.625rem] text-slate-500 dark:text-slate-400 font-mono truncate flex items-center gap-1.5 mt-0.5">
                                 <span>{row.employee.emp_no} &bull; {row.employee.department?.name || 'General'}</span>
                                 {row.employee.pattern && (
                                     <button
@@ -930,7 +930,7 @@ export default function Index({
                                             e.stopPropagation();
                                             openTransferModal(row.employee.id);
                                         }}
-                                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition cursor-pointer"
+                                        className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[0.5625rem] font-mono font-bold bg-indigo-500/15 text-indigo-300 border border-indigo-500/30 hover:bg-indigo-500/25 transition cursor-pointer"
                                         title={`Pattern: ${row.employee.pattern.name}. Click to change.`}
                                     >
                                         <Sparkles className="w-2.5 h-2.5" />
@@ -944,7 +944,7 @@ export default function Index({
                                 <button
                                     type="button"
                                     onClick={() => openTransferModal(row.employee.id)}
-                                    className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                                    className="p-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition"
                                     title="Transfer employee or change pattern effective date"
                                 >
                                     <ArrowLeftRight className="w-3 h-3 text-sky-400" />
@@ -952,7 +952,7 @@ export default function Index({
                                 <button
                                     type="button"
                                     onClick={() => openQuickPatternModal(row.employee.id)}
-                                    className="p-1 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 transition"
+                                    className="p-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition"
                                     title="Apply shift pattern to date range for this employee"
                                 >
                                     <Sparkles className="w-3 h-3 text-amber-300" />
@@ -960,7 +960,7 @@ export default function Index({
                                 <button
                                     type="button"
                                     onClick={() => openRemoveEmployeeModal(row.employee.id)}
-                                    className="p-1 rounded bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-300 transition"
+                                    className="p-1 rounded bg-slate-100 dark:bg-slate-800 hover:bg-rose-900/60 text-slate-300 hover:text-rose-300 transition"
                                     title="Remove employee from roster"
                                 >
                                     <Trash2 className="w-3 h-3 text-rose-400" />
@@ -978,9 +978,9 @@ export default function Index({
                             <td
                                 key={d.date}
                                 onClick={() => openCellDrawer(row.employee.id, row.employee.full_name, d.date, {} as any)}
-                                className="border-r border-slate-800/60 text-center p-0.5 hover:bg-indigo-600/20 cursor-pointer"
+                                className="border-r border-slate-200 dark:border-slate-800/60 text-center p-0.5 hover:bg-indigo-600/20 cursor-pointer"
                             >
-                                <span className="text-[10px] text-slate-600">-</span>
+                                <span className="text-[0.625rem] text-slate-600">-</span>
                             </td>
                         );
                     }
@@ -989,10 +989,10 @@ export default function Index({
                         return (
                             <td
                                 key={d.date}
-                                className="border-r border-slate-800/60 p-0.5 text-center relative bg-slate-950/80 cursor-not-allowed select-none"
+                                className="border-r border-slate-200 dark:border-slate-800/60 p-0.5 text-center relative bg-slate-50 dark:bg-slate-950/80 cursor-not-allowed select-none"
                                 title={cell.notes || 'Mid-Joiner: Not yet employed'}
                             >
-                                <span className="text-[9px] font-mono text-slate-600 italic">Not Join</span>
+                                <span className="text-[0.5625rem] font-mono text-slate-600 italic">Not Join</span>
                             </td>
                         );
                     }
@@ -1007,10 +1007,10 @@ export default function Index({
                                         handleRosterChange(cell.other_roster.id);
                                     }
                                 }}
-                                className="border-r border-slate-800/50 p-0.5 text-center relative bg-slate-950/40 select-none group/othercell transition hover:bg-slate-800/40 cursor-pointer"
+                                className="border-r border-slate-200 dark:border-slate-800/50 p-0.5 text-center relative bg-slate-50 dark:bg-slate-950/40 select-none group/othercell transition hover:bg-slate-100/70 dark:hover:bg-slate-800/40 cursor-pointer"
                                 title={`Scheduled in: ${cell.other_roster.name} (${cell.other_roster.code})\nShift: ${cell.shift ? `${cell.shift.name} (${cell.shift.code})` : 'Rest Day (OFF)'}\nClick to view ${cell.other_roster.name}`}
                             >
-                                <span className="inline-flex items-center gap-0.5 px-1 py-0.5 rounded text-[8px] font-mono font-medium text-slate-500 bg-slate-900/70 border border-slate-800 group-hover/othercell:border-sky-500/40 group-hover/othercell:text-sky-300 transition truncate max-w-full">
+                                <span className="inline-flex items-center gap-0.5 px-1 py-0.5 rounded text-[0.5rem] font-mono font-medium text-slate-500 bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 group-hover/othercell:border-sky-500/40 group-hover/othercell:text-sky-300 transition truncate max-w-full">
                                     <span className="text-slate-600 font-sans">➔</span>
                                     <span className="truncate">{cell.other_roster.code || cell.other_roster.name}</span>
                                 </span>
@@ -1024,10 +1024,10 @@ export default function Index({
                             <td
                                 key={d.date}
                                 onClick={() => openCellDrawer(row.employee.id, row.employee.full_name, d.date, cell)}
-                                className="border-r border-slate-800/60 text-center p-0.5 bg-slate-950/20 hover:bg-indigo-600/20 cursor-pointer"
+                                className="border-r border-slate-200 dark:border-slate-800/60 text-center p-0.5 bg-slate-50 dark:bg-slate-950/20 hover:bg-indigo-600/20 cursor-pointer"
                                 title="Not allocated to this roster on this date • Click to add single shift"
                             >
-                                <span className="text-[10px] text-slate-700">-</span>
+                                <span className="text-[0.625rem] text-slate-700">-</span>
                             </td>
                         );
                     }
@@ -1092,16 +1092,16 @@ export default function Index({
                             )}
 
                             {hasLeave ? (
-                                <span className="inline-block px-1 py-0.5 rounded text-[9px] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                                <span className="inline-block px-1 py-0.5 rounded text-[0.5625rem] font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
                                     {cell.leave?.leave_code || 'LV'}
                                 </span>
                             ) : isRest ? (
-                                <span className="text-[10px] font-mono text-slate-500 font-semibold">
+                                <span className="text-[0.625rem] font-mono text-slate-500 font-semibold">
                                     OFF
                                 </span>
                             ) : cell.shift ? (
                                 <span
-                                    className="inline-block px-1.5 py-0.5 rounded text-[10px] font-bold font-mono tracking-tighter truncate max-w-full"
+                                    className="inline-block px-1.5 py-0.5 rounded text-[0.625rem] font-bold font-mono tracking-tighter truncate max-w-full"
                                     style={{
                                         backgroundColor: cell.shift.color ? `${cell.shift.color}22` : '#3b82f622',
                                         borderColor: cell.shift.color || '#3b82f6',
@@ -1113,7 +1113,7 @@ export default function Index({
                                     {cell.shift.code}
                                 </span>
                             ) : (
-                                <span className="text-[10px] text-slate-600">-</span>
+                                <span className="text-[0.625rem] text-slate-600">-</span>
                             )}
                         </td>
                     );
@@ -1121,14 +1121,14 @@ export default function Index({
 
                 {/* Summary Hours */}
                 <td 
-                    className="px-2 py-2 text-center font-bold text-slate-300 font-mono text-xs"
+                    className="px-2 py-2 text-center font-bold text-slate-700 dark:text-slate-300 font-mono text-xs"
                     title={active_roster && row.stats.roster_hours !== undefined && row.stats.roster_hours !== row.stats.total_hours
                         ? `Month Combined: ${row.stats.total_hours}h across rosters (${row.stats.roster_hours}h in ${active_roster.name})`
                         : `Month Total: ${row.stats.total_hours}h`}
                 >
                     <div>{row.stats.total_hours}h</div>
                     {active_roster && row.stats.roster_hours !== undefined && row.stats.roster_hours !== row.stats.total_hours && (
-                        <div className="text-[9px] font-normal text-slate-400 font-mono tracking-tight mt-0.5">
+                        <div className="text-[0.5625rem] font-normal text-slate-500 dark:text-slate-400 font-mono tracking-tight mt-0.5">
                             ({row.stats.roster_hours}h in roster)
                         </div>
                     )}
@@ -1152,46 +1152,46 @@ export default function Index({
                 }
             `}</style>
 
-            <div className="max-w-[1780px] mx-auto space-y-4 pb-12">
+            <div className="max-w-[1780px] mx-auto space-y-2.5 fhd:space-y-4 pb-8 fhd:pb-12">
                 {/* Global Notification Alerts */}
                 {flash?.success && (
-                    <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 p-4 rounded-2xl flex items-center justify-between shadow-lg animate-in fade-in">
+                    <div className="bg-emerald-500/10 border border-emerald-500/30 text-emerald-300 px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl flex items-center justify-between shadow-sm fhd:shadow-lg animate-in fade-in">
                         <div className="flex items-center gap-2.5">
-                            <CheckCircle2 className="w-5 h-5 text-emerald-400 shrink-0" />
-                            <span className="text-sm font-semibold">{flash.success}</span>
+                            <CheckCircle2 className="w-4 h-4 fhd:w-5 fhd:h-5 text-emerald-400 shrink-0" />
+                            <span className="text-xs fhd:text-sm font-semibold">{flash.success}</span>
                         </div>
                     </div>
                 )}
                 {flash?.error && (
-                    <div className="bg-rose-500/10 border border-rose-500/30 text-rose-300 p-4 rounded-2xl flex items-center justify-between shadow-lg animate-in fade-in">
+                    <div className="bg-rose-500/10 border border-rose-500/30 text-rose-300 px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl flex items-center justify-between shadow-sm fhd:shadow-lg animate-in fade-in">
                         <div className="flex items-center gap-2.5">
-                            <AlertCircle className="w-5 h-5 text-rose-400 shrink-0" />
-                            <span className="text-sm font-semibold">{flash.error}</span>
+                            <AlertCircle className="w-4 h-4 fhd:w-5 fhd:h-5 text-rose-400 shrink-0" />
+                            <span className="text-xs fhd:text-sm font-semibold">{flash.error}</span>
                         </div>
                     </div>
                 )}
 
                 {/* 1. Header & Roster Switcher Bar */}
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl relative overflow-hidden">
-                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3.5 py-2.5 fhd:p-5 shadow-md fhd:shadow-xl relative overflow-hidden">
+                    <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 fhd:gap-4">
                         {/* Title & Active Roster Selector */}
                         <div className="space-y-1.5">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold tracking-wider uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold tracking-wider uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                     Enterprise Workforce Scheduling
                                 </span>
                                 {active_roster?.status === 'published' ? (
-                                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
+                                    <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 flex items-center gap-1">
                                         <CheckCircle2 className="w-3 h-3" />
                                         <span>Published &amp; Active</span>
                                     </span>
                                 ) : active_roster?.status === 'locked' ? (
-                                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/30 flex items-center gap-1">
+                                    <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/30 flex items-center gap-1">
                                         <Lock className="w-3 h-3" />
                                         <span>Payroll Finalized</span>
                                     </span>
                                 ) : (
-                                    <span className="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
+                                    <span className="px-2.5 py-0.5 rounded-full text-[0.6875rem] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/30 flex items-center gap-1">
                                         <AlertTriangle className="w-3 h-3" />
                                         <span>Draft Mode</span>
                                     </span>
@@ -1204,7 +1204,7 @@ export default function Index({
                                     <select
                                         value={active_roster?.id || ''}
                                         onChange={(e) => handleRosterChange(e.target.value)}
-                                        className="bg-slate-950 border border-slate-700 text-white font-bold text-base sm:text-lg rounded-xl px-3.5 py-1.5 pr-9 hover:border-indigo-500 focus:ring-2 focus:ring-indigo-500 transition shadow-inner cursor-pointer"
+                                        className="bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white font-bold text-base sm:text-lg rounded-xl px-3.5 py-1.5 pr-9 hover:border-indigo-500 focus:ring-2 focus:ring-indigo-500 transition shadow-inner cursor-pointer"
                                     >
                                         <option value="">-- Select a Roster --</option>
                                         {rosters.map((rst) => (
@@ -1246,7 +1246,7 @@ export default function Index({
 
                                         <button
                                             onClick={() => openTransferModal()}
-                                            className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 hover:border-slate-600 transition flex items-center gap-1.5 shadow-sm"
+                                            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-slate-600 transition flex items-center gap-1.5 shadow-sm"
                                             title="Transfer employee starting on effective date"
                                         >
                                             <ArrowLeftRight className="w-3.5 h-3.5 text-sky-400" />
@@ -1255,7 +1255,7 @@ export default function Index({
 
                                         <button
                                             onClick={openCloneModal}
-                                            className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 hover:border-slate-600 transition flex items-center gap-1.5 shadow-sm"
+                                            className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-slate-600 transition flex items-center gap-1.5 shadow-sm"
                                             title="Clone this roster to next month"
                                         >
                                             <Copy className="w-3.5 h-3.5 text-sky-400" />
@@ -1282,10 +1282,10 @@ export default function Index({
                                                         router.post(`/roster/rosters/${active_roster.id}/archive`, {}, { preserveScroll: true });
                                                     }
                                                 }}
-                                                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 hover:border-slate-600 transition flex items-center gap-1.5 shadow-sm"
+                                                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold border border-slate-300 dark:border-slate-700 hover:border-slate-600 transition flex items-center gap-1.5 shadow-sm"
                                                 title="Archive this roster to protect historical audit trail"
                                             >
-                                                <Archive className="w-3.5 h-3.5 text-slate-400" />
+                                                <Archive className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400" />
                                                 <span>Archive</span>
                                             </button>
                                         )}
@@ -1294,13 +1294,13 @@ export default function Index({
                             </div>
 
                             {active_roster && (
-                                <p className="text-xs text-slate-400 flex items-center gap-3">
+                                <p className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-3">
                                     <span>
-                                        Period: <strong className="text-slate-300 font-mono">{active_roster.start_date} &rarr; {active_roster.end_date}</strong>
+                                        Period: <strong className="text-slate-700 dark:text-slate-300 font-mono">{active_roster.start_date} &rarr; {active_roster.end_date}</strong>
                                     </span>
                                     <span>&bull;</span>
                                     <span>
-                                        Department: <strong className="text-slate-300">{active_roster.department?.name || 'All Departments'}</strong>
+                                        Department: <strong className="text-slate-700 dark:text-slate-300">{active_roster.department?.name || 'All Departments'}</strong>
                                     </span>
                                 </p>
                             )}
@@ -1343,7 +1343,7 @@ export default function Index({
 
                             <Link
                                 href="/roster/shift-swaps"
-                                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
+                                className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
                                 title="Departmental Shift Swaps Governance"
                             >
                                 <ArrowLeftRight className="w-3.5 h-3.5 text-sky-400" />
@@ -1352,7 +1352,7 @@ export default function Index({
 
                             <Link
                                 href="/roster/patterns"
-                                className="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
+                                className="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 text-xs font-semibold flex items-center gap-1.5 transition shadow-sm"
                                 title="Pattern & Rotation Formulas Library"
                             >
                                 <Layers className="w-3.5 h-3.5 text-purple-400" />
@@ -1361,7 +1361,7 @@ export default function Index({
 
                             <button
                                 onClick={() => window.print()}
-                                className="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700 transition"
+                                className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 transition"
                                 title="Print Wall Noticeboard"
                             >
                                 <Printer className="w-4 h-4" />
@@ -1372,10 +1372,10 @@ export default function Index({
 
 
                 {/* 2. Control & Filter Strip */}
-                <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
+                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3 shadow-md">
                     <div className="flex flex-wrap items-center gap-2.5 w-full sm:w-auto">
                         {/* View Switcher: Department Grouped vs Flat */}
-                        <div className="bg-slate-950 p-1 rounded-xl border border-slate-800 flex items-center text-xs font-semibold">
+                        <div className="bg-slate-50 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center text-xs font-semibold">
                             <button
                                 onClick={() => setViewMode('department')}
                                 className={`px-3 py-1 rounded-lg transition ${
@@ -1403,7 +1403,7 @@ export default function Index({
                             <select
                                 value={deptFilter}
                                 onChange={(e) => setDeptFilter(e.target.value)}
-                                className="bg-slate-950 border border-slate-800 text-slate-200 text-xs rounded-xl px-3 py-1.5 pr-8 hover:border-slate-700 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 py-1.5 pr-8 hover:border-slate-300 dark:border-slate-700 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                             >
                                 <option value="all">All Departments ({departments.length})</option>
                                 {departments.map((d) => (
@@ -1415,14 +1415,14 @@ export default function Index({
                         </div>
 
                         {/* Search Input */}
-                        <div className="relative flex-1 sm:w-64">
-                            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <div className="relative flex-1 min-w-[180px] sm:max-w-xs">
+                            <Search className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                             <input
                                 type="text"
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
                                 placeholder="Search staff name or ID..."
-                                className="bg-slate-950 border border-slate-800 text-white text-xs rounded-xl pl-9 pr-3 py-1.5 w-full focus:ring-1 focus:ring-indigo-500 placeholder-slate-500"
+                                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white text-xs rounded-xl pl-9 pr-3 py-1.5 w-full focus:ring-1 focus:ring-indigo-500 placeholder-slate-500"
                             />
                         </div>
                     </div>
@@ -1431,17 +1431,17 @@ export default function Index({
                     <div className="flex items-center gap-2">
                         <button
                             onClick={handlePrevMonth}
-                            className="p-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 transition"
+                            className="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 transition"
                             title="Previous Month"
                         >
                             <ChevronLeft className="w-4 h-4" />
                         </button>
-                        <span className="font-bold text-xs text-white px-2 font-mono">
+                        <span className="font-bold text-xs text-slate-900 dark:text-white px-2 font-mono">
                             {month_name} {year}
                         </span>
                         <button
                             onClick={handleNextMonth}
-                            className="p-1.5 rounded-lg bg-slate-950 hover:bg-slate-800 border border-slate-800 text-slate-300 transition"
+                            className="p-1.5 rounded-lg bg-slate-50 dark:bg-slate-950 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 transition"
                             title="Next Month"
                         >
                             <ChevronRight className="w-4 h-4" />
@@ -1451,9 +1451,9 @@ export default function Index({
 
                 {/* 2.5 Pattern Legend & Highlight Toolbar */}
                 {activePatternsSummary.length > 0 && (
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-md no-print">
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl px-4 py-2.5 flex flex-wrap items-center justify-between gap-3 shadow-md no-print">
                         <div className="flex flex-wrap items-center gap-2 text-xs">
-                            <span className="font-bold text-slate-300 flex items-center gap-1.5 mr-1">
+                            <span className="font-bold text-slate-700 dark:text-slate-300 flex items-center gap-1.5 mr-1">
                                 <Layers className="w-3.5 h-3.5 text-indigo-400" />
                                 <span>Applied Patterns Legend:</span>
                             </span>
@@ -1493,7 +1493,7 @@ export default function Index({
                                             style={{ backgroundColor: style?.hex }}
                                         />
                                         <span>{p.name}</span>
-                                        <span className="text-[10px] font-mono text-slate-400">
+                                        <span className="text-[0.625rem] font-mono text-slate-500 dark:text-slate-400">
                                             ({p.code}) &bull; {p.count}d
                                         </span>
                                     </button>
@@ -1520,17 +1520,17 @@ export default function Index({
                 )}
 
                 {/* 3. Main Roster Matrix Table */}
-                <div className="bg-slate-900 border border-slate-800 rounded-2xl shadow-xl overflow-hidden">
+                <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-xl overflow-hidden">
                     <div className="overflow-x-auto max-h-[750px] relative">
                         <table className="w-full text-left border-collapse text-xs">
                             {/* Sticky Header */}
-                            <thead className="sticky top-0 z-30 bg-slate-950 border-b border-slate-800">
+                            <thead className="sticky top-0 z-30 bg-slate-50 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
                                 <tr>
                                     {/* Employee Info Header (Sticky Left) */}
-                                    <th className="sticky left-0 z-40 bg-slate-950 px-4 py-3 min-w-[220px] max-w-[260px] font-bold text-slate-300 border-r border-slate-800">
+                                    <th className="sticky left-0 z-40 bg-slate-50 dark:bg-slate-950 px-4 py-3 min-w-[220px] max-w-[260px] font-bold text-slate-700 dark:text-slate-300 border-r border-slate-200 dark:border-slate-800">
                                         <div className="flex items-center justify-between">
                                             <span>Personnel</span>
-                                            <span className="text-[10px] text-slate-500 font-mono">
+                                            <span className="text-[0.625rem] text-slate-500 font-mono">
                                                 {filteredMatrix.length} Staff
                                             </span>
                                         </div>
@@ -1548,10 +1548,10 @@ export default function Index({
                                                     : 'text-slate-300'
                                             }`}
                                         >
-                                            <div className="text-[10px] font-mono text-slate-400 uppercase">
+                                            <div className="text-[0.625rem] font-mono text-slate-500 dark:text-slate-400 uppercase">
                                                 {d.day_name}
                                             </div>
-                                            <div className="text-xs font-bold font-mono text-white">
+                                            <div className="text-xs font-bold font-mono text-slate-900 dark:text-white">
                                                 {d.day}
                                             </div>
                                             {d.holiday && (
@@ -1564,14 +1564,14 @@ export default function Index({
                                     ))}
 
                                     {/* Summary Stats Header */}
-                                    <th className="px-3 py-3 text-center min-w-[70px] font-bold text-slate-300 bg-slate-950">
+                                    <th className="px-3 py-3 text-center min-w-[70px] font-bold text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950">
                                         Hours
                                     </th>
                                 </tr>
                             </thead>
 
                             {/* Table Body */}
-                            <tbody className="divide-y divide-slate-800/60">
+                            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                                 {viewMode === 'department' ? (
                                     // DEPARTMENT GROUPED VIEW
                                     Object.entries(groupedByDepartment).map(([deptId, deptData]) => {
@@ -1579,17 +1579,17 @@ export default function Index({
                                         return (
                                             <React.Fragment key={deptId}>
                                                 {/* Department Header Row */}
-                                                <tr className="bg-slate-950/90 border-y border-indigo-500/20">
+                                                <tr className="bg-slate-50 dark:bg-slate-950/90 border-y border-indigo-500/20">
                                                     <td
                                                         colSpan={days.length + 2}
-                                                        className="px-4 py-2 text-xs font-bold text-white cursor-pointer select-none"
+                                                        className="px-4 py-2 text-xs font-bold text-slate-900 dark:text-white cursor-pointer select-none"
                                                         onClick={() => toggleDepartmentCollapse(deptId)}
                                                     >
                                                         <div className="flex items-center justify-between">
                                                             <div className="flex items-center gap-3">
                                                                 <button
                                                                     type="button"
-                                                                    className="p-1 rounded text-slate-400 hover:text-white"
+                                                                    className="p-1 rounded text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                                                                 >
                                                                     {isCollapsed ? (
                                                                         <ChevronDown className="w-4 h-4" />
@@ -1598,10 +1598,10 @@ export default function Index({
                                                                     )}
                                                                 </button>
                                                                 <Building2 className="w-4 h-4 text-indigo-400" />
-                                                                <span className="font-bold text-white text-xs">
+                                                                <span className="font-bold text-slate-900 dark:text-white text-xs">
                                                                     {deptData.name}
                                                                 </span>
-                                                                <span className="text-[10px] text-slate-400 font-mono">
+                                                                <span className="text-[0.625rem] text-slate-500 dark:text-slate-400 font-mono">
                                                                     ({deptData.rows.length} Staff)
                                                                 </span>
                                                             </div>
@@ -1624,10 +1624,10 @@ export default function Index({
                                     <tr>
                                         <td
                                             colSpan={days.length + 2}
-                                            className="px-6 py-16 text-center text-slate-400"
+                                            className="px-6 py-16 text-center text-slate-500 dark:text-slate-400"
                                         >
                                             <AlertCircle className="w-8 h-8 text-slate-500 mx-auto mb-2" />
-                                            <p className="text-sm font-semibold text-white">
+                                            <p className="text-sm font-semibold text-slate-900 dark:text-white">
                                                 No roster entries found.
                                             </p>
                                             <p className="text-xs text-slate-500 mt-1">
@@ -1640,9 +1640,9 @@ export default function Index({
 
                             {/* Sticky Daily Coverage Summary Footer */}
                             {coverage_summary && filteredMatrix.length > 0 && (
-                                <tfoot className="sticky bottom-0 z-30 bg-slate-950 border-t-2 border-slate-700 text-xs font-mono font-semibold">
+                                <tfoot className="sticky bottom-0 z-30 bg-slate-50 dark:bg-slate-950 border-t-2 border-slate-300 dark:border-slate-700 text-xs font-mono font-semibold">
                                     <tr>
-                                        <td className="sticky left-0 z-40 bg-slate-950 px-4 py-2.5 font-bold text-white border-r border-slate-800">
+                                        <td className="sticky left-0 z-40 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 font-bold text-slate-900 dark:text-white border-r border-slate-200 dark:border-slate-800">
                                             Daily On-Duty Count
                                         </td>
                                         {days.map((d) => {
@@ -1651,7 +1651,7 @@ export default function Index({
                                             return (
                                                 <td
                                                     key={d.date}
-                                                    className="px-1 py-2 text-center border-r border-slate-800 text-[11px]"
+                                                    className="px-1 py-2 text-center border-r border-slate-200 dark:border-slate-800 text-[0.6875rem]"
                                                 >
                                                     <span
                                                         className={`font-bold ${
@@ -1677,22 +1677,22 @@ export default function Index({
             {/* MODAL 1: Operational Cell Override Drawer */}
             {selectedCell && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-5 space-y-4 shadow-2xl relative">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full p-5 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto relative">
                         <button
                             onClick={() => setSelectedCell(null)}
-                            className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                            className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         >
                             <X className="w-5 h-5" />
                         </button>
 
                         <div>
-                            <span className="px-2 py-0.5 rounded text-[10px] font-bold uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            <span className="px-2 py-0.5 rounded text-[0.625rem] font-bold uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                 Operational Shift Override
                             </span>
-                            <h3 className="text-base font-bold text-white mt-1">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white mt-1">
                                 {selectedCell.employeeName}
                             </h3>
-                            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 font-mono mt-0.5">
+                            <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">
                                 <span>Date: {selectedCell.date}</span>
                                 {selectedCell.cell.pattern && (
                                     <>
@@ -1708,7 +1708,7 @@ export default function Index({
 
                         <form onSubmit={handleCellSubmit} className="space-y-4 text-xs">
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1.5">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1.5">
                                     Schedule Type
                                 </label>
                                 <div className="grid grid-cols-2 gap-2">
@@ -1739,13 +1739,13 @@ export default function Index({
 
                             {cellForm.data.schedule_type === 'shift' && (
                                 <div>
-                                    <label className="block text-slate-400 font-medium mb-1.5">
+                                    <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1.5">
                                         Assigned Shift
                                     </label>
                                     <select
                                         value={cellForm.data.shift_id}
                                         onChange={(e) => cellForm.setData('shift_id', e.target.value)}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-semibold focus:ring-1 focus:ring-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-semibold focus:ring-1 focus:ring-indigo-500"
                                     >
                                         {shifts.map((s) => (
                                             <option key={s.id} value={s.id}>
@@ -1757,7 +1757,7 @@ export default function Index({
                             )}
 
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1.5">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1.5">
                                     Reason for Override
                                 </label>
                                 <input
@@ -1765,28 +1765,28 @@ export default function Index({
                                     value={cellForm.data.override_reason}
                                     onChange={(e) => cellForm.setData('override_reason', e.target.value)}
                                     placeholder="e.g. Sick cover, operational emergency, supervisor request"
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:ring-1 focus:ring-indigo-500"
                                 />
                             </div>
 
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1.5">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1.5">
                                     Notes (Optional)
                                 </label>
                                 <textarea
                                     value={cellForm.data.notes}
                                     onChange={(e) => cellForm.setData('notes', e.target.value)}
                                     rows={2}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:ring-1 focus:ring-indigo-500"
                                     placeholder="Add any internal supervisor remarks..."
                                 />
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-800">
+                            <div className="flex items-center justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setSelectedCell(null)}
-                                    className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold"
+                                    className="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold"
                                 >
                                     Cancel
                                 </button>
@@ -1806,10 +1806,10 @@ export default function Index({
             {/* MODAL 2: 3-Stage Roster Creation Wizard */}
             {isNewRosterModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full p-6 space-y-5 shadow-2xl relative max-h-[90vh] flex flex-col">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full p-6 space-y-5 shadow-2xl relative max-h-[90vh] flex flex-col">
                         <button
                             onClick={() => setIsNewRosterModalOpen(false)}
-                            className="absolute top-4 right-4 text-slate-400 hover:text-white transition p-1 rounded-lg hover:bg-slate-800"
+                            className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition p-1 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
                         >
                             <X className="w-5 h-5" />
                         </button>
@@ -1817,22 +1817,22 @@ export default function Index({
                         {/* Wizard Header */}
                         <div>
                             <div className="flex items-center gap-2 mb-1">
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                     Enterprise Scheduling Wizard
                                 </span>
                                 <span className="text-slate-500 text-xs">•</span>
-                                <span className="text-xs text-slate-400 font-medium">Stage {rosterWizardStep} of {newRosterForm.data.generation_mode === 'blank' ? 2 : 3}</span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Stage {rosterWizardStep} of {newRosterForm.data.generation_mode === 'blank' ? 2 : 3}</span>
                             </div>
-                            <h3 className="text-lg font-bold text-white">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white">
                                 Create New Duty Roster
                             </h3>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
                                 Define operational timeline, choose shift rotation pattern or blank canvas, and allocate personnel.
                             </p>
                         </div>
 
                         {/* Step Navigation Pill Indicator */}
-                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-950 border border-slate-800/80">
+                        <div className="flex items-center gap-1.5 p-1 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80">
                             <button
                                 type="button"
                                 onClick={() => setRosterWizardStep(1)}
@@ -1842,7 +1842,7 @@ export default function Index({
                                         : 'text-slate-400 hover:text-white'
                                 }`}
                             >
-                                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[0.625rem] font-bold ${
                                     rosterWizardStep === 1 ? 'bg-white text-indigo-600' : 'bg-slate-800 text-slate-400'
                                 }`}>1</span>
                                 <span>Identity &amp; Horizon</span>
@@ -1861,7 +1861,7 @@ export default function Index({
                                         : 'text-slate-400 hover:text-white'
                                 }`}
                             >
-                                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                                <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[0.625rem] font-bold ${
                                     rosterWizardStep === 2 ? 'bg-white text-indigo-600' : 'bg-slate-800 text-slate-400'
                                 }`}>2</span>
                                 <span>Shift Strategy</span>
@@ -1881,7 +1881,7 @@ export default function Index({
                                             : 'text-slate-400 hover:text-white'
                                     }`}
                                 >
-                                    <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[10px] font-bold ${
+                                    <span className={`w-4 h-4 rounded-full flex items-center justify-center text-[0.625rem] font-bold ${
                                         rosterWizardStep === 3 ? 'bg-white text-indigo-600' : 'bg-slate-800 text-slate-400'
                                     }`}>3</span>
                                     <span>Staff Allocation ({totalWizardAllocatedStaff})</span>
@@ -1909,7 +1909,7 @@ export default function Index({
                                 <div className="space-y-4">
                                     <div className="grid grid-cols-1 md:grid-cols-12 gap-3">
                                         <div className="md:col-span-7">
-                                            <label className="block font-semibold text-slate-300 mb-1">
+                                            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                                 Roster Name *
                                             </label>
                                             <input
@@ -1918,11 +1918,11 @@ export default function Index({
                                                 value={newRosterForm.data.name}
                                                 onChange={(e) => newRosterForm.setData('name', e.target.value)}
                                                 placeholder="e.g. November 2026 - Operations Roster"
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-medium focus:ring-1 focus:ring-indigo-500"
+                                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-medium focus:ring-1 focus:ring-indigo-500"
                                             />
                                         </div>
                                         <div className="md:col-span-5">
-                                            <label className="block font-semibold text-slate-300 mb-1">
+                                            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                                 Roster Code
                                             </label>
                                             <input
@@ -1930,14 +1930,14 @@ export default function Index({
                                                 value={newRosterForm.data.code}
                                                 onChange={(e) => newRosterForm.setData('code', e.target.value)}
                                                 placeholder="e.g. RST-NOV-OPS"
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono uppercase focus:ring-1 focus:ring-indigo-500"
+                                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono uppercase focus:ring-1 focus:ring-indigo-500"
                                             />
                                         </div>
                                     </div>
 
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                         <div>
-                                            <label className="block font-semibold text-slate-300 mb-1">
+                                            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                                 Department Scope
                                             </label>
                                             <select
@@ -1949,7 +1949,7 @@ export default function Index({
                                                         setWizardDeptFilter(deptId);
                                                     }
                                                 }}
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                                             >
                                                 <option value="">All Company Departments</option>
                                                 {departments.map((d) => (
@@ -1960,7 +1960,7 @@ export default function Index({
                                             </select>
                                         </div>
                                         <div>
-                                            <label className="block font-semibold text-slate-300 mb-1">
+                                            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                                 Start Date *
                                             </label>
                                             <input
@@ -1968,11 +1968,11 @@ export default function Index({
                                                 required
                                                 value={newRosterForm.data.start_date}
                                                 onChange={(e) => newRosterForm.setData('start_date', e.target.value)}
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block font-semibold text-slate-300 mb-1">
+                                            <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                                 End Date *
                                             </label>
                                             <input
@@ -1980,13 +1980,13 @@ export default function Index({
                                                 required
                                                 value={newRosterForm.data.end_date}
                                                 onChange={(e) => newRosterForm.setData('end_date', e.target.value)}
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                             />
                                         </div>
                                     </div>
 
                                     <div>
-                                        <label className="block font-semibold text-slate-300 mb-1">
+                                        <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                             Initial Lifecycle Status
                                         </label>
                                         <div className="grid grid-cols-2 gap-2">
@@ -2016,7 +2016,7 @@ export default function Index({
                                     </div>
 
                                     <div>
-                                        <label className="block font-semibold text-slate-300 mb-1">
+                                        <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                             Operational Notes &amp; Guidelines
                                         </label>
                                         <textarea
@@ -2024,15 +2024,15 @@ export default function Index({
                                             value={newRosterForm.data.notes}
                                             onChange={(e) => newRosterForm.setData('notes', e.target.value)}
                                             placeholder="Staffing targets, seasonal remarks, coverage instructions..."
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:ring-1 focus:ring-indigo-500 placeholder-slate-600 resize-none"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:ring-1 focus:ring-indigo-500 placeholder-slate-600 resize-none"
                                         />
                                     </div>
 
-                                    <div className="pt-3 flex items-center justify-between border-t border-slate-800">
+                                    <div className="pt-3 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
                                         <button
                                             type="button"
                                             onClick={() => setIsNewRosterModalOpen(false)}
-                                            className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold transition"
+                                            className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold transition"
                                         >
                                             Cancel
                                         </button>
@@ -2058,7 +2058,7 @@ export default function Index({
                             {rosterWizardStep === 2 && (
                                 <div className="space-y-4">
                                     <div>
-                                        <label className="block font-semibold text-slate-300 mb-2">
+                                        <label className="block font-semibold text-slate-700 dark:text-slate-300 mb-2">
                                             Choose Scheduling Strategy
                                         </label>
                                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -2078,15 +2078,15 @@ export default function Index({
                                                                 <Sparkles className="w-4 h-4" />
                                                             </div>
                                                             <div>
-                                                                <span className="font-bold text-white block">Shift Rotation Pattern</span>
-                                                                <span className="text-[10px] text-slate-400">Multi-pattern cycle or single shift</span>
+                                                                <span className="font-bold text-slate-900 dark:text-white block">Shift Rotation Pattern</span>
+                                                                <span className="text-[0.625rem] text-slate-500 dark:text-slate-400">Multi-pattern cycle or single shift</span>
                                                             </div>
                                                         </div>
-                                                        <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase">
+                                                        <span className="text-[0.5625rem] font-bold px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase">
                                                             Recommended
                                                         </span>
                                                     </div>
-                                                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                                                    <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 leading-relaxed">
                                                         Select 1 or more complementary shift patterns. Supports 12H (3-pattern) and 8H (4-pattern) continuous 24/7 crew rotations.
                                                     </p>
                                                 </div>
@@ -2108,15 +2108,15 @@ export default function Index({
                                                                 <CalendarDays className="w-4 h-4" />
                                                             </div>
                                                             <div>
-                                                                <span className="font-bold text-white block">Blank Roster Shell</span>
-                                                                <span className="text-[10px] text-slate-400">Manual / ad-hoc scheduling</span>
+                                                                <span className="font-bold text-slate-900 dark:text-white block">Blank Roster Shell</span>
+                                                                <span className="text-[0.625rem] text-slate-500 dark:text-slate-400">Manual / ad-hoc scheduling</span>
                                                             </div>
                                                         </div>
-                                                        <span className="text-[9px] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 uppercase">
+                                                        <span className="text-[0.5625rem] font-bold px-2 py-0.5 rounded bg-amber-500/10 text-amber-300 border border-amber-500/20 uppercase">
                                                             Manual
                                                         </span>
                                                     </div>
-                                                    <p className="text-[11px] text-slate-400 leading-relaxed">
+                                                    <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 leading-relaxed">
                                                         Initialize an empty roster container. You can add employees and assign individual shifts directly from the interactive matrix.
                                                     </p>
                                                 </div>
@@ -2126,19 +2126,19 @@ export default function Index({
 
                                     {/* Pattern Configuration & Visual Preview */}
                                     {newRosterForm.data.generation_mode === 'pattern' ? (
-                                        <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 space-y-4">
+                                        <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-4">
                                             {/* Top selector bar */}
-                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-800/80">
+                                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 pb-3 border-b border-slate-200 dark:border-slate-800/80">
                                                 <div>
                                                     <div className="flex items-center gap-2">
-                                                        <label className="font-bold text-white text-xs block">
+                                                        <label className="font-bold text-slate-900 dark:text-white text-xs block">
                                                             Shift Rotation Patterns for this Roster
                                                         </label>
-                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                                                        <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-mono font-bold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                                                             {newRosterForm.data.selected_pattern_ids.length} Selected
                                                         </span>
                                                     </div>
-                                                    <p className="text-[11px] text-slate-400 mt-0.5">
+                                                    <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5">
                                                         Add all shift patterns required for your rotation (e.g. 3 patterns for 12H, 4 for 8H).
                                                     </p>
                                                 </div>
@@ -2148,7 +2148,7 @@ export default function Index({
                                                     <select
                                                         value={selectedPatternToAdd}
                                                         onChange={(e) => setSelectedPatternToAdd(e.target.value)}
-                                                        className="bg-slate-900 border border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-white focus:ring-1 focus:ring-indigo-500 cursor-pointer max-w-[220px]"
+                                                        className="bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-xl px-2.5 py-1.5 text-xs text-slate-900 dark:text-white focus:ring-1 focus:ring-indigo-500 cursor-pointer max-w-[220px]"
                                                     >
                                                         <option value="">Select pattern to add...</option>
                                                         {patterns
@@ -2172,10 +2172,10 @@ export default function Index({
                                             </div>
 
                                             {/* Informational Callout */}
-                                            <div className="p-3 bg-slate-900/60 border border-slate-800 rounded-xl flex items-start gap-2.5">
+                                            <div className="p-3 bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 rounded-xl flex items-start gap-2.5">
                                                 <Info className="w-4 h-4 text-indigo-400 shrink-0 mt-0.5" />
-                                                <div className="text-[11px] text-slate-300 leading-relaxed">
-                                                    <span className="font-semibold text-white">Continuous Operation Guidelines: </span>
+                                                <div className="text-[0.6875rem] text-slate-700 dark:text-slate-300 leading-relaxed">
+                                                    <span className="font-semibold text-slate-900 dark:text-white">Continuous Operation Guidelines: </span>
                                                     For continuous 24/7 staffing: a 12-hour rotation typically uses <span className="text-indigo-300 font-semibold">3 patterns</span> (Crews A, B, C); an 8-hour continuous rotation uses <span className="text-indigo-300 font-semibold">4 patterns</span> (Crews A, B, C, D). Single pattern is appropriate for fixed day-shifts.
                                                 </div>
                                             </div>
@@ -2190,21 +2190,21 @@ export default function Index({
                                                     return (
                                                         <div
                                                             key={pat.id}
-                                                            className="bg-slate-900/90 rounded-xl p-3.5 border border-slate-800 space-y-3 relative group"
+                                                            className="bg-white dark:bg-slate-900/90 rounded-xl p-3.5 border border-slate-200 dark:border-slate-800 space-y-3 relative group"
                                                         >
                                                             <div className="flex flex-wrap items-center justify-between gap-2">
                                                                 <div className="flex items-center gap-2">
-                                                                    <span className="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-[10px]">
+                                                                    <span className="w-5 h-5 rounded-full bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 flex items-center justify-center font-bold text-[0.625rem]">
                                                                         {pIdx + 1}
                                                                     </span>
                                                                     <div>
                                                                         <div className="flex items-center gap-2">
-                                                                            <span className="font-bold text-white text-xs">{pat.name}</span>
-                                                                            <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase">
+                                                                            <span className="font-bold text-slate-900 dark:text-white text-xs">{pat.name}</span>
+                                                                            <span className="text-[0.625rem] font-mono px-1.5 py-0.5 rounded bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 uppercase">
                                                                                 {pat.code || pat.pattern_type}
                                                                             </span>
                                                                         </div>
-                                                                        <span className="text-[10px] text-slate-400">
+                                                                        <span className="text-[0.625rem] text-slate-500 dark:text-slate-400">
                                                                             Cycle Length: {steps.length || pat.cycle_length_days} Days ({pat.pattern_type})
                                                                         </span>
                                                                     </div>
@@ -2216,14 +2216,14 @@ export default function Index({
                                                                             {patShifts.map((sh) => (
                                                                                 <span
                                                                                     key={sh.id}
-                                                                                    className="px-2 py-0.5 rounded text-[10px] font-mono border flex items-center gap-1 bg-slate-950 text-slate-300 border-slate-800"
+                                                                                    className="px-2 py-0.5 rounded text-[0.625rem] font-mono border flex items-center gap-1 bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-800"
                                                                                 >
                                                                                     <span
                                                                                         className="w-1.5 h-1.5 rounded-full"
                                                                                         style={{ backgroundColor: sh.color || '#3b82f6' }}
                                                                                     />
                                                                                     <span>{sh.name}</span>
-                                                                                    <span className="text-slate-400">({sh.start_time?.slice(0, 5)} - {sh.end_time?.slice(0, 5)})</span>
+                                                                                    <span className="text-slate-500 dark:text-slate-400">({sh.start_time?.slice(0, 5)} - {sh.end_time?.slice(0, 5)})</span>
                                                                                 </span>
                                                                             ))}
                                                                         </div>
@@ -2260,8 +2260,8 @@ export default function Index({
                                                                                     style={shift?.color && !isRest ? { borderColor: `${shift.color}55`, color: shift.color } : {}}
                                                                                     title={`Day ${sIdx + 1}: ${isRest ? 'Rest Day' : shift?.name || 'Shift'}`}
                                                                                 >
-                                                                                    <div className="text-[9px] text-slate-400 font-sans">D{sIdx + 1}</div>
-                                                                                    <div className="font-bold text-[10px]">{isRest ? 'OFF' : shift?.code || 'SH'}</div>
+                                                                                    <div className="text-[0.5625rem] text-slate-500 dark:text-slate-400 font-sans">D{sIdx + 1}</div>
+                                                                                    <div className="font-bold text-[0.625rem]">{isRest ? 'OFF' : shift?.code || 'SH'}</div>
                                                                                 </div>
                                                                             );
                                                                         })}
@@ -2274,20 +2274,20 @@ export default function Index({
                                             </div>
                                         </div>
                                     ) : (
-                                        <div className="bg-slate-950 p-4 rounded-xl border border-slate-800 text-slate-400 text-xs flex items-start gap-3">
+                                        <div className="bg-slate-50 dark:bg-slate-950 p-4 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-xs flex items-start gap-3">
                                             <Info className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
                                             <div>
-                                                <span className="font-bold text-slate-200 block mb-0.5">Blank Canvas Mode Selected</span>
+                                                <span className="font-bold text-slate-800 dark:text-slate-200 block mb-0.5">Blank Canvas Mode Selected</span>
                                                 An empty roster shell will be created. You can allocate employees and manually set duty shifts directly from the duty roster matrix.
                                             </div>
                                         </div>
                                     )}
 
-                                    <div className="pt-3 flex items-center justify-between border-t border-slate-800">
+                                    <div className="pt-3 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
                                         <button
                                             type="button"
                                             onClick={() => setRosterWizardStep(1)}
-                                            className="px-4 py-2 rounded-xl text-slate-400 hover:text-white flex items-center gap-1 transition font-semibold"
+                                            className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition font-semibold"
                                         >
                                             <ChevronLeft className="w-3.5 h-3.5" />
                                             <span>Back</span>
@@ -2328,12 +2328,12 @@ export default function Index({
                             {rosterWizardStep === 3 && (
                                 <div className="space-y-3.5">
                                     {/* Top Crew Allocation Header */}
-                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-950 p-3 rounded-xl border border-slate-800">
+                                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                                         <div>
-                                            <span className="font-bold text-white text-xs block">
+                                            <span className="font-bold text-slate-900 dark:text-white text-xs block">
                                                 Crew &amp; Personnel Allocation
                                             </span>
-                                            <p className="text-[11px] text-slate-400">
+                                            <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                                 Assign staff to each shift pattern. Use manual assignment by clicking staff, or click Auto-Distribute to balance crews evenly.
                                             </p>
                                         </div>
@@ -2355,26 +2355,26 @@ export default function Index({
                                     </div>
 
                                     {/* Retroactive Reassignment Policy */}
-                                    <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
+                                    <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 space-y-2">
                                         <label className="flex items-center gap-2 cursor-pointer text-xs">
                                             <input
                                                 type="checkbox"
                                                 checked={newRosterForm.data.reassign_overlapping}
                                                 onChange={(e) => newRosterForm.setData('reassign_overlapping', e.target.checked)}
-                                                className="w-4 h-4 rounded text-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500"
+                                                className="w-4 h-4 rounded text-amber-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-amber-500"
                                             />
                                             <div className="flex items-center gap-1.5 font-bold text-amber-300">
                                                 <ArrowLeftRight className="w-3.5 h-3.5 text-amber-400" />
                                                 <span>Allow Retroactive Reassignment (Excise overlapping prior rosters)</span>
                                             </div>
                                         </label>
-                                        <p className="text-[11px] text-slate-400 pl-6">
+                                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 pl-6">
                                             When enabled, employees currently allocated to other rosters in this period will be automatically transferred to this roster. Overlapping entries in their old roster will be excised and biometric punches reprocessed. Finalized/locked payroll periods cannot be modified.
                                         </p>
 
                                         {newRosterForm.data.reassign_overlapping && (
                                             <div className="pl-6 pt-1">
-                                                <label className="block text-[11px] text-slate-400 mb-1">
+                                                <label className="block text-[0.6875rem] text-slate-500 dark:text-slate-400 mb-1">
                                                     Reassignment Audit Reason / Justification
                                                 </label>
                                                 <input
@@ -2382,14 +2382,14 @@ export default function Index({
                                                     value={newRosterForm.data.reassignment_reason}
                                                     onChange={(e) => newRosterForm.setData('reassignment_reason', e.target.value)}
                                                     placeholder="e.g., Assigned to wrong roster / Shift reallocation correction"
-                                                    className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-amber-500"
+                                                    className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:ring-1 focus:ring-amber-500"
                                                 />
                                             </div>
                                         )}
                                     </div>
 
                                     {/* Pattern Switcher Tabs */}
-                                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-slate-800/80">
+                                    <div className="flex items-center gap-1.5 overflow-x-auto pb-1 border-b border-slate-200 dark:border-slate-800/80">
                                         {selectedWizardPatterns.map((pat) => {
                                             const count = (newRosterForm.data.pattern_allocations[pat.id] || []).length;
                                             const isActive = activeWizardPatternTab === pat.id;
@@ -2406,7 +2406,7 @@ export default function Index({
                                                     }`}
                                                 >
                                                     <span>{pat.name}</span>
-                                                    <span className={`px-1.5 py-0.2 rounded-full text-[10px] font-mono font-bold ${
+                                                    <span className={`px-1.5 py-0.2 rounded-full text-[0.625rem] font-mono font-bold ${
                                                         isActive
                                                             ? 'bg-white text-indigo-600'
                                                             : 'bg-slate-800 text-slate-300'
@@ -2422,19 +2422,19 @@ export default function Index({
                                     <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2">
                                         <div className="flex flex-1 items-center gap-2">
                                             <div className="relative flex-1">
-                                                <Search className="w-3.5 h-3.5 text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
+                                                <Search className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 absolute left-2.5 top-1/2 -translate-y-1/2" />
                                                 <input
                                                     type="text"
                                                     value={wizardEmpSearch}
                                                     onChange={(e) => setWizardEmpSearch(e.target.value)}
                                                     placeholder="Search staff by name or employee number..."
-                                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-indigo-500"
+                                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-8 pr-2.5 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:ring-1 focus:ring-indigo-500"
                                                 />
                                             </div>
                                             <select
                                                 value={wizardDeptFilter}
                                                 onChange={(e) => setWizardDeptFilter(e.target.value)}
-                                                className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-300 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                                                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                                             >
                                                 <option value="all">All Departments</option>
                                                 {departments.map((d) => (
@@ -2446,7 +2446,7 @@ export default function Index({
                                             <select
                                                 value={wizardAllocFilter}
                                                 onChange={(e) => setWizardAllocFilter(e.target.value as any)}
-                                                className="bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-300 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
+                                                className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-1.5 text-xs text-slate-700 dark:text-slate-300 focus:ring-1 focus:ring-indigo-500 cursor-pointer"
                                             >
                                                 <option value="all">All Staff</option>
                                                 <option value="unallocated">Unallocated Only</option>
@@ -2483,7 +2483,7 @@ export default function Index({
                                                     nextAllocations[curPatId] = Array.from(new Set([...(nextAllocations[curPatId] || []), ...filteredIds]));
                                                     newRosterForm.setData('pattern_allocations', nextAllocations);
                                                 }}
-                                                className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-indigo-300 font-semibold transition text-xs"
+                                                className="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-indigo-300 font-semibold transition text-xs"
                                                 title="Assign all matching filtered staff to this crew"
                                             >
                                                 Select All to this Crew
@@ -2508,7 +2508,7 @@ export default function Index({
                                     </div>
 
                                     {/* Employee List */}
-                                    <div className="bg-slate-950 rounded-xl border border-slate-800 max-h-64 overflow-y-auto divide-y divide-slate-900 p-1">
+                                    <div className="bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 max-h-64 overflow-y-auto divide-y divide-slate-900 p-1">
                                         {employeePool
                                             .filter((emp) => {
                                                 const matchesSearch =
@@ -2567,10 +2567,10 @@ export default function Index({
                                                                 {isSelectedInCurrent && <Check className="w-3 h-3" />}
                                                             </div>
                                                             <div>
-                                                                <span className="font-bold text-white block">
+                                                                <span className="font-bold text-slate-900 dark:text-white block">
                                                                     {emp.full_name}
                                                                 </span>
-                                                                <span className="text-[10px] text-slate-400 font-mono">
+                                                                <span className="text-[0.625rem] text-slate-500 dark:text-slate-400 font-mono">
                                                                     {emp.emp_no} &bull; {emp.department_name} &bull; {emp.designation_title}
                                                                 </span>
                                                             </div>
@@ -2578,36 +2578,36 @@ export default function Index({
 
                                                         <div className="flex items-center gap-1.5">
                                                             {isSelectedInCurrent && (
-                                                                <span className="text-[10px] text-emerald-400 font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
+                                                                <span className="text-[0.625rem] text-emerald-400 font-mono font-bold px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
                                                                     Assigned to this Crew
                                                                 </span>
                                                             )}
 
                                                             {!isSelectedInCurrent && otherPattern && (
-                                                                <span className="text-[10px] text-indigo-300 font-mono px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20" title="Click to move to current crew">
+                                                                <span className="text-[0.625rem] text-indigo-300 font-mono px-2 py-0.5 rounded bg-indigo-500/10 border border-indigo-500/20" title="Click to move to current crew">
                                                                     In: {otherPattern.code || otherPattern.name} &rarr; Move
                                                                 </span>
                                                             )}
 
                                                             {!isSelectedInCurrent && !otherPattern && !hasConflict && (
-                                                                <span className="text-[10px] text-slate-500 font-mono px-2 py-0.5">
+                                                                <span className="text-[0.625rem] text-slate-500 font-mono px-2 py-0.5">
                                                                     Available
                                                                 </span>
                                                             )}
 
                                                             {isPeriodLocked ? (
-                                                                <span className="text-[10px] text-sky-400 font-mono px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 flex items-center gap-1" title="Payroll finalized & locked">
+                                                                <span className="text-[0.625rem] text-sky-400 font-mono px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 flex items-center gap-1" title="Payroll finalized & locked">
                                                                     <Lock className="w-3 h-3 text-sky-400" />
                                                                     <span>Payroll Locked</span>
                                                                 </span>
                                                             ) : hasConflict ? (
                                                                 newRosterForm.data.reassign_overlapping ? (
-                                                                    <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/30 flex items-center gap-1" title="Will be reassigned from this roster to current roster">
+                                                                    <span className="text-[0.625rem] text-amber-300 font-mono px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/30 flex items-center gap-1" title="Will be reassigned from this roster to current roster">
                                                                         <ArrowLeftRight className="w-3 h-3 text-amber-400" />
                                                                         <span>Reassign from {availInfo?.conflicting_roster_name || 'Other Roster'}</span>
                                                                     </span>
                                                                 ) : (
-                                                                    <span className="text-[10px] text-amber-400 font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20" title="Must enable reassignment toggle above to reassign">
+                                                                    <span className="text-[0.625rem] text-amber-400 font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20" title="Must enable reassignment toggle above to reassign">
                                                                         {availInfo?.exclusion_reason || 'Roster Overlap'}
                                                                     </span>
                                                                 )
@@ -2624,7 +2624,7 @@ export default function Index({
                                             <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                                             <div className="space-y-1">
                                                 <span className="font-bold">Overlapping Staff Assignment Detected:</span>
-                                                <p className="text-[11px] text-amber-200/90 leading-relaxed">
+                                                <p className="text-[0.6875rem] text-amber-200/90 leading-relaxed">
                                                     One or more allocated staff members are already scheduled in another active roster. Check <strong>"Allow Retroactive Reassignment"</strong> above to reassign them, or assign different personnel.
                                                 </p>
                                             </div>
@@ -2632,11 +2632,11 @@ export default function Index({
                                     )}
 
                                     {/* Navigation & Submit footer */}
-                                    <div className="pt-3 flex items-center justify-between border-t border-slate-800">
+                                    <div className="pt-3 flex items-center justify-between border-t border-slate-200 dark:border-slate-800">
                                         <button
                                             type="button"
                                             onClick={() => setRosterWizardStep(2)}
-                                            className="px-4 py-2 rounded-xl text-slate-400 hover:text-white flex items-center gap-1 transition font-semibold"
+                                            className="px-4 py-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1 transition font-semibold"
                                         >
                                             <ChevronLeft className="w-3.5 h-3.5" />
                                             <span>Back</span>
@@ -2663,22 +2663,22 @@ export default function Index({
             {/* MODAL 3: Apply Pattern / Bulk Roster Generator */}
             {isQuickPatternModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-2xl w-full p-6 space-y-4 shadow-2xl relative">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-2xl xl:max-w-4xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto relative">
                         <button
                             onClick={() => setIsQuickPatternModalOpen(false)}
-                            className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                            className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         >
                             <X className="w-5 h-5" />
                         </button>
 
                         <div>
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                            <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold uppercase bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                 Pattern Automation
                             </span>
-                            <h3 className="text-lg font-bold text-white mt-1">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">
                                 Apply Shift Rotation Pattern
                             </h3>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 Automatically calculate and populate recurring shift rotations across selected personnel.
                             </p>
                         </div>
@@ -2686,14 +2686,14 @@ export default function Index({
                         <form onSubmit={handleQuickPatternSubmit} className="space-y-4 text-xs">
                             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-slate-400 font-medium mb-1">
+                                    <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                         Select Pattern
                                     </label>
                                     <select
                                         required
                                         value={quickPatternForm.data.pattern_id}
                                         onChange={(e) => quickPatternForm.setData('pattern_id', e.target.value)}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-semibold focus:ring-1 focus:ring-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-semibold focus:ring-1 focus:ring-indigo-500"
                                     >
                                         {patterns.map((p) => (
                                             <option key={p.id} value={p.id}>
@@ -2704,7 +2704,7 @@ export default function Index({
                                 </div>
                                 <div className="grid grid-cols-2 gap-2">
                                     <div>
-                                        <label className="block text-slate-400 font-medium mb-1">
+                                        <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                             Start Date
                                         </label>
                                         <input
@@ -2712,11 +2712,11 @@ export default function Index({
                                             required
                                             value={quickPatternForm.data.start_date}
                                             onChange={(e) => quickPatternForm.setData('start_date', e.target.value)}
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-slate-400 font-medium mb-1">
+                                        <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                             End Date
                                         </label>
                                         <input
@@ -2724,19 +2724,19 @@ export default function Index({
                                             required
                                             value={quickPatternForm.data.end_date}
                                             onChange={(e) => quickPatternForm.setData('end_date', e.target.value)}
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-2.5 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-2.5 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                         />
                                     </div>
                                 </div>
                             </div>
 
                             {/* Options: Preserve Leaves */}
-                            <div className="p-3 bg-slate-950/60 border border-slate-800 rounded-xl flex items-center justify-between">
+                            <div className="p-3 bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 rounded-xl flex items-center justify-between">
                                 <div>
-                                    <div className="font-semibold text-white">
+                                    <div className="font-semibold text-slate-900 dark:text-white">
                                         Preserve Approved Leaves
                                     </div>
-                                    <div className="text-[11px] text-slate-400">
+                                    <div className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                         Do not overwrite approved leave records with pattern shifts.
                                     </div>
                                 </div>
@@ -2744,14 +2744,14 @@ export default function Index({
                                     type="checkbox"
                                     checked={quickPatternForm.data.preserve_leaves}
                                     onChange={(e) => quickPatternForm.setData('preserve_leaves', e.target.checked)}
-                                    className="w-4 h-4 rounded text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500 cursor-pointer"
+                                    className="w-4 h-4 rounded text-indigo-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-indigo-500 cursor-pointer"
                                 />
                             </div>
 
                             {/* Personnel Selection */}
                             <div className="space-y-2">
                                 <div className="flex items-center justify-between">
-                                    <label className="font-medium text-slate-300">
+                                    <label className="font-medium text-slate-700 dark:text-slate-300">
                                         Apply to Personnel ({quickPatternForm.data.employee_ids.length} Selected)
                                     </label>
                                     <div className="flex items-center gap-2">
@@ -2775,7 +2775,7 @@ export default function Index({
                                         <button
                                             type="button"
                                             onClick={() => quickPatternForm.setData('employee_ids', [])}
-                                            className="text-xs text-slate-400 hover:text-slate-300 font-semibold"
+                                            className="text-xs text-slate-500 dark:text-slate-400 hover:text-slate-700 dark:text-slate-300 font-semibold"
                                         >
                                             Clear All
                                         </button>
@@ -2785,19 +2785,19 @@ export default function Index({
                                 {/* Filter Controls */}
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                                     <div className="relative">
-                                        <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                                        <Search className="w-3.5 h-3.5 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                                         <input
                                             type="text"
                                             value={quickPatternEmpSearch}
                                             onChange={(e) => setQuickPatternEmpSearch(e.target.value)}
                                             placeholder="Search personnel..."
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-white placeholder-slate-500"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-8 pr-3 py-1.5 text-slate-900 dark:text-white placeholder-slate-500"
                                         />
                                     </div>
                                     <select
                                         value={quickPatternDeptFilter}
                                         onChange={(e) => setQuickPatternDeptFilter(e.target.value)}
-                                        className="bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-white"
+                                        className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white"
                                     >
                                         <option value="all">All Departments</option>
                                         {departments.map((d) => (
@@ -2809,7 +2809,7 @@ export default function Index({
                                 </div>
 
                                 {/* Employee Checkbox List */}
-                                <div className="max-h-56 overflow-y-auto border border-slate-800 rounded-xl p-2 bg-slate-950/60 divide-y divide-slate-800/50">
+                                <div className="max-h-56 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl p-2 bg-slate-50 dark:bg-slate-950/60 divide-y divide-slate-200 dark:divide-slate-800/50">
                                     {activeRosterPersonnel
                                         .filter((e) => {
                                             const mSearch =
@@ -2824,7 +2824,7 @@ export default function Index({
                                             return (
                                                 <label
                                                     key={emp.id}
-                                                    className="flex items-center justify-between px-2.5 py-1.5 hover:bg-slate-800/40 rounded-lg cursor-pointer transition"
+                                                    className="flex items-center justify-between px-2.5 py-1.5 hover:bg-slate-100/70 dark:hover:bg-slate-800/40 rounded-lg cursor-pointer transition"
                                                 >
                                                     <div className="flex items-center gap-2.5">
                                                         <input
@@ -2837,13 +2837,13 @@ export default function Index({
                                                                     quickPatternForm.setData('employee_ids', quickPatternForm.data.employee_ids.filter((id) => id !== emp.id));
                                                                 }
                                                             }}
-                                                            className="w-4 h-4 rounded text-indigo-600 bg-slate-900 border-slate-700 focus:ring-indigo-500 cursor-pointer"
+                                                            className="w-4 h-4 rounded text-indigo-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-indigo-500 cursor-pointer"
                                                         />
                                                         <div>
-                                                            <div className="font-semibold text-white">
+                                                            <div className="font-semibold text-slate-900 dark:text-white">
                                                                 {emp.full_name}
                                                             </div>
-                                                            <div className="text-[10px] text-slate-400 font-mono">
+                                                            <div className="text-[0.625rem] text-slate-500 dark:text-slate-400 font-mono">
                                                                 {emp.emp_no} &bull; {emp.department_name}
                                                             </div>
                                                         </div>
@@ -2852,18 +2852,18 @@ export default function Index({
                                             );
                                         })}
                                     {activeRosterPersonnel.length === 0 && (
-                                        <div className="py-6 text-center text-slate-400 text-xs">
+                                        <div className="py-6 text-center text-slate-500 dark:text-slate-400 text-xs">
                                             No personnel allocated to this roster yet. Use "Add Employees" first.
                                         </div>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setIsQuickPatternModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold"
                                 >
                                     Cancel
                                 </button>
@@ -2883,29 +2883,29 @@ export default function Index({
             {/* MODAL 4: Clone Roster Modal */}
             {isCloneModalOpen && active_roster && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto relative">
                         <button
                             onClick={() => setIsCloneModalOpen(false)}
-                            className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                            className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         >
                             <X className="w-5 h-5" />
                         </button>
 
                         <div>
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                            <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold uppercase bg-sky-500/10 text-sky-400 border border-sky-500/20">
                                 Continuity Planning
                             </span>
-                            <h3 className="text-lg font-bold text-white mt-1">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">
                                 Clone Roster Structure
                             </h3>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 Replicate shifts and schedule templates into a subsequent operational period.
                             </p>
                         </div>
 
                         <form onSubmit={handleCloneSubmit} className="space-y-4 text-xs">
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                     New Roster Name
                                 </label>
                                 <input
@@ -2913,13 +2913,13 @@ export default function Index({
                                     required
                                     value={cloneForm.data.name}
                                     onChange={(e) => cloneForm.setData('name', e.target.value)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-medium focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-medium focus:ring-1 focus:ring-indigo-500"
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-slate-400 font-medium mb-1">
+                                    <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                         Start Date
                                     </label>
                                     <input
@@ -2927,11 +2927,11 @@ export default function Index({
                                         required
                                         value={cloneForm.data.start_date}
                                         onChange={(e) => cloneForm.setData('start_date', e.target.value)}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-slate-400 font-medium mb-1">
+                                    <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                         End Date
                                     </label>
                                     <input
@@ -2939,16 +2939,16 @@ export default function Index({
                                         required
                                         value={cloneForm.data.end_date}
                                         onChange={(e) => cloneForm.setData('end_date', e.target.value)}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                     />
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setIsCloneModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold"
                                 >
                                     Cancel
                                 </button>
@@ -2968,22 +2968,22 @@ export default function Index({
             {/* MODAL 5: Add Employee Allocation Modal */}
             {isAddEmployeeModalOpen && active_roster && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl relative">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto relative">
                         <button
                             onClick={() => setIsAddEmployeeModalOpen(false)}
-                            className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                            className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         >
                             <X className="w-5 h-5" />
                         </button>
 
                         <div>
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                            <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold uppercase bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                 Roster Membership
                             </span>
-                            <h3 className="text-lg font-bold text-white mt-1">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">
                                 Add Personnel to Roster
                             </h3>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 Select unallocated staff to assign to {active_roster.name}.
                             </p>
                         </div>
@@ -2991,7 +2991,7 @@ export default function Index({
                         <form onSubmit={handleAddEmployeeSubmit} className="space-y-4 text-xs">
                             <div className="grid grid-cols-2 gap-3">
                                 <div>
-                                    <label className="block text-slate-400 font-medium mb-1">
+                                    <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                         Effective From Date
                                     </label>
                                     <input
@@ -2999,11 +2999,11 @@ export default function Index({
                                         required
                                         value={addEmployeeForm.data.effective_from}
                                         onChange={(e) => addEmployeeForm.setData('effective_from', e.target.value)}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-slate-400 font-medium mb-1">
+                                    <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                         Effective To Date
                                     </label>
                                     <input
@@ -3011,19 +3011,19 @@ export default function Index({
                                         required
                                         value={addEmployeeForm.data.effective_to}
                                         onChange={(e) => addEmployeeForm.setData('effective_to', e.target.value)}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                     />
                                 </div>
                             </div>
 
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                     Initial Shift Pattern (Optional)
                                 </label>
                                 <select
                                     value={addEmployeeForm.data.pattern_id}
                                     onChange={(e) => addEmployeeForm.setData('pattern_id', e.target.value)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-medium focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-medium focus:ring-1 focus:ring-indigo-500"
                                 >
                                     <option value="">No Initial Pattern (Rest Days / Empty)</option>
                                     {patterns.map((p) => (
@@ -3035,25 +3035,25 @@ export default function Index({
                             </div>
 
                             {/* Reassignment / Retroactive Correction Toggle */}
-                            <div className="bg-slate-950/80 border border-slate-800 rounded-xl p-3 space-y-2">
+                            <div className="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 space-y-2">
                                 <label className="flex items-center gap-2 cursor-pointer text-xs">
                                     <input
                                         type="checkbox"
                                         checked={addEmployeeForm.data.reassign_overlapping}
                                         onChange={(e) => addEmployeeForm.setData('reassign_overlapping', e.target.checked)}
-                                        className="w-4 h-4 rounded text-amber-500 bg-slate-900 border-slate-700 focus:ring-amber-500"
+                                        className="w-4 h-4 rounded text-amber-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-amber-500"
                                     />
-                                    <span className="font-semibold text-white flex items-center gap-1.5">
+                                    <span className="font-semibold text-slate-900 dark:text-white flex items-center gap-1.5">
                                         <ArrowLeftRight className="w-3.5 h-3.5 text-amber-400" />
                                         <span>Allow Reassignment from Other Rosters (Retroactive Correction)</span>
                                     </span>
                                 </label>
-                                <p className="text-[11px] text-slate-400 leading-relaxed">
+                                <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 leading-relaxed">
                                     Select this option if an employee was originally scheduled in the wrong roster. Conflicting allocations in other active rosters will be automatically excised and historical biometric attendance will be reprocessed.
                                 </p>
                                 {addEmployeeForm.data.reassign_overlapping && (
-                                    <div className="pt-2 border-t border-slate-800">
-                                        <label className="block text-[11px] font-semibold text-slate-300 mb-1">
+                                    <div className="pt-2 border-t border-slate-200 dark:border-slate-800">
+                                        <label className="block text-[0.6875rem] font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                             Reassignment Justification *
                                         </label>
                                         <input
@@ -3062,7 +3062,7 @@ export default function Index({
                                             value={addEmployeeForm.data.reassignment_reason}
                                             onChange={(e) => addEmployeeForm.setData('reassignment_reason', e.target.value)}
                                             placeholder="e.g. Assigned to wrong crew initially; retroactively aligning roster and punches"
-                                            className="w-full bg-slate-900 border border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-white placeholder-slate-500 focus:ring-1 focus:ring-amber-500"
+                                            className="w-full bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 rounded-lg px-2.5 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:ring-1 focus:ring-amber-500"
                                         />
                                     </div>
                                 )}
@@ -3070,13 +3070,13 @@ export default function Index({
 
                             <div>
                                 <div className="flex items-center justify-between mb-1">
-                                    <label className="text-slate-400 font-medium">
+                                    <label className="text-slate-500 dark:text-slate-400 font-medium">
                                         Select Staff ({unallocatedCandidateEmployees.filter((e) => addEmployeeForm.data.reassign_overlapping ? (e.is_available || (e.can_reassign && !e.is_in_current_roster)) : e.is_available).length} eligible)
                                     </label>
                                     <button
                                         type="button"
                                         onClick={() => setShowOnlyAvailableAddEmp(!showOnlyAvailableAddEmp)}
-                                        className="text-[11px] text-indigo-400 hover:text-indigo-300 font-semibold transition"
+                                        className="text-[0.6875rem] text-indigo-400 hover:text-indigo-300 font-semibold transition"
                                     >
                                         {showOnlyAvailableAddEmp ? 'Show All Staff' : 'Show Eligible Only'}
                                     </button>
@@ -3086,9 +3086,9 @@ export default function Index({
                                     value={addEmpSearch}
                                     onChange={(e) => setAddEmpSearch(e.target.value)}
                                     placeholder="Search staff name or employee ID..."
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-1.5 text-white mb-2 focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 text-slate-900 dark:text-white mb-2 focus:ring-1 focus:ring-indigo-500"
                                 />
-                                <div className="max-h-48 overflow-y-auto border border-slate-800 rounded-xl p-2 bg-slate-950/60 divide-y divide-slate-800/50">
+                                <div className="max-h-48 overflow-y-auto border border-slate-200 dark:border-slate-800 rounded-xl p-2 bg-slate-50 dark:bg-slate-950/60 divide-y divide-slate-200 dark:divide-slate-800/50">
                                     {unallocatedCandidateEmployees
                                         .filter((e) => {
                                             const isSelectable = addEmployeeForm.data.reassign_overlapping
@@ -3126,32 +3126,32 @@ export default function Index({
                                                                     addEmployeeForm.setData('employee_ids', addEmployeeForm.data.employee_ids.filter((id) => id !== emp.id));
                                                                 }
                                                             }}
-                                                            className="w-4 h-4 rounded text-emerald-600 bg-slate-900 border-slate-700 focus:ring-emerald-500 disabled:opacity-40"
+                                                            className="w-4 h-4 rounded text-emerald-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-emerald-500 disabled:opacity-40"
                                                         />
                                                         <div>
-                                                            <div className="font-semibold text-white">{emp.full_name}</div>
-                                                            <div className="text-[10px] text-slate-400 font-mono">{emp.emp_no} &bull; {emp.department_name}</div>
+                                                            <div className="font-semibold text-slate-900 dark:text-white">{emp.full_name}</div>
+                                                            <div className="text-[0.625rem] text-slate-500 dark:text-slate-400 font-mono">{emp.emp_no} &bull; {emp.department_name}</div>
                                                         </div>
                                                     </div>
 
                                                     {emp.is_period_locked ? (
-                                                        <span className="text-[10px] text-sky-400 font-mono px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 flex items-center gap-1" title="Payroll finalized & locked">
+                                                        <span className="text-[0.625rem] text-sky-400 font-mono px-2 py-0.5 rounded bg-sky-500/10 border border-sky-500/20 flex items-center gap-1" title="Payroll finalized & locked">
                                                             <Lock className="w-3 h-3 text-sky-400" />
                                                             <span>Payroll Locked</span>
                                                         </span>
                                                     ) : !emp.is_available ? (
                                                         addEmployeeForm.data.reassign_overlapping && emp.can_reassign ? (
-                                                            <span className="text-[10px] text-amber-300 font-mono px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/30 flex items-center gap-1" title="Will be reassigned from this roster to current roster">
+                                                            <span className="text-[0.625rem] text-amber-300 font-mono px-2 py-0.5 rounded bg-amber-500/20 border border-amber-500/30 flex items-center gap-1" title="Will be reassigned from this roster to current roster">
                                                                 <ArrowLeftRight className="w-3 h-3 text-amber-400" />
                                                                 <span>Reassign from {emp.conflicting_roster_name || 'Other Roster'}</span>
                                                             </span>
                                                         ) : (
-                                                            <span className="text-[10px] text-amber-400 font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20" title="Must enable reassignment toggle above to reassign">
+                                                            <span className="text-[0.625rem] text-amber-400 font-mono px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/20" title="Must enable reassignment toggle above to reassign">
                                                                 {emp.exclusion_reason || 'Roster Overlap'}
                                                             </span>
                                                         )
                                                     ) : (
-                                                        <span className="text-[10px] text-emerald-400 font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
+                                                        <span className="text-[0.625rem] text-emerald-400 font-mono px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/20">
                                                             Available
                                                         </span>
                                                     )}
@@ -3168,7 +3168,7 @@ export default function Index({
                                         const q = addEmpSearch.toLowerCase();
                                         return e.full_name.toLowerCase().includes(q) || e.emp_no.toLowerCase().includes(q);
                                     }).length === 0 && (
-                                        <div className="py-6 text-center text-slate-400 text-xs">
+                                        <div className="py-6 text-center text-slate-500 dark:text-slate-400 text-xs">
                                             {showOnlyAvailableAddEmp
                                                 ? 'No eligible unallocated staff found for this period.'
                                                 : 'No unassigned staff found matching your query.'}
@@ -3177,11 +3177,11 @@ export default function Index({
                                 </div>
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setIsAddEmployeeModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold"
                                 >
                                     Cancel
                                 </button>
@@ -3201,35 +3201,35 @@ export default function Index({
             {/* MODAL 6: Remove Employee Allocation Modal */}
             {isRemoveEmployeeModalOpen && active_roster && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto relative">
                         <button
                             onClick={() => setIsRemoveEmployeeModalOpen(false)}
-                            className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                            className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         >
                             <X className="w-5 h-5" />
                         </button>
 
                         <div>
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                            <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold uppercase bg-rose-500/10 text-rose-400 border border-rose-500/20">
                                 De-Allocation
                             </span>
-                            <h3 className="text-lg font-bold text-white mt-1">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">
                                 Remove Personnel from Roster
                             </h3>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 De-allocate employee from {active_roster.name}.
                             </p>
                         </div>
 
                         <form onSubmit={handleRemoveEmployeeSubmit} className="space-y-4 text-xs">
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                     Select Employee
                                 </label>
                                 <select
                                     value={removeEmployeeForm.data.employee_id}
                                     onChange={(e) => removeEmployeeForm.setData('employee_id', e.target.value)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-medium focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-medium focus:ring-1 focus:ring-indigo-500"
                                 >
                                     {matrix.map((r) => (
                                         <option key={r.employee.id} value={r.employee.id}>
@@ -3240,39 +3240,39 @@ export default function Index({
                             </div>
 
                             <div className="space-y-2">
-                                <label className="flex items-center gap-2 text-slate-300 font-medium cursor-pointer">
+                                <label className="flex items-center gap-2 text-slate-700 dark:text-slate-300 font-medium cursor-pointer">
                                     <input
                                         type="checkbox"
                                         checked={removeEmployeeForm.data.is_full_month}
                                         onChange={(e) => removeEmployeeForm.setData('is_full_month', e.target.checked)}
-                                        className="w-4 h-4 rounded text-rose-600 bg-slate-950 border-slate-700 focus:ring-rose-500"
+                                        className="w-4 h-4 rounded text-rose-600 bg-slate-50 dark:bg-slate-950 border-slate-300 dark:border-slate-700 focus:ring-rose-500"
                                     />
                                     <span>Remove Completely for Full Month</span>
                                 </label>
 
                                 {!removeEmployeeForm.data.is_full_month && (
                                     <div>
-                                        <label className="block text-slate-400 font-medium mb-1">
+                                        <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                             Effective Removal Date
                                         </label>
                                         <input
                                             type="date"
                                             value={removeEmployeeForm.data.effective_removal_date}
                                             onChange={(e) => removeEmployeeForm.setData('effective_removal_date', e.target.value)}
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                         />
-                                        <p className="text-[10px] text-slate-400 mt-1">
+                                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-1">
                                             Dates prior to this remain intact in this roster. From this date onwards, staff is deallocated.
                                         </p>
                                     </div>
                                 )}
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setIsRemoveEmployeeModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold"
                                 >
                                     Cancel
                                 </button>
@@ -3291,35 +3291,35 @@ export default function Index({
             {/* MODAL 7: Transfer Roster Modal */}
             {isTransferModalOpen && active_roster && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-md w-full p-6 space-y-4 shadow-2xl relative">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full p-6 space-y-4 shadow-2xl max-h-[90vh] overflow-y-auto relative">
                         <button
                             onClick={() => setIsTransferModalOpen(false)}
-                            className="absolute top-4 right-4 text-slate-400 hover:text-white"
+                            className="absolute top-4 right-4 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                         >
                             <X className="w-5 h-5" />
                         </button>
 
                         <div>
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                            <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold uppercase bg-sky-500/10 text-sky-400 border border-sky-500/20">
                                 Date-Bounded Roster Transfer
                             </span>
-                            <h3 className="text-lg font-bold text-white mt-1">
+                            <h3 className="text-lg font-bold text-slate-900 dark:text-white mt-1">
                                 Transfer Employee to Roster
                             </h3>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 Move personnel from {active_roster.name} to another active roster starting on transfer date.
                             </p>
                         </div>
 
                         <form onSubmit={handleTransferSubmit} className="space-y-4 text-xs">
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                     Select Employee
                                 </label>
                                 <select
                                     value={transferForm.data.employee_id}
                                     onChange={(e) => transferForm.setData('employee_id', e.target.value)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-medium focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-medium focus:ring-1 focus:ring-indigo-500"
                                 >
                                     {matrix.map((r) => (
                                         <option key={r.employee.id} value={r.employee.id}>
@@ -3330,14 +3330,14 @@ export default function Index({
                             </div>
 
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                     Destination Roster
                                 </label>
                                 <select
                                     required
                                     value={transferForm.data.target_roster_id}
                                     onChange={(e) => transferForm.setData('target_roster_id', e.target.value)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-medium focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-medium focus:ring-1 focus:ring-indigo-500"
                                 >
                                     <option value={active_roster.id}>
                                         Same Roster: {active_roster.name} (Shift Pattern Switch)
@@ -3351,7 +3351,7 @@ export default function Index({
                             </div>
 
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                     Effective Date
                                 </label>
                                 <input
@@ -3359,9 +3359,9 @@ export default function Index({
                                     required
                                     value={transferForm.data.transfer_date}
                                     onChange={(e) => transferForm.setData('transfer_date', e.target.value)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:ring-1 focus:ring-indigo-500"
                                 />
-                                <p className="text-[10px] text-slate-400 mt-1">
+                                <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-1">
                                     {transferForm.data.target_roster_id === active_roster.id
                                         ? `Shifts prior to this date remain under previous pattern. From this date onwards, employee switches to new pattern.`
                                         : `Dates before this stay in ${active_roster.name}. From this date onwards, staff is transferred to target roster.`}
@@ -3369,13 +3369,13 @@ export default function Index({
                             </div>
 
                             <div>
-                                <label className="block text-slate-400 font-medium mb-1">
+                                <label className="block text-slate-500 dark:text-slate-400 font-medium mb-1">
                                     Target Shift Pattern
                                 </label>
                                 <select
                                     value={transferForm.data.pattern_id}
                                     onChange={(e) => transferForm.setData('pattern_id', e.target.value)}
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-medium focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-medium focus:ring-1 focus:ring-indigo-500"
                                 >
                                     <option value="">No Initial Pattern (Rest Days / Empty)</option>
                                     {patterns.map((p) => (
@@ -3386,11 +3386,11 @@ export default function Index({
                                 </select>
                             </div>
 
-                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-800">
+                            <div className="flex items-center justify-end gap-2 pt-3 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setIsTransferModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 font-semibold"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-semibold"
                                 >
                                     Cancel
                                 </button>

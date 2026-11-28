@@ -583,8 +583,8 @@ export default function BiometricProfileModal({
     }));
 
     return (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-slate-950/75 backdrop-blur-sm animate-fade-in overflow-y-auto">
-            <div className="relative w-full max-w-5xl my-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 md:p-6 bg-slate-50 dark:bg-slate-950/75 backdrop-blur-sm animate-fade-in overflow-y-auto">
+            <div className="relative w-full max-w-5xl my-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[92vh]">
                 {/* Header */}
                 <div className="px-6 py-5 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900/90 flex items-center justify-between">
                     <div className="flex items-center gap-3">
@@ -612,7 +612,7 @@ export default function BiometricProfileModal({
                 </div>
 
                 {/* Body - Scrollable */}
-                <div className="flex-1 overflow-y-auto px-6 py-6 space-y-6">
+                <div className="flex-1 overflow-y-auto px-6 py-6 space-y-4">
                     {/* Sri Lankan 1-Click Presets */}
                     <div>
                         <div className="flex items-center justify-between mb-2.5">
@@ -620,7 +620,7 @@ export default function BiometricProfileModal({
                                 <Sparkles className="w-3.5 h-3.5 text-amber-500" />
                                 1-Click Sri Lankan Hardware Presets
                             </label>
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400">Loads standard layout instantly</span>
+                            <span className="text-[0.6875rem] text-slate-500 dark:text-slate-400">Loads standard layout instantly</span>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                             {PRESETS.map((p) => (
@@ -633,7 +633,7 @@ export default function BiometricProfileModal({
                                     <span className="text-xs font-semibold text-slate-800 dark:text-slate-200 group-hover:text-blue-600 dark:group-hover:text-blue-400 line-clamp-1">
                                         {p.label}
                                     </span>
-                                    <span className="text-[11px] text-slate-500 dark:text-slate-400 block mt-1">
+                                    <span className="text-[0.6875rem] text-slate-500 dark:text-slate-400 block mt-1">
                                         .{p.file_extension} &bull; {p.delimiter_type.toUpperCase()}
                                     </span>
                                 </button>
@@ -722,7 +722,7 @@ export default function BiometricProfileModal({
                                     <Database className="w-4 h-4 text-purple-600 dark:text-purple-400" />
                                     Database Staging Table Field Mapping
                                 </h3>
-                                <span className="text-[11px] text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/50 px-2 py-0.5 rounded-full font-medium">
+                                <span className="text-[0.6875rem] text-purple-700 dark:text-purple-300 bg-purple-100 dark:bg-purple-900/50 px-2 py-0.5 rounded-full font-medium">
                                     Table: raw_biometric_punches
                                 </span>
                             </div>
@@ -742,7 +742,7 @@ export default function BiometricProfileModal({
                                         placeholder="raw_user_id"
                                         className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-purple-500 outline-none"
                                     />
-                                    <span className="text-[10px] text-slate-500 mt-1 block">Column or JSON key</span>
+                                    <span className="text-[0.625rem] text-slate-500 mt-1 block">Column or JSON key</span>
                                 </div>
                                 <div>
                                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -755,7 +755,7 @@ export default function BiometricProfileModal({
                                         placeholder="punch_time"
                                         className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-purple-500 outline-none"
                                     />
-                                    <span className="text-[10px] text-slate-500 mt-1 block">Column or JSON key</span>
+                                    <span className="text-[0.625rem] text-slate-500 mt-1 block">Column or JSON key</span>
                                 </div>
                                 <div>
                                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -768,7 +768,7 @@ export default function BiometricProfileModal({
                                         placeholder="punch_type"
                                         className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-purple-500 outline-none"
                                     />
-                                    <span className="text-[10px] text-slate-500 mt-1 block">Column or JSON key</span>
+                                    <span className="text-[0.625rem] text-slate-500 mt-1 block">Column or JSON key</span>
                                 </div>
                                 <div>
                                     <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
@@ -781,7 +781,7 @@ export default function BiometricProfileModal({
                                         placeholder="device_sn"
                                         className="w-full px-3 py-2 text-xs font-mono rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 focus:ring-2 focus:ring-purple-500 outline-none"
                                     />
-                                    <span className="text-[10px] text-slate-500 mt-1 block">Optional filter field</span>
+                                    <span className="text-[0.625rem] text-slate-500 mt-1 block">Optional filter field</span>
                                 </div>
                             </div>
 
@@ -892,7 +892,7 @@ export default function BiometricProfileModal({
                                                     <th className="px-3 py-2 w-16 text-center text-slate-500 dark:text-slate-400">Row</th>
                                                     {Array.from({ length: maxTokens }, (_, i) => (
                                                         <th key={i} className="px-3 py-2 font-semibold">
-                                                            <span className="px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300 text-[11px]">
+                                                            <span className="px-1.5 py-0.5 rounded bg-blue-100 text-blue-700 dark:text-blue-300 text-[0.6875rem]">
                                                                 Col {i}
                                                             </span>
                                                         </th>
@@ -909,9 +909,9 @@ export default function BiometricProfileModal({
                                                                 : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-800 dark:text-slate-200'
                                                         }
                                                     >
-                                                        <td className="px-3 py-1.5 text-center text-[11px] text-slate-400">
+                                                        <td className="px-3 py-1.5 text-center text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                                             {r.is_header ? (
-                                                                <span className="text-[10px] text-amber-700 dark:text-amber-400 font-sans font-semibold">
+                                                                <span className="text-[0.625rem] text-amber-700 dark:text-amber-400 font-sans font-semibold">
                                                                     Hdr #{r.line}
                                                                 </span>
                                                             ) : (
@@ -925,7 +925,7 @@ export default function BiometricProfileModal({
                                                                         {r.tokens[i]}
                                                                     </span>
                                                                 ) : (
-                                                                    <span className="text-slate-400 dark:text-slate-600 text-[10px]">
+                                                                    <span className="text-slate-400 dark:text-slate-600 text-[0.625rem]">
                                                                         -
                                                                     </span>
                                                                 )}
@@ -945,7 +945,7 @@ export default function BiometricProfileModal({
                                     <h3 className="text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                                         Column Mapping & Datetime Interpretation
                                     </h3>
-                                    <span className="text-[11px] text-slate-500 dark:text-slate-400">
+                                    <span className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                         Unmapped columns (e.g. Col 6, 8) are ignored automatically
                                     </span>
                                 </div>
@@ -1169,7 +1169,7 @@ export default function BiometricProfileModal({
                                             placeholder="File value (e.g. 0)"
                                             className="w-24 px-2 py-1 text-xs font-mono rounded border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100"
                                         />
-                                        <ArrowRight className="w-3 h-3 text-slate-400 shrink-0" />
+                                        <ArrowRight className="w-3 h-3 text-slate-500 dark:text-slate-400 shrink-0" />
                                         <select
                                             value={item.val}
                                             onChange={(e) => {
@@ -1186,7 +1186,7 @@ export default function BiometricProfileModal({
                                         <button
                                             type="button"
                                             onClick={() => removeStatusRow(idx)}
-                                            className="text-slate-400 hover:text-red-500 p-1 rounded-lg transition"
+                                            className="text-slate-500 dark:text-slate-400 hover:text-red-500 p-1 rounded-lg transition"
                                         >
                                             <Trash2 className="w-3.5 h-3.5" />
                                         </button>
@@ -1204,7 +1204,7 @@ export default function BiometricProfileModal({
                                     <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
                                     {sourceType === 'database_staging' ? 'Staging Query Succeeded' : 'Test Parse Succeeded'}: {testResult.valid_count} valid records parsed!
                                 </span>
-                                <span className="text-[11px] font-normal text-emerald-700 dark:text-emerald-400">
+                                <span className="text-[0.6875rem] font-normal text-emerald-700 dark:text-emerald-400">
                                     {testResult.total_parsed} total rows evaluated
                                     {testResult.total_pending !== undefined && ` • ${testResult.total_pending} pending in staging DB`}
                                 </span>
@@ -1219,18 +1219,18 @@ export default function BiometricProfileModal({
                                         <div className="flex items-center justify-between text-slate-800 dark:text-slate-200 font-bold">
                                             <span>ID: {rec.biometric_id}</span>
                                             <span
-                                                className={`text-[10px] px-1.5 py-0.5 rounded font-sans uppercase font-bold ${
+                                                className={`text-[0.625rem] px-1.5 py-0.5 rounded font-sans uppercase font-bold ${
                                                     rec.punch_type === 'in'
-                                                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-900/60 dark:text-emerald-300'
+                                                        ? 'bg-emerald-100 text-emerald-700 dark:text-emerald-300'
                                                         : rec.punch_type === 'out'
-                                                        ? 'bg-amber-100 text-amber-700 dark:bg-amber-900/60 dark:text-amber-300'
-                                                        : 'bg-blue-100 text-blue-700 dark:bg-blue-900/60 dark:text-blue-300'
+                                                        ? 'bg-amber-100 text-amber-700 dark:text-amber-300'
+                                                        : 'bg-blue-100 text-blue-700 dark:text-blue-300'
                                                 }`}
                                             >
                                                 {rec.punch_type}
                                             </span>
                                         </div>
-                                        <div className="text-[11px] text-slate-500 dark:text-slate-400">
+                                        <div className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                             {rec.punch_datetime}
                                         </div>
                                     </div>

@@ -25,7 +25,7 @@ export default function ForcePasswordChange({ user }: Props) {
     };
 
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-center items-center px-4 selection:bg-indigo-500 selection:text-white relative overflow-hidden">
+        <div className="min-h-screen bg-slate-50 dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-center items-center px-4 selection:bg-indigo-500 selection:text-white relative overflow-hidden">
             <Head title="Set New Password — EMS" />
 
             {/* Ambient Lighting */}
@@ -36,11 +36,11 @@ export default function ForcePasswordChange({ user }: Props) {
                 {/* Brand Header */}
                 <div className="text-center mb-6">
                     <div className="inline-flex w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-600 via-amber-500 to-indigo-500 items-center justify-center shadow-xl shadow-amber-600/20 mb-3">
-                        <KeyRound className="w-7 h-7 text-white" />
+                        <KeyRound className="w-7 h-7 text-slate-900 dark:text-white" />
                     </div>
-                    <h1 className="text-2xl font-bold tracking-tight text-white">Create Your New Password</h1>
-                    <p className="text-xs text-slate-400 mt-1">
-                        Welcome, <span className="text-slate-200 font-semibold">{user.name}</span>!
+                    <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white">Create Your New Password</h1>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        Welcome, <span className="text-slate-800 dark:text-slate-200 font-semibold">{user.name}</span>!
                     </p>
                 </div>
 
@@ -54,11 +54,11 @@ export default function ForcePasswordChange({ user }: Props) {
                 </div>
 
                 {/* Form Card */}
-                <div className="p-8 rounded-3xl bg-slate-900/80 border border-slate-800/90 shadow-2xl backdrop-blur-xl">
+                <div className="p-8 rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/90 shadow-2xl backdrop-blur-xl">
                     <form onSubmit={handleSubmit} className="space-y-5">
                         {/* New Password */}
                         <div>
-                            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                 New Private Password
                             </label>
                             <div className="relative">
@@ -72,12 +72,12 @@ export default function ForcePasswordChange({ user }: Props) {
                                     value={data.password}
                                     onChange={(e) => setData('password', e.target.value)}
                                     placeholder="Enter minimum 6 characters"
-                                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-slate-100 text-sm placeholder:text-slate-600 transition"
+                                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-slate-900 dark:text-slate-100 text-sm placeholder:text-slate-600 transition"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowPassword(!showPassword)}
-                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300 transition"
+                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-700 dark:text-slate-300 transition"
                                 >
                                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                 </button>
@@ -91,7 +91,7 @@ export default function ForcePasswordChange({ user }: Props) {
 
                         {/* Confirm Password */}
                         <div>
-                            <label className="block text-xs font-semibold text-slate-300 mb-1.5">
+                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">
                                 Confirm New Password
                             </label>
                             <div className="relative">
@@ -104,12 +104,12 @@ export default function ForcePasswordChange({ user }: Props) {
                                     value={data.password_confirmation}
                                     onChange={(e) => setData('password_confirmation', e.target.value)}
                                     placeholder="Re-type your new password"
-                                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-950/70 border border-slate-800 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-slate-100 text-sm placeholder:text-slate-600 transition"
+                                    className="w-full pl-10 pr-10 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 focus:border-amber-500 focus:ring-1 focus:ring-amber-500 text-slate-900 dark:text-slate-100 text-sm placeholder:text-slate-600 transition"
                                 />
                                 <button
                                     type="button"
                                     onClick={() => setShowConfirm(!showConfirm)}
-                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-300 transition"
+                                    className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 hover:text-slate-700 dark:text-slate-300 transition"
                                 >
                                     {showConfirm ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                 </button>

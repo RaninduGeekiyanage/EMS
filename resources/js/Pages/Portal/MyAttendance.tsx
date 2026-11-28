@@ -168,40 +168,40 @@ export default function MyAttendance({
         switch (status) {
             case 'present':
                 return (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                         <CheckCircle2 className="w-3 h-3" />
                         Present
                     </span>
                 );
             case 'half_day':
                 return (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
                         <AlertTriangle className="w-3 h-3" />
                         Half Day {isPaid ? '(Paid)' : '(No-Pay)'}
                     </span>
                 );
             case 'absent':
                 return (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-red-500/10 text-red-400 border border-red-500/20">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-red-500/10 text-red-400 border border-red-500/20">
                         <XCircle className="w-3 h-3" />
                         Absent
                     </span>
                 );
             case 'rest_day':
                 return (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400 border border-slate-700">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 border border-slate-300 dark:border-slate-700">
                         Rest Day
                     </span>
                 );
             case 'holiday':
                 return (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-purple-500/10 text-purple-400 border border-purple-500/20">
                         Holiday
                     </span>
                 );
             default:
                 return (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                         {status}
                     </span>
                 );
@@ -212,30 +212,30 @@ export default function MyAttendance({
         switch (status) {
             case 'pending_hod':
                 return (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                    <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
                         Awaiting HOD Review
                     </span>
                 );
             case 'pending_hr':
                 return (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                    <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
                         Awaiting HR Sign-off
                     </span>
                 );
             case 'approved':
                 return (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                    <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                         Approved & Synchronized
                     </span>
                 );
             case 'rejected':
                 return (
-                    <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-500/10 text-red-400 border border-red-500/20">
+                    <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-red-500/10 text-red-400 border border-red-500/20">
                         Rejected
                     </span>
                 );
             default:
-                return <span className="px-2 py-0.5 text-xs text-slate-400">{status}</span>;
+                return <span className="px-2 py-0.5 text-xs text-slate-500 dark:text-slate-400">{status}</span>;
         }
     };
 
@@ -243,12 +243,12 @@ export default function MyAttendance({
         <AuthenticatedLayout title="My Attendance">
             <Head title="My Attendance — ESS Portal" />
 
-            <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+            <div className="space-y-2.5 fhd:space-y-4 w-full">
                 {/* Notice if no employee profile linked */}
                 {!employee && (
-                    <div className="bg-amber-950/30 border border-amber-500/40 rounded-2xl p-4 flex items-center gap-3 text-amber-300 shadow-xl">
-                        <ShieldAlert className="w-5 h-5 flex-shrink-0 text-amber-400" />
-                        <div className="text-xs">
+                    <div className="bg-amber-950/30 border border-amber-500/40 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 flex items-center gap-2.5 fhd:gap-3 text-amber-300 shadow-sm fhd:shadow-xl">
+                        <ShieldAlert className="w-4 h-4 fhd:w-5 fhd:h-5 flex-shrink-0 text-amber-400" />
+                        <div className="text-xs flex flex-wrap items-baseline gap-x-2">
                             <p className="font-bold">No Employee Master Record Linked</p>
                             <p className="text-amber-400/80">
                                 Your login account is not currently connected to an active employee record. Please contact HR to link your staff profile.
@@ -258,135 +258,161 @@ export default function MyAttendance({
                 )}
 
                 {/* Header Profile & Month Selector */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl">
-                    <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-indigo-800 text-white font-black text-xl flex items-center justify-center shadow-lg shadow-indigo-600/30">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3.5 py-2.5 fhd:p-6 shadow-sm fhd:shadow-xl">
+                    <div className="flex items-center gap-3 fhd:gap-4">
+                        <div className="w-9 h-9 fhd:w-14 fhd:h-14 rounded-xl fhd:rounded-2xl bg-gradient-to-br from-indigo-500 via-indigo-600 to-indigo-800 text-white font-black text-sm fhd:text-xl flex items-center justify-center shadow-md fhd:shadow-lg shadow-indigo-600/30 shrink-0">
                             {employee?.full_name ? employee.full_name.charAt(0).toUpperCase() : 'U'}
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                <span className="px-2 py-0.5 fhd:px-2.5 rounded-full text-[0.625rem] font-bold uppercase tracking-wider bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                     Self-Service Portal
                                 </span>
                                 {employee?.emp_no && (
-                                    <span className="text-xs font-mono font-bold text-slate-400">
+                                    <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
                                         EMP: {employee.emp_no}
                                     </span>
                                 )}
                             </div>
-                            <h1 className="text-2xl font-black text-white tracking-tight mt-0.5">
+                            <h1 className="text-base sm:text-lg fhd:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-0.5 leading-tight">
                                 {employee?.full_name ?? 'My Attendance & Punches'}
                             </h1>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">
                                 {employee?.department_name ?? 'Company Staff'} • {employee?.designation_name ?? 'Employee'}
                             </p>
                         </div>
                     </div>
 
                     {/* Controls: Month Switcher & Action */}
-                    <div className="flex items-center gap-2.5 flex-wrap">
-                        <div className="bg-slate-950 border border-slate-800 rounded-2xl p-1 flex items-center shadow-sm">
+                    <div className="flex items-center gap-2 fhd:gap-2.5 flex-wrap">
+                        <div className="bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl p-0.5 fhd:p-1 flex items-center shadow-sm">
                             <button
                                 type="button"
                                 onClick={() => handleMonthChange('prev')}
-                                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                className="p-1.5 fhd:p-2 rounded-lg fhd:rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                 title="Previous Month"
                             >
-                                <ChevronLeft className="w-4 h-4" />
+                                <ChevronLeft className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             </button>
-                            <span className="px-3 text-xs font-bold text-white font-mono">
+                            <span className="px-2.5 fhd:px-3 text-xs font-bold text-slate-900 dark:text-white font-mono">
                                 {selectedMonth}
                             </span>
                             <button
                                 type="button"
                                 onClick={() => handleMonthChange('next')}
-                                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                className="p-1.5 fhd:p-2 rounded-lg fhd:rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                 title="Next Month"
                             >
-                                <ChevronRight className="w-4 h-4" />
+                                <ChevronRight className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             </button>
                         </div>
 
                         <button
                             type="button"
                             onClick={() => setRegularizeModalOpen(true)}
-                            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-2xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-lg shadow-indigo-600/30 transition"
+                            className="inline-flex items-center gap-1.5 fhd:gap-2 px-3 py-1.5 fhd:px-4 fhd:py-2.5 rounded-xl fhd:rounded-2xl text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-500 shadow-md fhd:shadow-lg shadow-indigo-600/30 transition"
                         >
-                            <Plus className="w-4 h-4" />
+                            <Plus className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             Request Regularization
                         </button>
                     </div>
                 </div>
 
                 {/* KPI Overview Cards */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
-                        <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Days Present</span>
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 fhd:gap-3.5">
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 shadow-sm fhd:shadow-lg">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 fhd:hidden shrink-0" />
+                                Days Present
+                            </span>
+                            <span className="text-base font-black text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">
+                                {kpis.present_days}<span className="text-[0.6875rem] font-normal text-slate-500">/{kpis.total_scheduled}</span>
+                            </span>
+                            <CheckCircle2 className="w-4 h-4 text-emerald-400 hidden fhd:block" />
                         </div>
-                        <p className="text-2xl font-black text-white mt-2">
+                        <p className="hidden fhd:block text-2xl font-black text-slate-900 dark:text-white mt-2">
                             {kpis.present_days}
                             <span className="text-xs font-normal text-slate-500 ml-1">/ {kpis.total_scheduled}</span>
                         </p>
-                        <p className="text-[10px] text-slate-400 mt-1">{kpis.worked_hours} total hours logged</p>
+                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 truncate">{kpis.worked_hours} total hours logged</p>
                     </div>
 
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
-                        <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Approved OT</span>
-                            <Sparkles className="w-4 h-4 text-amber-400" />
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 shadow-sm fhd:shadow-lg">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                                <Sparkles className="w-3.5 h-3.5 text-amber-400 fhd:hidden shrink-0" />
+                                Approved OT
+                            </span>
+                            <span className="text-base font-black text-amber-300 font-mono fhd:hidden shrink-0">
+                                {kpis.approved_ot_hours}<span className="text-[0.6875rem] font-normal text-slate-500 ml-0.5">h</span>
+                            </span>
+                            <Sparkles className="w-4 h-4 text-amber-400 hidden fhd:block" />
                         </div>
-                        <p className="text-2xl font-black text-amber-300 mt-2">
+                        <p className="hidden fhd:block text-2xl font-black text-amber-300 mt-2">
                             {kpis.approved_ot_hours}
                             <span className="text-xs font-normal text-slate-500 ml-1">hrs</span>
                         </p>
-                        <p className="text-[10px] text-slate-400 mt-1">Raw OT: {kpis.raw_ot_hours} hrs</p>
+                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 truncate">Raw OT: {kpis.raw_ot_hours} hrs</p>
                     </div>
 
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
-                        <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Lateness</span>
-                            <Clock className="w-4 h-4 text-indigo-400" />
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 shadow-sm fhd:shadow-lg">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                                <Clock className="w-3.5 h-3.5 text-indigo-400 fhd:hidden shrink-0" />
+                                Lateness
+                            </span>
+                            <span className="text-base font-black text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">
+                                {kpis.late_days}<span className="text-[0.6875rem] font-normal text-slate-500 ml-0.5">d</span>
+                            </span>
+                            <Clock className="w-4 h-4 text-indigo-400 hidden fhd:block" />
                         </div>
-                        <p className="text-2xl font-black text-white mt-2">
+                        <p className="hidden fhd:block text-2xl font-black text-slate-900 dark:text-white mt-2">
                             {kpis.late_days}
                             <span className="text-xs font-normal text-slate-500 ml-1">days</span>
                         </p>
-                        <p className="text-[10px] text-slate-400 mt-1">{kpis.total_late_minutes} total mins</p>
+                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 truncate">{kpis.total_late_minutes} total mins</p>
                     </div>
 
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
-                        <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Half Days</span>
-                            <AlertTriangle className="w-4 h-4 text-amber-400" />
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 shadow-sm fhd:shadow-lg">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                                <AlertTriangle className="w-3.5 h-3.5 text-amber-400 fhd:hidden shrink-0" />
+                                Half Days
+                            </span>
+                            <span className="text-base font-black text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">{kpis.half_days}</span>
+                            <AlertTriangle className="w-4 h-4 text-amber-400 hidden fhd:block" />
                         </div>
-                        <p className="text-2xl font-black text-white mt-2">{kpis.half_days}</p>
-                        <p className="text-[10px] text-slate-400 mt-1">Absences: {kpis.absent_days}</p>
+                        <p className="hidden fhd:block text-2xl font-black text-slate-900 dark:text-white mt-2">{kpis.half_days}</p>
+                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 truncate">Absences: {kpis.absent_days}</p>
                     </div>
 
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
-                        <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Pending Requests</span>
-                            <CalendarCheck className="w-4 h-4 text-cyan-400" />
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 shadow-sm fhd:shadow-lg">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 flex items-center gap-1 truncate">
+                                <CalendarCheck className="w-3.5 h-3.5 text-cyan-400 fhd:hidden shrink-0" />
+                                Pending Requests
+                            </span>
+                            <span className="text-base font-black text-cyan-300 font-mono fhd:hidden shrink-0">{kpis.pending_regularizations}</span>
+                            <CalendarCheck className="w-4 h-4 text-cyan-400 hidden fhd:block" />
                         </div>
-                        <p className="text-2xl font-black text-cyan-300 mt-2">{kpis.pending_regularizations}</p>
-                        <p className="text-[10px] text-slate-400 mt-1">Under HOD/HR review</p>
+                        <p className="hidden fhd:block text-2xl font-black text-cyan-300 mt-2">{kpis.pending_regularizations}</p>
+                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 truncate">Under HOD/HR review</p>
                     </div>
                 </div>
 
                 {/* Sub-Navigation Switcher */}
-                <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
+                <div className="flex items-center gap-2 border-b border-slate-200 dark:border-slate-800 pb-1.5 fhd:pb-2">
                     <button
                         type="button"
                         onClick={() => setActiveTab('timesheet')}
-                        className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
+                        className={`flex items-center gap-2 px-3 py-1.5 fhd:px-4 fhd:py-2 rounded-lg fhd:rounded-xl text-xs font-bold transition ${
                             activeTab === 'timesheet'
                                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                                : 'text-slate-400 hover:text-white bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800'
+                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800'
                         }`}
                     >
-                        <Calendar className="w-4 h-4" />
+                        <Calendar className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                         Monthly Punch Ledger ({records.length} days)
                     </button>
                     <button
@@ -395,7 +421,7 @@ export default function MyAttendance({
                         className={`flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold transition ${
                             activeTab === 'regularizations'
                                 ? 'bg-indigo-600 text-white shadow-md shadow-indigo-600/30'
-                                : 'text-slate-400 hover:text-white bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800'
+                                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800'
                         }`}
                     >
                         <FileSpreadsheet className="w-4 h-4 text-cyan-400" />
@@ -405,10 +431,10 @@ export default function MyAttendance({
 
                 {/* TAB 1: Monthly Attendance Ledger Table */}
                 {activeTab === 'timesheet' && (
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs text-slate-300">
-                                <thead className="bg-slate-950/70 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+                        <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
+                            <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
+                                <thead className="bg-slate-50 dark:bg-slate-950/70 text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                                     <tr>
                                         <th className="py-3 px-4">Date</th>
                                         <th className="py-3 px-4">Shift</th>
@@ -421,7 +447,7 @@ export default function MyAttendance({
                                         <th className="py-3 px-4 text-right">Action</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-800/60">
+                                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                                     {records.length > 0 ? (
                                         records.map((r) => {
                                             const isAnomaly =
@@ -433,14 +459,14 @@ export default function MyAttendance({
                                             return (
                                                 <tr
                                                     key={r.id}
-                                                    className="hover:bg-slate-800/40 transition duration-150"
+                                                    className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition duration-150"
                                                 >
-                                                    <td className="py-3 px-4 font-mono font-semibold text-white">
+                                                    <td className="py-3 px-4 font-mono font-semibold text-slate-900 dark:text-white">
                                                         {r.attendance_date}
                                                     </td>
                                                     <td className="py-3 px-4">
                                                         {r.shift ? (
-                                                            <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-slate-800 text-slate-300">
+                                                            <span className="px-2 py-0.5 rounded font-mono text-[0.625rem] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
                                                                 {r.shift.code}
                                                             </span>
                                                         ) : (
@@ -461,7 +487,7 @@ export default function MyAttendance({
                                                             <span className="text-slate-600">--:--</span>
                                                         )}
                                                     </td>
-                                                    <td className="py-3 px-4 font-mono font-semibold text-white">
+                                                    <td className="py-3 px-4 font-mono font-semibold text-slate-900 dark:text-white">
                                                         {r.worked_hours.toFixed(1)}h
                                                     </td>
                                                     <td className="py-3 px-4">
@@ -475,11 +501,11 @@ export default function MyAttendance({
                                                     </td>
                                                     <td className="py-3 px-4">
                                                         {r.approved_ot_hours > 0 ? (
-                                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                                            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded text-[0.625rem] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                                                 {r.approved_ot_hours.toFixed(1)}h (Approved)
                                                             </span>
                                                         ) : r.ot_hours > 0 ? (
-                                                            <span className="text-slate-400 text-[10px] font-mono">
+                                                            <span className="text-slate-500 dark:text-slate-400 text-[0.625rem] font-mono">
                                                                 {r.ot_hours.toFixed(1)}h (Pending)
                                                             </span>
                                                         ) : (
@@ -494,7 +520,7 @@ export default function MyAttendance({
                                                             <button
                                                                 type="button"
                                                                 onClick={() => openRegularizeForDate(r.attendance_date, r.check_in, r.check_out)}
-                                                                className="px-2.5 py-1 rounded-xl text-[10px] font-bold text-indigo-400 hover:text-white bg-indigo-600/10 hover:bg-indigo-600 border border-indigo-500/20 transition"
+                                                                className="px-2.5 py-1 rounded-xl text-[0.625rem] font-bold text-indigo-400 hover:text-white bg-indigo-600/10 hover:bg-indigo-600 border border-indigo-500/20 transition"
                                                             >
                                                                 Regularize
                                                             </button>
@@ -518,10 +544,10 @@ export default function MyAttendance({
 
                 {/* TAB 2: My Regularizations History Table */}
                 {activeTab === 'regularizations' && (
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
-                        <div className="overflow-x-auto">
-                            <table className="w-full text-left text-xs text-slate-300">
-                                <thead className="bg-slate-950/70 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+                        <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
+                            <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
+                                <thead className="bg-slate-50 dark:bg-slate-950/70 text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                                     <tr>
                                         <th className="py-3 px-4">Date</th>
                                         <th className="py-3 px-4">Claim Type</th>
@@ -532,31 +558,31 @@ export default function MyAttendance({
                                         <th className="py-3 px-4">Submitted</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-800/60">
+                                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                                     {regularizations.length > 0 ? (
                                         regularizations.map((reg) => (
-                                            <tr key={reg.id} className="hover:bg-slate-800/40 transition">
-                                                <td className="py-3 px-4 font-mono font-bold text-white">
+                                            <tr key={reg.id} className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition">
+                                                <td className="py-3 px-4 font-mono font-bold text-slate-900 dark:text-white">
                                                     {reg.attendance_date}
                                                 </td>
                                                 <td className="py-3 px-4">
-                                                    <span className="px-2 py-0.5 rounded font-mono text-[10px] font-bold bg-slate-800 text-indigo-300 uppercase">
+                                                    <span className="px-2 py-0.5 rounded font-mono text-[0.625rem] font-bold bg-slate-100 dark:bg-slate-800 text-indigo-300 uppercase">
                                                         {reg.request_type.replace('_', ' ')}
                                                     </span>
                                                 </td>
                                                 <td className="py-3 px-4 font-mono text-emerald-400">
                                                     {reg.requested_check_in ?? '--:--'} → {reg.requested_check_out ?? '--:--'}
                                                 </td>
-                                                <td className="py-3 px-4 max-w-xs truncate text-slate-300">
+                                                <td className="py-3 px-4 max-w-xs truncate text-slate-700 dark:text-slate-300">
                                                     {reg.reason}
                                                 </td>
                                                 <td className="py-3 px-4">
                                                     {getRegStatusBadge(reg.status)}
                                                 </td>
-                                                <td className="py-3 px-4 text-slate-400 max-w-xs truncate">
+                                                <td className="py-3 px-4 text-slate-500 dark:text-slate-400 max-w-xs truncate">
                                                     {reg.hod_remarks || reg.rejection_reason || '—'}
                                                 </td>
-                                                <td className="py-3 px-4 text-slate-500 text-[10px]">
+                                                <td className="py-3 px-4 text-slate-500 text-[0.625rem]">
                                                     {reg.created_at}
                                                 </td>
                                             </tr>
@@ -577,21 +603,21 @@ export default function MyAttendance({
                 {/* Regularization Submission Modal */}
                 {regularizeModalOpen && (
                     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-                        <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
-                            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+                            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                                 <div className="flex items-center gap-2.5">
                                     <div className="w-10 h-10 rounded-2xl bg-indigo-600/10 text-indigo-400 border border-indigo-500/20 flex items-center justify-center font-bold">
                                         <Plus className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <h3 className="text-sm font-bold text-white">Submit Attendance Regularization</h3>
-                                        <p className="text-xs text-slate-400">Request punch adjustments, OD passes, or OT claims</p>
+                                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">Submit Attendance Regularization</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Request punch adjustments, OD passes, or OT claims</p>
                                     </div>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setRegularizeModalOpen(false)}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-white"
+                                    className="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                                 >
                                     <X className="w-4 h-4" />
                                 </button>
@@ -600,21 +626,21 @@ export default function MyAttendance({
                             <form onSubmit={handleRegularizeSubmit} className="space-y-4 text-xs">
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="space-y-1">
-                                        <label className="font-semibold text-slate-300">Target Date</label>
+                                        <label className="font-semibold text-slate-700 dark:text-slate-300">Target Date</label>
                                         <input
                                             type="date"
                                             value={formDate}
                                             onChange={(e) => setFormDate(e.target.value)}
                                             required
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="font-semibold text-slate-300">Adjustment Type</label>
+                                        <label className="font-semibold text-slate-700 dark:text-slate-300">Adjustment Type</label>
                                         <select
                                             value={formType}
                                             onChange={(e) => setFormType(e.target.value)}
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-indigo-500"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                         >
                                             <option value="missing_punch">Missing Biometric Punch</option>
                                             <option value="unapproved_half_day">Unapproved Half Day Waiver</option>
@@ -626,40 +652,40 @@ export default function MyAttendance({
 
                                 <div className="grid grid-cols-2 gap-3">
                                     <div className="space-y-1">
-                                        <label className="font-semibold text-slate-300">Actual Check-In Time</label>
+                                        <label className="font-semibold text-slate-700 dark:text-slate-300">Actual Check-In Time</label>
                                         <input
                                             type="time"
                                             value={formCheckIn}
                                             onChange={(e) => setFormCheckIn(e.target.value)}
                                             required
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                     <div className="space-y-1">
-                                        <label className="font-semibold text-slate-300">Actual Check-Out Time</label>
+                                        <label className="font-semibold text-slate-700 dark:text-slate-300">Actual Check-Out Time</label>
                                         <input
                                             type="time"
                                             value={formCheckOut}
                                             onChange={(e) => setFormCheckOut(e.target.value)}
                                             required
-                                            className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-indigo-500"
+                                            className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="space-y-1">
-                                    <label className="font-semibold text-slate-300">Reason / Justification</label>
+                                    <label className="font-semibold text-slate-700 dark:text-slate-300">Reason / Justification</label>
                                     <textarea
                                         value={formReason}
                                         onChange={(e) => setFormReason(e.target.value)}
                                         rows={3}
                                         required
                                         placeholder="Please provide complete context (e.g. biometric reader failed, off-site client deployment)..."
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-indigo-500 placeholder-slate-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 placeholder-slate-500"
                                     />
                                 </div>
 
-                                <div className="p-3 rounded-xl bg-slate-950 border border-slate-800/80 text-[11px] text-slate-400 space-y-1">
+                                <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800/80 text-[0.6875rem] text-slate-500 dark:text-slate-400 space-y-1">
                                     <div className="flex items-center gap-1.5 text-indigo-400 font-bold">
                                         <Info className="w-3.5 h-3.5" />
                                         Approval Workflow
@@ -673,7 +699,7 @@ export default function MyAttendance({
                                     <button
                                         type="button"
                                         onClick={() => setRegularizeModalOpen(false)}
-                                        className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-800"
+                                        className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800"
                                     >
                                         Cancel
                                     </button>

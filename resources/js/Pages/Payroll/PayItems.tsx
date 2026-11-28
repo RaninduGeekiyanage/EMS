@@ -253,107 +253,112 @@ export default function PayItems({
         <AuthenticatedLayout>
             <Head title="Pay Items Master & Recurring Formulas" />
 
-            <div className="space-y-6">
+            <div className="space-y-2.5 fhd:space-y-4">
                 {/* Header Banner */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 p-6 rounded-2xl shadow-xl border border-indigo-900/40 text-white">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 fhd:gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 px-4 py-2.5 fhd:p-6 rounded-xl fhd:rounded-2xl shadow-md fhd:shadow-xl border border-indigo-900/40 text-white">
                     <div>
-                        <div className="flex items-center gap-2 mb-1">
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        <div className="flex items-center gap-2 fhd:mb-1">
+                            <span className="px-2 py-0.5 fhd:px-2.5 rounded-full text-[0.6875rem] fhd:text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                                 M04 Enterprise Suite
                             </span>
-                            <span className="text-xs text-slate-400">Payroll Engine Master</span>
+                            <span className="text-[0.6875rem] fhd:text-xs text-slate-400">Payroll Engine Master</span>
                         </div>
-                        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-3">
-                            <Receipt className="w-8 h-8 text-indigo-400" />
+                        <h1 className="text-base sm:text-lg fhd:text-3xl font-extrabold tracking-tight flex items-center gap-2 fhd:gap-3 leading-tight mt-0.5 fhd:mt-0">
+                            <Receipt className="w-5 h-5 fhd:w-8 fhd:h-8 text-indigo-400 shrink-0" />
                             Pay Items Master & Formulas
                         </h1>
-                        <p className="text-sm text-slate-300 mt-1 max-w-2xl">
+                        <p className="text-[0.6875rem] fhd:text-sm text-slate-300 mt-0.5 fhd:mt-1 max-w-2xl leading-tight">
                             Configure statutory wage components (BRA 2005/2016), fixed & percentage recurring allowances, and automated staff payroll deductions.
                         </p>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-2.5">
+                    <div className="flex flex-wrap items-center gap-2 fhd:gap-2.5">
                         <button
                             onClick={handleSeedStatutory}
-                            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-400/30 transition flex items-center gap-1.5 shadow"
+                            className="px-2.5 py-1.5 fhd:px-3.5 fhd:py-2 rounded-lg fhd:rounded-xl text-xs font-semibold bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-200 border border-indigo-400/30 transition flex items-center gap-1.5 shadow"
                         >
-                            <Sparkles className="w-4 h-4 text-indigo-300" />
+                            <Sparkles className="w-3.5 h-3.5 fhd:w-4 fhd:h-4 text-indigo-300" />
                             Sync SL Statutory Items
                         </button>
 
                         <button
                             onClick={() => setIsAssignModalOpen(true)}
-                            className="px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-emerald-600/20"
+                            className="px-2.5 py-1.5 fhd:px-3.5 fhd:py-2 rounded-lg fhd:rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white transition flex items-center gap-1.5 shadow-md fhd:shadow-lg shadow-emerald-600/20"
                         >
-                            <UserCheck className="w-4 h-4" />
+                            <UserCheck className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             Assign to Staff
                         </button>
 
                         <button
                             onClick={handleOpenCreateModal}
-                            className="px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5 shadow-lg shadow-indigo-600/25"
+                            className="px-3 py-1.5 fhd:px-4 fhd:py-2 rounded-lg fhd:rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5 shadow-md fhd:shadow-lg shadow-indigo-600/25"
                         >
-                            <Plus className="w-4 h-4" />
+                            <Plus className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             New Pay Item
                         </button>
                     </div>
                 </div>
 
                 {/* KPI Metrics */}
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Catalog Items</span>
-                            <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 fhd:gap-3.5">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Catalog Items</span>
+                            <span className="text-base font-bold text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">{metrics.total_items}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 items-center justify-center text-indigo-600 dark:text-indigo-400">
                                 <Receipt className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-2xl font-bold text-slate-900 dark:text-white mt-2">{metrics.total_items}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Defined wage components</p>
+                        <p className="hidden fhd:block text-2xl font-bold text-slate-900 dark:text-white mt-2">{metrics.total_items}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Defined wage components</p>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Active Earnings</span>
-                            <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Active Earnings</span>
+                            <span className="text-base font-bold text-emerald-600 dark:text-emerald-400 font-mono fhd:hidden shrink-0">{metrics.active_earnings}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 items-center justify-center text-emerald-600 dark:text-emerald-400">
                                 <ArrowUpRight className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">{metrics.active_earnings}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Allowances & Basic items</p>
+                        <p className="hidden fhd:block text-2xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">{metrics.active_earnings}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Allowances & Basic items</p>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Deductions</span>
-                            <div className="w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/60 flex items-center justify-center text-rose-600 dark:text-rose-400">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Deductions</span>
+                            <span className="text-base font-bold text-rose-600 dark:text-rose-400 font-mono fhd:hidden shrink-0">{metrics.active_deductions}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-rose-50 dark:bg-rose-950/60 items-center justify-center text-rose-600 dark:text-rose-400">
                                 <ArrowDownRight className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-2xl font-bold text-rose-600 dark:text-rose-400 mt-2">{metrics.active_deductions}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Welfare, advances & loans</p>
+                        <p className="hidden fhd:block text-2xl font-bold text-rose-600 dark:text-rose-400 mt-2">{metrics.active_deductions}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Welfare, advances & loans</p>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">EPF / ETF Eligible</span>
-                            <div className="w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-950/60 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">EPF / ETF Eligible</span>
+                            <span className="text-base font-bold text-sky-600 dark:text-sky-400 font-mono fhd:hidden shrink-0">{metrics.epf_eligible_count}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-950/60 items-center justify-center text-sky-600 dark:text-sky-400">
                                 <ShieldCheck className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-2xl font-bold text-sky-600 dark:text-sky-400 mt-2">{metrics.epf_eligible_count}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Statutory base earnings</p>
+                        <p className="hidden fhd:block text-2xl font-bold text-sky-600 dark:text-sky-400 mt-2">{metrics.epf_eligible_count}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Statutory base earnings</p>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm col-span-2 lg:col-span-1">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Staff Enrolled</span>
-                            <div className="w-7 h-7 rounded-lg bg-purple-50 dark:bg-purple-950/60 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm col-span-2 lg:col-span-1">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Staff Enrolled</span>
+                            <span className="text-base font-bold text-purple-600 dark:text-purple-400 font-mono fhd:hidden shrink-0">{metrics.assigned_staff_count}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-purple-50 dark:bg-purple-950/60 items-center justify-center text-purple-600 dark:text-purple-400">
                                 <Users className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-2xl font-bold text-purple-600 dark:text-purple-400 mt-2">{metrics.assigned_staff_count}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">With active recurring items</p>
+                        <p className="hidden fhd:block text-2xl font-bold text-purple-600 dark:text-purple-400 mt-2">{metrics.assigned_staff_count}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">With active recurring items</p>
                     </div>
                 </div>
 
@@ -386,7 +391,7 @@ export default function PayItems({
 
                         <div className="flex items-center gap-3 w-full md:w-auto">
                             <div className="relative flex-1 sm:w-64">
-                                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                                <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                                 <input
                                     type="text"
                                     placeholder={activeTab === 'catalog' ? 'Search pay items by code or name...' : 'Search staff allocations...'}
@@ -400,7 +405,7 @@ export default function PayItems({
                                 <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl">
                                     <button
                                         onClick={() => setTypeFilter('all')}
-                                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${
+                                        className={`px-2.5 py-1 rounded-lg text-[0.6875rem] font-medium transition ${
                                             typeFilter === 'all'
                                                 ? 'bg-white dark:bg-slate-900 text-indigo-600 dark:text-indigo-400 shadow-xs'
                                                 : 'text-slate-600 dark:text-slate-400'
@@ -410,7 +415,7 @@ export default function PayItems({
                                     </button>
                                     <button
                                         onClick={() => setTypeFilter('earning')}
-                                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${
+                                        className={`px-2.5 py-1 rounded-lg text-[0.6875rem] font-medium transition ${
                                             typeFilter === 'earning'
                                                 ? 'bg-white dark:bg-slate-900 text-emerald-600 dark:text-emerald-400 shadow-xs'
                                                 : 'text-slate-600 dark:text-slate-400'
@@ -420,7 +425,7 @@ export default function PayItems({
                                     </button>
                                     <button
                                         onClick={() => setTypeFilter('deduction')}
-                                        className={`px-2.5 py-1 rounded-lg text-[11px] font-medium transition ${
+                                        className={`px-2.5 py-1 rounded-lg text-[0.6875rem] font-medium transition ${
                                             typeFilter === 'deduction'
                                                 ? 'bg-white dark:bg-slate-900 text-rose-600 dark:text-rose-400 shadow-xs'
                                                 : 'text-slate-600 dark:text-slate-400'
@@ -435,9 +440,9 @@ export default function PayItems({
 
                     {/* Tab 1: Pay Item Master Catalog */}
                     {activeTab === 'catalog' && (
-                        <div className="overflow-x-auto">
+                        <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                             <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                                <thead className="bg-slate-50/75 dark:bg-slate-800/50 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-semibold">
+                                <thead className="bg-slate-50/75 dark:bg-slate-800/50 text-[0.6875rem] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-semibold">
                                     <tr>
                                         <th className="py-3 px-4">Code & Name</th>
                                         <th className="py-3 px-3">Classification</th>
@@ -452,7 +457,7 @@ export default function PayItems({
                                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
                                     {filteredCatalog.length === 0 ? (
                                         <tr>
-                                            <td colSpan={8} className="py-12 text-center text-slate-400">
+                                            <td colSpan={8} className="py-12 text-center text-slate-500 dark:text-slate-400">
                                                 No pay items matching current filter criteria.
                                             </td>
                                         </tr>
@@ -461,29 +466,29 @@ export default function PayItems({
                                             <tr key={item.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
                                                 <td className="py-3.5 px-4">
                                                     <div className="flex items-center gap-2">
-                                                        <span className="font-mono font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-[11px] border border-slate-200 dark:border-slate-700">
+                                                        <span className="font-mono font-bold text-slate-900 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded text-[0.6875rem] border border-slate-200 dark:border-slate-700">
                                                             {item.code}
                                                         </span>
                                                         {item.is_system_reserved && (
-                                                            <span className="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-semibold">
+                                                            <span className="text-[0.625rem] px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 font-semibold">
                                                                 Reserved
                                                             </span>
                                                         )}
                                                     </div>
                                                     <p className="text-xs font-bold text-slate-800 dark:text-slate-200 mt-1">{item.name}</p>
                                                     {item.description && (
-                                                        <p className="text-[11px] text-slate-400 line-clamp-1 mt-0.5">{item.description}</p>
+                                                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 line-clamp-1 mt-0.5">{item.description}</p>
                                                     )}
                                                 </td>
 
                                                 <td className="py-3.5 px-3">
                                                     {item.item_type === 'earning' ? (
-                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.6875rem] font-semibold bg-emerald-50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                                                             <ArrowUpRight className="w-3 h-3" />
                                                             Earning
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.6875rem] font-semibold bg-rose-50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
                                                             <ArrowDownRight className="w-3 h-3" />
                                                             Deduction
                                                         </span>
@@ -514,21 +519,21 @@ export default function PayItems({
                                                 <td className="py-3.5 px-3">
                                                     <div className="flex flex-wrap gap-1">
                                                         {item.is_epf_eligible && (
-                                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                                                            <span className="px-1.5 py-0.5 rounded text-[0.625rem] font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
                                                                 EPF
                                                             </span>
                                                         )}
                                                         {item.is_etf_eligible && (
-                                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
+                                                            <span className="px-1.5 py-0.5 rounded text-[0.625rem] font-bold bg-sky-50 dark:bg-sky-950/60 text-sky-600 dark:text-sky-300 border border-sky-200 dark:border-sky-800">
                                                                 ETF
                                                             </span>
                                                         )}
                                                         {item.is_taxable ? (
-                                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                                                            <span className="px-1.5 py-0.5 rounded text-[0.625rem] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                                                                 Taxable
                                                             </span>
                                                         ) : (
-                                                            <span className="px-1.5 py-0.5 rounded text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500">
+                                                            <span className="px-1.5 py-0.5 rounded text-[0.625rem] font-medium bg-slate-100 dark:bg-slate-800 text-slate-500">
                                                                 Non-Tax
                                                             </span>
                                                         )}
@@ -541,12 +546,12 @@ export default function PayItems({
 
                                                 <td className="py-3.5 px-3">
                                                     {item.is_active ? (
-                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100/60 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
+                                                        <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-emerald-100/60 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-400">
                                                             <CheckCircle2 className="w-3 h-3" />
                                                             Active
                                                         </span>
                                                     ) : (
-                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-400">
+                                                        <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-400">
                                                             Inactive
                                                         </span>
                                                     )}
@@ -582,9 +587,9 @@ export default function PayItems({
 
                     {/* Tab 2: Recurring Staff Allocations */}
                     {activeTab === 'allocations' && (
-                        <div className="overflow-x-auto">
+                        <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                             <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                                <thead className="bg-slate-50/75 dark:bg-slate-800/50 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-semibold">
+                                <thead className="bg-slate-50/75 dark:bg-slate-800/50 text-[0.6875rem] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-semibold">
                                     <tr>
                                         <th className="py-3 px-4">Employee</th>
                                         <th className="py-3 px-3">Pay Item</th>
@@ -599,7 +604,7 @@ export default function PayItems({
                                 <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
                                     {filteredAllocations.length === 0 ? (
                                         <tr>
-                                            <td colSpan={8} className="py-12 text-center text-slate-400">
+                                            <td colSpan={8} className="py-12 text-center text-slate-500 dark:text-slate-400">
                                                 No recurring employee allocations found. Click "+ Assign to Staff" to allocate allowances or deductions.
                                             </td>
                                         </tr>
@@ -607,29 +612,29 @@ export default function PayItems({
                                         filteredAllocations.map((alloc) => (
                                             <tr key={alloc.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
                                                 <td className="py-3.5 px-4">
-                                                    <span className="font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400">
+                                                    <span className="font-mono text-[0.6875rem] font-bold text-indigo-600 dark:text-indigo-400">
                                                         {alloc.employee?.emp_no}
                                                     </span>
                                                     <p className="text-xs font-bold text-slate-900 dark:text-white mt-0.5">
                                                         {alloc.employee?.full_name}
                                                     </p>
-                                                    <p className="text-[11px] text-slate-400">{alloc.employee?.department?.name ?? 'General'}</p>
+                                                    <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400">{alloc.employee?.department?.name ?? 'General'}</p>
                                                 </td>
 
                                                 <td className="py-3.5 px-3">
                                                     <span className="font-mono font-bold text-slate-800 dark:text-slate-200">
                                                         {alloc.pay_item?.code}
                                                     </span>
-                                                    <p className="text-[11px] text-slate-400">{alloc.pay_item?.name}</p>
+                                                    <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400">{alloc.pay_item?.name}</p>
                                                 </td>
 
                                                 <td className="py-3.5 px-3">
                                                     {alloc.pay_item?.item_type === 'earning' ? (
-                                                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
+                                                        <span className="px-2 py-0.5 rounded text-[0.625rem] font-semibold bg-emerald-50 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800">
                                                             Earning
                                                         </span>
                                                     ) : (
-                                                        <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-rose-50 text-rose-700 dark:bg-rose-950/60 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
+                                                        <span className="px-2 py-0.5 rounded text-[0.625rem] font-semibold bg-rose-50 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800">
                                                             Deduction
                                                         </span>
                                                     )}
@@ -639,23 +644,23 @@ export default function PayItems({
                                                     {formatLKR(Number(alloc.amount))}
                                                 </td>
 
-                                                <td className="py-3.5 px-3 text-[11px]">
+                                                <td className="py-3.5 px-3 text-[0.6875rem]">
                                                     <span className="text-slate-700 dark:text-slate-300 font-semibold">{alloc.effective_from}</span>
-                                                    <span className="text-slate-400 mx-1">→</span>
+                                                    <span className="text-slate-500 dark:text-slate-400 mx-1">→</span>
                                                     <span className="text-slate-500">{alloc.effective_to ? alloc.effective_to : 'Ongoing'}</span>
                                                 </td>
 
-                                                <td className="py-3.5 px-3 text-[11px] text-slate-400 max-w-xs truncate">
+                                                <td className="py-3.5 px-3 text-[0.6875rem] text-slate-500 dark:text-slate-400 max-w-xs truncate">
                                                     {alloc.remarks ?? '—'}
                                                 </td>
 
                                                 <td className="py-3.5 px-3">
                                                     {alloc.is_active ? (
-                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                                        <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-emerald-100 text-emerald-800 dark:text-emerald-300">
                                                             Active
                                                         </span>
                                                     ) : (
-                                                        <span className="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-slate-100 text-slate-500">
+                                                        <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-slate-100 text-slate-500">
                                                             Paused
                                                         </span>
                                                     )}
@@ -682,8 +687,8 @@ export default function PayItems({
 
             {/* Modal: New / Edit Pay Item */}
             {isCreateModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full shadow-2xl max-h-[90vh] overflow-y-auto overflow-hidden">
                         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                 <Receipt className="w-5 h-5 text-indigo-500" />
@@ -713,7 +718,7 @@ export default function PayItems({
                                         required
                                     />
                                     {payItemForm.errors.code && (
-                                        <p className="text-rose-500 text-[11px] mt-1">{payItemForm.errors.code}</p>
+                                        <p className="text-rose-500 text-[0.6875rem] mt-1">{payItemForm.errors.code}</p>
                                     )}
                                 </div>
 
@@ -807,7 +812,7 @@ export default function PayItems({
                                             onChange={(e) => payItemForm.setData('is_epf_eligible', e.target.checked)}
                                             className="rounded text-indigo-600 focus:ring-indigo-500"
                                         />
-                                        <span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">EPF Eligible</span>
+                                        <span className="text-[0.6875rem] font-medium text-slate-700 dark:text-slate-300">EPF Eligible</span>
                                     </label>
 
                                     <label className="flex items-center gap-2 cursor-pointer">
@@ -817,7 +822,7 @@ export default function PayItems({
                                             onChange={(e) => payItemForm.setData('is_etf_eligible', e.target.checked)}
                                             className="rounded text-indigo-600 focus:ring-indigo-500"
                                         />
-                                        <span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">ETF Eligible</span>
+                                        <span className="text-[0.6875rem] font-medium text-slate-700 dark:text-slate-300">ETF Eligible</span>
                                     </label>
 
                                     <label className="flex items-center gap-2 cursor-pointer">
@@ -827,7 +832,7 @@ export default function PayItems({
                                             onChange={(e) => payItemForm.setData('is_taxable', e.target.checked)}
                                             className="rounded text-indigo-600 focus:ring-indigo-500"
                                         />
-                                        <span className="text-[11px] font-medium text-slate-700 dark:text-slate-300">APIT Taxable</span>
+                                        <span className="text-[0.6875rem] font-medium text-slate-700 dark:text-slate-300">APIT Taxable</span>
                                     </label>
                                 </div>
                             </div>
@@ -880,8 +885,8 @@ export default function PayItems({
 
             {/* Modal: Assign to Staff */}
             {isAssignModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md w-full shadow-2xl overflow-hidden">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full shadow-2xl max-h-[90vh] overflow-y-auto overflow-hidden">
                         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                 <UserCheck className="w-5 h-5 text-emerald-500" />

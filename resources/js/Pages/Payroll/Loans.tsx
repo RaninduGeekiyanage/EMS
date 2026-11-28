@@ -227,21 +227,21 @@ export default function Loans({
         <AuthenticatedLayout>
             <Head title="Staff Loans & Salary Advances Ledger" />
 
-            <div className="space-y-6">
+            <div className="space-y-2.5 fhd:space-y-4">
                 {/* Header Banner */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 p-6 rounded-2xl shadow-xl border border-indigo-900/40 text-white">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 fhd:gap-4 bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 dark:from-slate-950 dark:via-slate-900 dark:to-slate-950 px-4 py-2.5 fhd:p-6 rounded-xl fhd:rounded-2xl shadow-md fhd:shadow-xl border border-indigo-900/40 text-white">
                     <div>
-                        <div className="flex items-center gap-2 mb-1">
-                            <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
+                        <div className="flex items-center gap-2 fhd:mb-1">
+                            <span className="px-2 py-0.5 fhd:px-2.5 rounded-full text-[0.6875rem] fhd:text-xs font-semibold bg-indigo-500/20 text-indigo-300 border border-indigo-500/30">
                                 M04 Enterprise Suite
                             </span>
-                            <span className="text-xs text-slate-400">Staff Advances & Amortization</span>
+                            <span className="text-[0.6875rem] fhd:text-xs text-slate-400">Staff Advances & Amortization</span>
                         </div>
-                        <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center gap-3">
-                            <CreditCard className="w-8 h-8 text-indigo-400" />
+                        <h1 className="text-base sm:text-lg fhd:text-3xl font-extrabold tracking-tight flex items-center gap-2 fhd:gap-3 leading-tight mt-0.5 fhd:mt-0">
+                            <CreditCard className="w-5 h-5 fhd:w-8 fhd:h-8 text-indigo-400 shrink-0" />
                             Staff Loans & Advances Ledger
                         </h1>
-                        <p className="text-sm text-slate-300 mt-1 max-w-2xl">
+                        <p className="text-[0.6875rem] fhd:text-sm text-slate-300 mt-0.5 fhd:mt-1 max-w-2xl leading-tight">
                             Issue staff festival advances, personal loans, track monthly payroll deductions, and manage deferrals.
                         </p>
                     </div>
@@ -249,69 +249,74 @@ export default function Loans({
                     <div>
                         <button
                             onClick={() => setIsCreateModalOpen(true)}
-                            className="px-4 py-2.5 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-2 shadow-lg shadow-indigo-600/25"
+                            className="px-3 py-1.5 fhd:px-4 fhd:py-2.5 rounded-lg fhd:rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white transition flex items-center gap-1.5 fhd:gap-2 shadow-md fhd:shadow-lg shadow-indigo-600/25"
                         >
-                            <Plus className="w-4 h-4" />
+                            <Plus className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             New Loan / Advance
                         </button>
                     </div>
                 </div>
 
                 {/* KPI Metrics */}
-                <div className="grid grid-cols-2 lg:grid-cols-5 gap-3.5">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Disbursed</span>
-                            <div className="w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 flex items-center justify-center text-indigo-600 dark:text-indigo-400">
+                <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5 fhd:gap-3.5">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Total Disbursed</span>
+                            <span className="text-sm font-bold text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">{formatLKR(metrics.total_principal)}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 items-center justify-center text-indigo-600 dark:text-indigo-400">
                                 <DollarSign className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-xl font-bold text-slate-900 dark:text-white mt-2">{formatLKR(metrics.total_principal)}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{metrics.total_loans} total loans issued</p>
+                        <p className="hidden fhd:block text-xl font-bold text-slate-900 dark:text-white mt-2">{formatLKR(metrics.total_principal)}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">{metrics.total_loans} total loans issued</p>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Recovered</span>
-                            <div className="w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 flex items-center justify-center text-emerald-600 dark:text-emerald-400">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Total Recovered</span>
+                            <span className="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono fhd:hidden shrink-0">{formatLKR(metrics.total_repaid)}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-emerald-50 dark:bg-emerald-950/60 items-center justify-center text-emerald-600 dark:text-emerald-400">
                                 <CheckCircle2 className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">{formatLKR(metrics.total_repaid)}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Deducted via payroll</p>
+                        <p className="hidden fhd:block text-xl font-bold text-emerald-600 dark:text-emerald-400 mt-2">{formatLKR(metrics.total_repaid)}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Deducted via payroll</p>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Outstanding Balance</span>
-                            <div className="w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Outstanding Balance</span>
+                            <span className="text-sm font-bold text-amber-600 dark:text-amber-400 font-mono fhd:hidden shrink-0">{formatLKR(metrics.outstanding_balance)}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-amber-50 dark:bg-amber-950/60 items-center justify-center text-amber-600 dark:text-amber-400">
                                 <TrendingDown className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-xl font-bold text-amber-600 dark:text-amber-400 mt-2">{formatLKR(metrics.outstanding_balance)}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Remaining capital to collect</p>
+                        <p className="hidden fhd:block text-xl font-bold text-amber-600 dark:text-amber-400 mt-2">{formatLKR(metrics.outstanding_balance)}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Remaining capital to collect</p>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Due This Month</span>
-                            <div className="w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-950/60 flex items-center justify-center text-sky-600 dark:text-sky-400">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Due This Month</span>
+                            <span className="text-sm font-bold text-sky-600 dark:text-sky-400 font-mono fhd:hidden shrink-0">{formatLKR(metrics.due_this_month)}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-sky-50 dark:bg-sky-950/60 items-center justify-center text-sky-600 dark:text-sky-400">
                                 <Calendar className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-xl font-bold text-sky-600 dark:text-sky-400 mt-2">{formatLKR(metrics.due_this_month)}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">{currentPeriod.label} installments</p>
+                        <p className="hidden fhd:block text-xl font-bold text-sky-600 dark:text-sky-400 mt-2">{formatLKR(metrics.due_this_month)}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">{currentPeriod.label} installments</p>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 shadow-sm col-span-2 lg:col-span-1">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider">Active Portfolio</span>
-                            <div className="w-7 h-7 rounded-lg bg-purple-50 dark:bg-purple-950/60 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 fhd:p-4 shadow-sm col-span-2 lg:col-span-1">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.6875rem] fhd:text-xs font-medium text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate">Active Portfolio</span>
+                            <span className="text-base font-bold text-purple-600 dark:text-purple-400 font-mono fhd:hidden shrink-0">{metrics.active_loans}</span>
+                            <div className="hidden fhd:flex w-7 h-7 rounded-lg bg-purple-50 dark:bg-purple-950/60 items-center justify-center text-purple-600 dark:text-purple-400">
                                 <Clock className="w-4 h-4" />
                             </div>
                         </div>
-                        <p className="text-xl font-bold text-purple-600 dark:text-purple-400 mt-2">{metrics.active_loans}</p>
-                        <p className="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Currently deducting loans</p>
+                        <p className="hidden fhd:block text-xl font-bold text-purple-600 dark:text-purple-400 mt-2">{metrics.active_loans}</p>
+                        <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 truncate">Currently deducting loans</p>
                     </div>
                 </div>
 
@@ -319,7 +324,7 @@ export default function Loans({
                 <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl shadow-sm overflow-hidden">
                     <div className="p-4 sm:p-5 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row items-center justify-between gap-4">
                         <div className="relative flex-1 w-full sm:max-w-xs">
-                            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
+                            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-slate-500 dark:text-slate-400" />
                             <input
                                 type="text"
                                 placeholder="Search by employee, ref no, or loan..."
@@ -373,9 +378,9 @@ export default function Loans({
                         </div>
                     </div>
 
-                    <div className="overflow-x-auto">
+                    <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                         <table className="w-full text-left text-xs text-slate-600 dark:text-slate-300">
-                            <thead className="bg-slate-50/75 dark:bg-slate-800/50 text-[11px] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-semibold">
+                            <thead className="bg-slate-50/75 dark:bg-slate-800/50 text-[0.6875rem] uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800 font-semibold">
                                 <tr>
                                     <th className="py-3 px-4">Ref & Title</th>
                                     <th className="py-3 px-3">Employee</th>
@@ -390,7 +395,7 @@ export default function Loans({
                             <tbody className="divide-y divide-slate-100 dark:divide-slate-800/60 font-medium">
                                 {filteredLoans.length === 0 ? (
                                     <tr>
-                                        <td colSpan={8} className="py-12 text-center text-slate-400">
+                                        <td colSpan={8} className="py-12 text-center text-slate-500 dark:text-slate-400">
                                             No employee loans matching criteria. Click "+ New Loan / Advance" to issue a loan.
                                         </td>
                                     </tr>
@@ -403,13 +408,13 @@ export default function Loans({
                                         return (
                                             <tr key={loan.id} className="hover:bg-slate-50/80 dark:hover:bg-slate-800/40 transition">
                                                 <td className="py-3.5 px-4">
-                                                    <span className="font-mono text-[11px] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">
+                                                    <span className="font-mono text-[0.6875rem] font-bold text-indigo-600 dark:text-indigo-400 bg-indigo-50 dark:bg-indigo-950/60 px-2 py-0.5 rounded border border-indigo-200 dark:border-indigo-800">
                                                         {loan.loan_reference_no}
                                                     </span>
                                                     <p className="text-xs font-bold text-slate-900 dark:text-white mt-1">
                                                         {loan.loan_title}
                                                     </p>
-                                                    <p className="text-[11px] text-slate-400">
+                                                    <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                                         Disbursed: {loan.disbursed_at}
                                                     </p>
                                                 </td>
@@ -418,7 +423,7 @@ export default function Loans({
                                                     <p className="text-xs font-bold text-slate-900 dark:text-white">
                                                         {loan.employee?.full_name}
                                                     </p>
-                                                    <p className="font-mono text-[11px] text-slate-400">
+                                                    <p className="font-mono text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                                         {loan.employee?.emp_no} • {loan.employee?.department?.name ?? 'General'}
                                                     </p>
                                                 </td>
@@ -428,11 +433,11 @@ export default function Loans({
                                                         {formatLKR(Number(loan.principal_amount))}
                                                     </span>
                                                     {Number(loan.interest_rate_percentage) > 0 ? (
-                                                        <p className="text-[10px] text-slate-400">
+                                                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400">
                                                             + {loan.interest_rate_percentage}% Interest
                                                         </p>
                                                     ) : (
-                                                        <p className="text-[10px] text-emerald-600 dark:text-emerald-400 font-semibold">
+                                                        <p className="text-[0.625rem] text-emerald-600 dark:text-emerald-400 font-semibold">
                                                             0% Interest Free
                                                         </p>
                                                     )}
@@ -442,16 +447,16 @@ export default function Loans({
                                                     <span className="font-mono font-bold text-slate-900 dark:text-white">
                                                         {formatLKR(Number(loan.monthly_installment))}
                                                     </span>
-                                                    <p className="text-[10px] text-slate-400">
+                                                    <p className="text-[0.625rem] text-slate-500 dark:text-slate-400">
                                                         {loan.installment_count} monthly deductions
                                                     </p>
                                                 </td>
 
                                                 <td className="py-3.5 px-3">
                                                     <div className="w-36">
-                                                        <div className="flex items-center justify-between text-[10px] font-semibold mb-1">
+                                                        <div className="flex items-center justify-between text-[0.625rem] font-semibold mb-1">
                                                             <span className="text-emerald-600 dark:text-emerald-400">{pct}% Repaid</span>
-                                                            <span className="text-slate-400">{formatLKR(paid)}</span>
+                                                            <span className="text-slate-500 dark:text-slate-400">{formatLKR(paid)}</span>
                                                         </div>
                                                         <div className="w-full bg-slate-100 dark:bg-slate-800 rounded-full h-1.5 overflow-hidden">
                                                             <div
@@ -468,25 +473,25 @@ export default function Loans({
 
                                                 <td className="py-3.5 px-3">
                                                     {loan.status === 'active' && (
-                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-emerald-100 text-emerald-800 dark:text-emerald-300">
                                                             <PlayCircle className="w-3 h-3" />
                                                             Active
                                                         </span>
                                                     )}
                                                     {loan.status === 'paused' && (
-                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-amber-100 text-amber-800 dark:text-amber-300">
                                                             <PauseCircle className="w-3 h-3" />
                                                             Paused
                                                         </span>
                                                     )}
                                                     {loan.status === 'completed' && (
-                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-100 text-purple-800 dark:bg-purple-950/60 dark:text-purple-300">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-purple-100 text-purple-800 dark:text-purple-300">
                                                             <CheckCircle2 className="w-3 h-3" />
                                                             Completed
                                                         </span>
                                                     )}
                                                     {loan.status === 'cancelled' && (
-                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300">
+                                                        <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-rose-100 text-rose-800 dark:text-rose-300">
                                                             <XCircle className="w-3 h-3" />
                                                             Cancelled
                                                         </span>
@@ -497,7 +502,7 @@ export default function Loans({
                                                     <div className="flex items-center justify-end gap-1.5">
                                                         <button
                                                             onClick={() => setSelectedLoanForSchedule(loan)}
-                                                            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                                                            className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
                                                         >
                                                             Schedule
                                                         </button>
@@ -545,8 +550,8 @@ export default function Loans({
 
             {/* Modal: New Staff Loan */}
             {isCreateModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg w-full shadow-2xl overflow-hidden">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full shadow-2xl max-h-[90vh] overflow-y-auto overflow-hidden">
                         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                             <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                 <CreditCard className="w-5 h-5 text-indigo-500" />
@@ -655,7 +660,7 @@ export default function Loans({
                             {/* Live Calculation Callout */}
                             <div className="bg-indigo-50 dark:bg-indigo-950/50 p-4 rounded-xl border border-indigo-200 dark:border-indigo-800/80 flex items-center justify-between">
                                 <div>
-                                    <span className="text-[11px] font-semibold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">
+                                    <span className="text-[0.6875rem] font-semibold text-indigo-700 dark:text-indigo-300 uppercase tracking-wider">
                                         Calculated Monthly Installment
                                     </span>
                                     <p className="text-xl font-mono font-bold text-indigo-900 dark:text-indigo-200 mt-0.5">
@@ -663,7 +668,7 @@ export default function Loans({
                                     </p>
                                 </div>
                                 <div className="text-right">
-                                    <span className="text-[11px] text-slate-500 dark:text-slate-400">Total Repayable</span>
+                                    <span className="text-[0.6875rem] text-slate-500 dark:text-slate-400">Total Repayable</span>
                                     <p className="text-xs font-mono font-bold text-slate-800 dark:text-slate-200 mt-0.5">
                                         {formatLKR(loanForm.data.principal_amount + (loanForm.data.principal_amount * loanForm.data.interest_rate_percentage) / 100)}
                                     </p>
@@ -734,8 +739,8 @@ export default function Loans({
 
             {/* Modal / Drawer: Installment Schedule */}
             {selectedLoanForSchedule && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/70 backdrop-blur-sm animate-in fade-in">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-xl xl:max-w-3xl w-full shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
                         <div className="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
                             <div>
                                 <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
@@ -757,27 +762,28 @@ export default function Loans({
                         <div className="p-6 overflow-y-auto flex-1 space-y-3">
                             <div className="grid grid-cols-3 gap-2 bg-slate-50 dark:bg-slate-800/60 p-3 rounded-xl text-center text-xs">
                                 <div>
-                                    <span className="text-slate-400 text-[10px] uppercase">Principal</span>
+                                    <span className="text-slate-500 dark:text-slate-400 text-[0.625rem] uppercase">Principal</span>
                                     <p className="font-bold font-mono text-slate-900 dark:text-white">
                                         {formatLKR(Number(selectedLoanForSchedule.principal_amount))}
                                     </p>
                                 </div>
                                 <div>
-                                    <span className="text-slate-400 text-[10px] uppercase">Recovered</span>
+                                    <span className="text-slate-500 dark:text-slate-400 text-[0.625rem] uppercase">Recovered</span>
                                     <p className="font-bold font-mono text-emerald-600 dark:text-emerald-400">
                                         {formatLKR(Number(selectedLoanForSchedule.total_paid_amount))}
                                     </p>
                                 </div>
                                 <div>
-                                    <span className="text-slate-400 text-[10px] uppercase">Remaining</span>
+                                    <span className="text-slate-500 dark:text-slate-400 text-[0.625rem] uppercase">Remaining</span>
                                     <p className="font-bold font-mono text-amber-600 dark:text-amber-400">
                                         {formatLKR(Number(selectedLoanForSchedule.remaining_balance))}
                                     </p>
                                 </div>
                             </div>
 
+                            <div className="overflow-x-auto max-h-[60vh] overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800">
                             <table className="w-full text-left text-xs">
-                                <thead className="bg-slate-100 dark:bg-slate-800 text-[10px] uppercase tracking-wider text-slate-500 font-semibold">
+                                <thead className="bg-slate-100 dark:bg-slate-800 text-[0.625rem] uppercase tracking-wider text-slate-500 font-semibold">
                                     <tr>
                                         <th className="py-2.5 px-3">#</th>
                                         <th className="py-2.5 px-3">Due Period</th>
@@ -803,17 +809,17 @@ export default function Loans({
                                             </td>
                                             <td className="py-2.5 px-3">
                                                 {inst.status === 'deducted' && (
-                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                                                    <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-emerald-100 text-emerald-800 dark:text-emerald-300">
                                                         Deducted
                                                     </span>
                                                 )}
                                                 {inst.status === 'scheduled' && (
-                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300">
+                                                    <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-slate-100 text-slate-700 dark:text-slate-300">
                                                         Scheduled
                                                     </span>
                                                 )}
                                                 {inst.status === 'skipped' && (
-                                                    <span className="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-800 dark:bg-amber-950/60 dark:text-amber-300">
+                                                    <span className="px-2 py-0.5 rounded-full text-[0.625rem] font-bold bg-amber-100 text-amber-800 dark:text-amber-300">
                                                         Skipped
                                                     </span>
                                                 )}
@@ -822,7 +828,7 @@ export default function Loans({
                                                 {inst.status === 'scheduled' && (
                                                     <button
                                                         onClick={() => setSkippingInstallment(inst)}
-                                                        className="px-2 py-1 rounded-lg text-[11px] font-semibold bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/50 text-amber-700 dark:text-amber-300 transition"
+                                                        className="px-2 py-1 rounded-lg text-[0.6875rem] font-semibold bg-amber-50 hover:bg-amber-100 dark:hover:bg-amber-950/50 text-amber-700 dark:text-amber-300 transition"
                                                     >
                                                         Skip Month
                                                     </button>
@@ -832,12 +838,13 @@ export default function Loans({
                                     ))}
                                 </tbody>
                             </table>
+                            </div>
                         </div>
 
                         <div className="p-4 border-t border-slate-200 dark:border-slate-800 flex justify-end">
                             <button
                                 onClick={() => setSelectedLoanForSchedule(null)}
-                                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
+                                className="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
                             >
                                 Close Schedule
                             </button>
@@ -848,8 +855,8 @@ export default function Loans({
 
             {/* Modal: Confirm Skip Installment */}
             {skippingInstallment && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm animate-in fade-in">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm w-full p-6 shadow-2xl">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/75 backdrop-blur-sm animate-in fade-in">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-sm sm:max-w-md w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto">
                         <div className="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold text-sm mb-2">
                             <SkipForward className="w-5 h-5" />
                             Skip & Defer Installment #{skippingInstallment.installment_number}

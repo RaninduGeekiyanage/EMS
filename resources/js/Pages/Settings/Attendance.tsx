@@ -80,41 +80,41 @@ export default function AttendanceSettings({
         <AuthenticatedLayout title="Attendance Settings" backUrl="/attendance/daily">
             <Head title="Attendance Settings — EMS" />
 
-            <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+            <div className="max-w-6xl mx-auto space-y-2.5 fhd:space-y-4">
                 {/* Header & Breadcrumb */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-6">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4 border-b border-slate-200 dark:border-slate-800 pb-2.5 fhd:pb-6">
                     <div>
-                        <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-1">
+                        <div className="flex items-center gap-2 text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 mb-0.5 fhd:mb-1">
                             <Link href="/dashboard" className="hover:text-indigo-600 transition">Dashboard</Link>
                             <span>/</span>
                             <span>Settings</span>
                             <span>/</span>
                             <span className="text-slate-800 dark:text-slate-200 font-medium">Attendance Settings</span>
                         </div>
-                        <h1 className="text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-3">
-                            <span className="p-2 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
-                                <SlidersHorizontal className="w-6 h-6" />
+                        <h1 className="text-base sm:text-lg fhd:text-2xl font-bold tracking-tight text-slate-900 dark:text-white flex items-center gap-2 fhd:gap-3 leading-tight">
+                            <span className="p-1.5 fhd:p-2 rounded-lg fhd:rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 border border-indigo-500/20">
+                                <SlidersHorizontal className="w-4 h-4 fhd:w-6 fhd:h-6" />
                             </span>
                             Attendance Calculation & Telemetry Settings
                         </h1>
-                        <p className="text-sm text-slate-500 dark:text-slate-400 mt-1 max-w-3xl">
+                        <p className="text-[0.6875rem] fhd:text-sm text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 max-w-3xl leading-tight">
                             Configure global punch pairing algorithms, anti-passback debouncing, device telemetry policies, and overtime eligibility thresholds across your company.
                         </p>
                     </div>
 
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-2 fhd:gap-3">
                         <Link
                             href="/attendance/daily"
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                            className="inline-flex items-center gap-1.5 fhd:gap-2 px-3 py-1.5 fhd:px-4 fhd:py-2 rounded-lg fhd:rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
                         >
-                            <CalendarCheck className="w-4 h-4" />
+                            <CalendarCheck className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             Daily Attendance
                         </Link>
                         <Link
                             href="/settings/biometric"
-                            className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
+                            className="inline-flex items-center gap-1.5 fhd:gap-2 px-3 py-1.5 fhd:px-4 fhd:py-2 rounded-lg fhd:rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition"
                         >
-                            <Cpu className="w-4 h-4" />
+                            <Cpu className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             Biometric Devices
                         </Link>
                     </div>
@@ -153,7 +153,7 @@ export default function AttendanceSettings({
                     </div>
                 )}
 
-                <form onSubmit={handleSubmit} className="space-y-8">
+                <form onSubmit={handleSubmit} className="space-y-4">
                     {/* Shift-Level Policy Information Banner */}
                     <div className="bg-gradient-to-r from-indigo-900/20 via-purple-900/10 to-transparent border border-indigo-500/20 rounded-2xl p-6 shadow-sm flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                         <div className="space-y-1">
@@ -164,7 +164,7 @@ export default function AttendanceSettings({
                                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
                                     Shift-Level Punch Modes & Break Policies
                                 </h2>
-                                <span className="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                                <span className="text-[0.625rem] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                     Shift Defined
                                 </span>
                             </div>
@@ -182,7 +182,7 @@ export default function AttendanceSettings({
                     </div>
 
                     {/* Setting 2 & 3: Telemetry Direction & Anti-Passback */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* Terminal Punch Type Ignore */}
                         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
                             <div>
@@ -214,7 +214,7 @@ export default function AttendanceSettings({
                                 </p>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[0.6875rem] text-slate-600 dark:text-slate-400 flex items-start gap-2">
                                 <Info className="w-4 h-4 text-sky-500 flex-shrink-0 mt-0.5" />
                                 <span>
                                     Prevents massive calculation errors caused by employees pressing the wrong keypad button or leaving the hardware terminal on an incorrect status.
@@ -254,7 +254,7 @@ export default function AttendanceSettings({
                                         onChange={(e) => form.setData('anti_passback_minutes', parseInt(e.target.value) || 0)}
                                         className="w-full accent-indigo-600 cursor-pointer"
                                     />
-                                    <div className="flex justify-between text-[10px] text-slate-400 font-mono">
+                                    <div className="flex justify-between text-[0.625rem] text-slate-500 dark:text-slate-400 font-mono">
                                         <span>0m (Disabled)</span>
                                         <span>3m (Standard)</span>
                                         <span>5m</span>
@@ -264,7 +264,7 @@ export default function AttendanceSettings({
                                 </div>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[0.6875rem] text-slate-600 dark:text-slate-400 flex items-start gap-2">
                                 <Sparkles className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
                                 <span>
                                     Recommended: <strong>3 minutes</strong>. Setting to 0 records every swipe as an individual raw punch event.
@@ -274,7 +274,7 @@ export default function AttendanceSettings({
                     </div>
 
                     {/* Setting 4 & 5: Shift Detection & Early Arrival OT */}
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         {/* Auto-Detect Shift */}
                         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm space-y-4 flex flex-col justify-between">
                             <div>
@@ -306,7 +306,7 @@ export default function AttendanceSettings({
                                 </p>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[0.6875rem] text-slate-600 dark:text-slate-400 flex items-start gap-2">
                                 <Info className="w-4 h-4 text-emerald-500 flex-shrink-0 mt-0.5" />
                                 <span>
                                     Eliminates HR manual intervention for operational shift swaps and unrostered emergency overtime coverages.
@@ -345,7 +345,7 @@ export default function AttendanceSettings({
                                 </p>
                             </div>
 
-                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                            <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[0.6875rem] text-slate-600 dark:text-slate-400 flex items-start gap-2">
                                 <ShieldAlert className="w-4 h-4 text-rose-500 flex-shrink-0 mt-0.5" />
                                 <span>
                                     Standard Sri Lanka Shop & Office practice: <strong>Disabled</strong>. Only post-shift stay accumulates overtime unless specifically pre-authorized.
@@ -362,7 +362,7 @@ export default function AttendanceSettings({
                                     <h2 className="text-base font-bold text-slate-900 dark:text-white">
                                         Overtime Qualification Threshold
                                     </h2>
-                                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-700">
+                                    <span className="text-[0.625rem] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-semibold border border-slate-200 dark:border-slate-700">
                                         Unified Policy Sync
                                     </span>
                                 </div>
@@ -383,12 +383,12 @@ export default function AttendanceSettings({
                                         onChange={(e) => form.setData('overtime_minimum_minutes', parseInt(e.target.value) || 0)}
                                         className="w-28 text-center text-sm font-bold font-mono py-2 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
                                     />
-                                    <span className="absolute right-3 top-2.5 text-xs text-slate-400">min</span>
+                                    <span className="absolute right-3 top-2.5 text-xs text-slate-500 dark:text-slate-400">min</span>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[0.6875rem] text-slate-600 dark:text-slate-400 flex items-start gap-2">
                             <Info className="w-4 h-4 text-indigo-500 flex-shrink-0 mt-0.5" />
                             <span>
                                 If set to 15 minutes, an employee working 14 minutes past shift end receives 0h OT. If they work 16 minutes, overtime is granted and calculated according to standard statutory OT rules.
@@ -404,7 +404,7 @@ export default function AttendanceSettings({
                                     <h2 className="text-base font-bold text-slate-900 dark:text-white">
                                         Short Leave Monthly Policy & Limits
                                     </h2>
-                                    <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
+                                    <span className="text-[0.625rem] font-mono px-2 py-0.5 rounded-full bg-amber-500/10 text-amber-600 dark:text-amber-400 font-semibold border border-amber-500/20">
                                         Strict Enforcement
                                     </span>
                                 </div>
@@ -415,7 +415,7 @@ export default function AttendanceSettings({
 
                             <div className="flex flex-wrap items-center gap-4">
                                 <div>
-                                    <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
+                                    <label className="block text-[0.6875rem] font-medium text-slate-500 dark:text-slate-400 mb-1">
                                         Monthly Quota
                                     </label>
                                     <div className="relative">
@@ -429,12 +429,12 @@ export default function AttendanceSettings({
                                             onChange={(e) => form.setData('short_leave_monthly_quota', parseInt(e.target.value) || 1)}
                                             className="w-28 text-center text-sm font-bold font-mono py-2 px-3 pr-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
                                         />
-                                        <span className="absolute right-3 top-2.5 text-xs text-slate-400">/mo</span>
+                                        <span className="absolute right-3 top-2.5 text-xs text-slate-500 dark:text-slate-400">/mo</span>
                                     </div>
                                 </div>
 
                                 <div>
-                                    <label className="block text-[11px] font-medium text-slate-500 dark:text-slate-400 mb-1">
+                                    <label className="block text-[0.6875rem] font-medium text-slate-500 dark:text-slate-400 mb-1">
                                         Max Duration
                                     </label>
                                     <div className="relative">
@@ -448,13 +448,13 @@ export default function AttendanceSettings({
                                             onChange={(e) => form.setData('short_leave_max_minutes', parseInt(e.target.value) || 15)}
                                             className="w-28 text-center text-sm font-bold font-mono py-2 px-3 pr-10 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-slate-900 dark:text-white focus:ring-2 focus:ring-indigo-500"
                                         />
-                                        <span className="absolute right-3 top-2.5 text-xs text-slate-400">min</span>
+                                        <span className="absolute right-3 top-2.5 text-xs text-slate-500 dark:text-slate-400">min</span>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[11px] text-slate-600 dark:text-slate-400 flex items-start gap-2">
+                        <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/40 border border-slate-200/80 dark:border-slate-800 text-[0.6875rem] text-slate-600 dark:text-slate-400 flex items-start gap-2">
                             <Info className="w-4 h-4 text-amber-500 flex-shrink-0 mt-0.5" />
                             <span>
                                 Once an employee exhausts their monthly quota, additional short leave requests and approvals are blocked—late arrivals or absences are treated as Late, Half-Day, or No-Pay.

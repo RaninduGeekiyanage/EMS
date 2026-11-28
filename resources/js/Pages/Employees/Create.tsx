@@ -140,27 +140,27 @@ export default function Create({
 
     return (
         <AuthenticatedLayout title="Add New Employee" backUrl="/employees">
-            <div className="max-w-5xl mx-auto space-y-8">
+            <div className="max-w-5xl mx-auto space-y-2.5 fhd:space-y-4">
                 {/* Header Subnavigation Bar */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-2 border-b border-slate-800/80">
-                    <div className="flex items-center gap-3">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 fhd:gap-4 pb-1.5 fhd:pb-2 border-b border-slate-200 dark:border-slate-800/80">
+                    <div className="flex items-center gap-2.5 fhd:gap-3">
                         <Link
                             href="/employees"
-                            className="w-9 h-9 rounded-xl bg-slate-900 border border-slate-800 hover:border-slate-700 flex items-center justify-center text-slate-400 hover:text-white transition"
+                            className="w-8 h-8 fhd:w-9 fhd:h-9 rounded-lg fhd:rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition shrink-0"
                             title="Back to Employee List"
                         >
                             <ArrowLeft className="w-4 h-4" />
                         </Link>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h1 className="text-xl font-bold tracking-tight text-white">
+                                <h1 className="text-base sm:text-lg fhd:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                                     Add New Employee
                                 </h1>
-                                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono">
+                                <span className="text-[0.6875rem] fhd:text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 font-mono">
                                     {form.data.emp_no}
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 leading-tight">
                                 Register new employee profile, payroll specifications, and statutory memberships
                             </p>
                         </div>
@@ -199,7 +199,7 @@ export default function Create({
                                         >
                                             <span className="font-semibold capitalize">{field.replace(/_/g, ' ')}:</span>
                                             <span>{msg}</span>
-                                            <span className="text-[11px] text-rose-400 underline font-medium ml-1">
+                                            <span className="text-[0.6875rem] text-rose-400 underline font-medium ml-1">
                                                 (in {section.charAt(0).toUpperCase() + section.slice(1)})
                                             </span>
                                         </button>
@@ -211,7 +211,7 @@ export default function Create({
                 )}
 
                 {/* Stepper Tabs */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-8">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3 mb-4">
                     <button
                         type="button"
                         onClick={() => setActiveSection('personal')}
@@ -225,11 +225,11 @@ export default function Create({
                             <User className="w-5 h-5 text-indigo-400" />
                             <div>
                                 <div className="text-xs font-bold">1. Personal</div>
-                                <div className="text-[11px] text-slate-400">NIC & Contact</div>
+                                <div className="text-[0.6875rem] text-slate-500 dark:text-slate-400">NIC & Contact</div>
                             </div>
                         </div>
                         {getSectionErrorsCount('personal') > 0 && (
-                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[0.625rem] font-bold">
                                 {getSectionErrorsCount('personal')} err
                             </span>
                         )}
@@ -248,11 +248,11 @@ export default function Create({
                             <Briefcase className="w-5 h-5 text-sky-400" />
                             <div>
                                 <div className="text-xs font-bold">2. Job Info</div>
-                                <div className="text-[11px] text-slate-400">Dept, Role & Branch</div>
+                                <div className="text-[0.6875rem] text-slate-500 dark:text-slate-400">Dept, Role & Branch</div>
                             </div>
                         </div>
                         {getSectionErrorsCount('job') > 0 && (
-                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[0.625rem] font-bold">
                                 {getSectionErrorsCount('job')} err
                             </span>
                         )}
@@ -271,11 +271,11 @@ export default function Create({
                             <CreditCard className="w-5 h-5 text-emerald-400" />
                             <div>
                                 <div className="text-xs font-bold">3. Compensation</div>
-                                <div className="text-[11px] text-slate-400">Mode & Base Rates</div>
+                                <div className="text-[0.6875rem] text-slate-500 dark:text-slate-400">Mode & Base Rates</div>
                             </div>
                         </div>
                         {getSectionErrorsCount('compensation') > 0 && (
-                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[0.625rem] font-bold">
                                 {getSectionErrorsCount('compensation')} err
                             </span>
                         )}
@@ -294,11 +294,11 @@ export default function Create({
                             <Landmark className="w-5 h-5 text-amber-400" />
                             <div>
                                 <div className="text-xs font-bold">4. Bank & EPF</div>
-                                <div className="text-[11px] text-slate-400">Remittance</div>
+                                <div className="text-[0.6875rem] text-slate-500 dark:text-slate-400">Remittance</div>
                             </div>
                         </div>
                         {getSectionErrorsCount('banking') > 0 && (
-                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[0.625rem] font-bold">
                                 {getSectionErrorsCount('banking')} err
                             </span>
                         )}
@@ -317,29 +317,29 @@ export default function Create({
                             <Lock className="w-5 h-5 text-teal-400" />
                             <div>
                                 <div className="text-xs font-bold">5. Login & Access</div>
-                                <div className="text-[11px] text-slate-400">Portal Credentials</div>
+                                <div className="text-[0.6875rem] text-slate-500 dark:text-slate-400">Portal Credentials</div>
                             </div>
                         </div>
                         {getSectionErrorsCount('login') > 0 && (
-                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[10px] font-bold">
+                            <span className="px-2 py-0.5 rounded-full bg-rose-500/20 text-rose-400 border border-rose-500/30 text-[0.625rem] font-bold">
                                 {getSectionErrorsCount('login')} err
                             </span>
                         )}
                     </button>
                 </div>
 
-                <form onSubmit={handleSubmit} className="p-8 rounded-3xl bg-slate-900/60 border border-slate-800/80 shadow-2xl">
+                <form onSubmit={handleSubmit} className="p-8 rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 shadow-2xl">
                     {/* Section 1: Personal Details */}
                     {activeSection === 'personal' && (
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-2 pb-4 border-b border-slate-800 text-sm font-bold text-white">
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white">
                                 <User className="w-4 h-4 text-indigo-400" />
                                 Personal Identity & Contacts
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Full Name *
                                     </label>
                                     <input
@@ -358,9 +358,9 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
                                         <span>National Identity Card (NIC) *</span>
-                                        <span className="text-[10px] text-emerald-400 flex items-center gap-1">
+                                        <span className="text-[0.625rem] text-emerald-400 flex items-center gap-1">
                                             <Lock className="w-3 h-3" /> Encrypted
                                         </span>
                                     </label>
@@ -380,7 +380,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Email Address
                                     </label>
                                     <input
@@ -399,7 +399,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Phone Number (Mobile)
                                     </label>
                                     <input
@@ -418,7 +418,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Landline
                                     </label>
                                     <input
@@ -437,7 +437,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Date of Birth
                                     </label>
                                     <input
@@ -455,7 +455,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Gender
                                     </label>
                                     <select
@@ -477,7 +477,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Marital Status
                                     </label>
                                     <select
@@ -500,7 +500,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         City
                                     </label>
                                     <input
@@ -519,7 +519,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Date of Joining
                                     </label>
                                     <input
@@ -537,7 +537,7 @@ export default function Create({
                                 </div>
 
                                 <div className="md:col-span-2">
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Permanent Address
                                     </label>
                                     <input
@@ -556,7 +556,7 @@ export default function Create({
                                 </div>
 
                                 <div className="md:col-span-2">
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Temporary / Current Address
                                     </label>
                                     <input
@@ -575,7 +575,7 @@ export default function Create({
                                 </div>
                             </div>
 
-                            <div className="pt-6 border-t border-slate-800 flex justify-end">
+                            <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex justify-end">
                                 <button
                                     type="button"
                                     onClick={() => setActiveSection('job')}
@@ -589,15 +589,15 @@ export default function Create({
 
                     {/* Section 2: Job Assignment */}
                     {activeSection === 'job' && (
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-2 pb-4 border-b border-slate-800 text-sm font-bold text-white">
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white">
                                 <Briefcase className="w-4 h-4 text-sky-400" />
                                 Organizational Placement & Attendance Device
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Employee Number (ID) *
                                     </label>
                                     <input
@@ -615,7 +615,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Employment Classification *
                                     </label>
                                     <select
@@ -638,7 +638,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Assigned Department *
                                     </label>
                                     <select
@@ -662,7 +662,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Designation / Job Title
                                     </label>
                                     <select
@@ -686,7 +686,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Physical Branch
                                     </label>
                                     <select
@@ -710,7 +710,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Corporate Job Grade
                                     </label>
                                     <select
@@ -734,7 +734,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Statutory Labor Category *
                                     </label>
                                     <select
@@ -780,7 +780,7 @@ export default function Create({
                                 )}
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Attendance Tracking Mode *
                                     </label>
                                     <select
@@ -801,7 +801,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Biometric Device User ID
                                     </label>
                                     <input
@@ -817,18 +817,18 @@ export default function Create({
                                             {form.errors.biometric_device_id}
                                         </p>
                                     ) : (
-                                        <p className="text-[11px] text-slate-500 mt-1">
+                                        <p className="text-[0.6875rem] text-slate-500 mt-1">
                                             Mapped against biometric device terminal punches for 4-window sliding contracts.
                                         </p>
                                     )}
                                 </div>
                             </div>
 
-                            <div className="pt-6 border-t border-slate-800 flex justify-between">
+                            <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex justify-between">
                                 <button
                                     type="button"
                                     onClick={() => setActiveSection('personal')}
-                                    className="px-4 py-2 rounded-xl border border-slate-800 text-slate-400 hover:text-white text-xs font-semibold transition"
+                                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition"
                                 >
                                     ← Back
                                 </button>
@@ -845,15 +845,15 @@ export default function Create({
 
                     {/* Section 3: Compensation */}
                     {activeSection === 'compensation' && (
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-2 pb-4 border-b border-slate-800 text-sm font-bold text-white">
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white">
                                 <CreditCard className="w-4 h-4 text-emerald-400" />
                                 Payment Mode & Baseline Wage Rates
                             </div>
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Payment Mode *
                                     </label>
                                     <select
@@ -876,7 +876,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Effective Date
                                     </label>
                                     <input
@@ -895,7 +895,7 @@ export default function Create({
 
                                 {form.data.payment_mode === 'monthly' && (
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                             Basic Monthly Salary (LKR) *
                                         </label>
                                         <input
@@ -916,7 +916,7 @@ export default function Create({
 
                                 {form.data.payment_mode === 'daily' && (
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                             Daily Wage Rate (LKR) *
                                         </label>
                                         <input
@@ -937,7 +937,7 @@ export default function Create({
 
                                 {form.data.payment_mode === 'hourly' && (
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                             Hourly Rate (LKR) *
                                         </label>
                                         <input
@@ -957,11 +957,11 @@ export default function Create({
                                 )}
                             </div>
 
-                            <div className="pt-6 border-t border-slate-800 flex justify-between">
+                            <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex justify-between">
                                 <button
                                     type="button"
                                     onClick={() => setActiveSection('job')}
-                                    className="px-4 py-2 rounded-xl border border-slate-800 text-slate-400 hover:text-white text-xs font-semibold transition"
+                                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition"
                                 >
                                     ← Back
                                 </button>
@@ -978,28 +978,28 @@ export default function Create({
 
                     {/* Section 4: Bank & EPF */}
                     {activeSection === 'banking' && (
-                        <div className="space-y-6">
-                            <div className="flex items-center gap-2 pb-4 border-b border-slate-800 text-sm font-bold text-white">
+                        <div className="space-y-4">
+                            <div className="flex items-center gap-2 pb-4 border-b border-slate-200 dark:border-slate-800 text-sm font-bold text-slate-900 dark:text-white">
                                 <Landmark className="w-4 h-4 text-amber-400" />
                                 Bank Remittance & Statutory EPF Details
                             </div>
 
                             {/* EPF Toggle Card */}
-                            <div className="p-5 rounded-2xl bg-slate-950/60 border border-slate-800 flex items-center justify-between">
+                            <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
                                 <div>
-                                    <h4 className="text-xs font-bold text-white uppercase tracking-wider">
+                                    <h4 className="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wider">
                                         EPF & ETF Membership
                                     </h4>
-                                    <p className="text-xs text-slate-400 mt-0.5">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                         Include in statutory 8% employee and 12% employer EPF deductions.
                                     </p>
                                 </div>
-                                <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-300">
+                                <label className="flex items-center gap-2 cursor-pointer text-xs font-semibold text-slate-700 dark:text-slate-300">
                                     <input
                                         type="checkbox"
                                         checked={form.data.is_epf_member}
                                         onChange={(e) => form.setData('is_epf_member', e.target.checked)}
-                                        className="w-4 h-4 rounded border-slate-700 text-indigo-600 focus:ring-0 bg-slate-950"
+                                        className="w-4 h-4 rounded border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-0 bg-slate-50 dark:bg-slate-950"
                                     />
                                     Enable EPF Member
                                 </label>
@@ -1007,7 +1007,7 @@ export default function Create({
 
                             {form.data.is_epf_member && (
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         EPF Member Number
                                     </label>
                                     <input
@@ -1026,9 +1026,9 @@ export default function Create({
                                 </div>
                             )}
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-4 border-t border-slate-800/80">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-slate-200 dark:border-slate-800/80">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Bank Name
                                     </label>
                                     <input
@@ -1047,7 +1047,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Branch Name
                                     </label>
                                     <input
@@ -1066,9 +1066,9 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2 flex items-center justify-between">
                                         <span>Account Number</span>
-                                        <span className="text-[10px] text-emerald-400 flex items-center gap-1">
+                                        <span className="text-[0.625rem] text-emerald-400 flex items-center gap-1">
                                             <Lock className="w-3 h-3" /> Encrypted
                                         </span>
                                     </label>
@@ -1088,7 +1088,7 @@ export default function Create({
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider mb-2">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">
                                         Account Holder Name
                                     </label>
                                     <input
@@ -1107,11 +1107,11 @@ export default function Create({
                                 </div>
                             </div>
 
-                            <div className="pt-6 border-t border-slate-800 flex justify-between">
+                            <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex justify-between">
                                 <button
                                     type="button"
                                     onClick={() => setActiveSection('compensation')}
-                                    className="px-4 py-2 rounded-xl border border-slate-800 text-slate-400 hover:text-white text-xs font-semibold transition"
+                                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition"
                                 >
                                     ← Back to Compensation
                                 </button>
@@ -1129,48 +1129,48 @@ export default function Create({
 
                     {/* Section 5: Login & Portal Access */}
                     {activeSection === 'login' && (
-                        <div className="space-y-6 animate-in fade-in duration-200">
-                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-800">
-                                <div className="flex items-center gap-2 text-sm font-bold text-white">
+                        <div className="space-y-4 animate-in fade-in duration-200">
+                            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+                                <div className="flex items-center gap-2 text-sm font-bold text-slate-900 dark:text-white">
                                     <Lock className="w-4 h-4 text-teal-400" />
                                     <span>Self-Service Portal Login & Credential Provisioning</span>
                                 </div>
-                                <label className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-950 border border-slate-800 cursor-pointer hover:border-slate-700 transition">
+                                <label className="inline-flex items-center gap-2.5 px-3 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 cursor-pointer hover:border-slate-300 dark:border-slate-700 transition">
                                     <input
                                         type="checkbox"
                                         checked={form.data.create_portal_account}
                                         onChange={(e) => form.setData('create_portal_account', e.target.checked)}
-                                        className="w-4 h-4 rounded text-teal-500 bg-slate-900 border-slate-700 focus:ring-teal-500"
+                                        className="w-4 h-4 rounded text-teal-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-teal-500"
                                     />
-                                    <span className="text-xs font-semibold text-slate-200">
+                                    <span className="text-xs font-semibold text-slate-800 dark:text-slate-200">
                                         Enable Self-Service Portal Access
                                     </span>
                                 </label>
                             </div>
 
                             {form.data.create_portal_account ? (
-                                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2">
+                                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
                                     {/* Username Card */}
-                                    <div className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-3">
+                                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3">
                                         <div className="flex items-center justify-between">
-                                            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                                                 Assigned Login Username
                                             </label>
-                                            <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                                            <span className="text-[0.625rem] font-mono px-2 py-0.5 rounded bg-teal-500/10 text-teal-400 border border-teal-500/20">
                                                 Auto-generated
                                             </span>
                                         </div>
-                                        <div className="p-3 rounded-xl bg-slate-900 border border-slate-800 font-mono text-base font-bold text-teal-400 flex items-center justify-between">
+                                        <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 font-mono text-base font-bold text-teal-400 flex items-center justify-between">
                                             <span>
                                                 {form.data.email ? form.data.email : `EMP${form.data.emp_no || nextEmpNo}`}
                                             </span>
-                                            <span className="text-[10px] font-normal text-slate-500 uppercase">
+                                            <span className="text-[0.625rem] font-normal text-slate-500 uppercase">
                                                 {form.data.email ? 'Email ID' : 'Employee ID'}
                                             </span>
                                         </div>
-                                        <p className="text-xs text-slate-400 leading-relaxed">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
                                             {form.data.email ? (
-                                                <>Employee can log in using either their registered email or <strong className="text-slate-300">EMP{form.data.emp_no || nextEmpNo}</strong>.</>
+                                                <>Employee can log in using either their registered email or <strong className="text-slate-700 dark:text-slate-300">EMP{form.data.emp_no || nextEmpNo}</strong>.</>
                                             ) : (
                                                 <>Deskless employee without email. Standard login username is <strong className="text-teal-300">EMP{form.data.emp_no || nextEmpNo}</strong>.</>
                                             )}
@@ -1178,12 +1178,12 @@ export default function Create({
                                     </div>
 
                                     {/* Password Card */}
-                                    <div className="p-5 rounded-2xl bg-slate-950/70 border border-slate-800 space-y-3">
+                                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3">
                                         <div className="flex items-center justify-between">
-                                            <label className="block text-xs font-semibold text-slate-300 uppercase tracking-wider">
+                                            <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 uppercase tracking-wider">
                                                 Initial Password
                                             </label>
-                                            <span className="text-[10px] text-amber-400 font-medium bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
+                                            <span className="text-[0.625rem] text-amber-400 font-medium bg-amber-500/10 px-2 py-0.5 rounded border border-amber-500/20">
                                                 Mandatory Reset on 1st Login
                                             </span>
                                         </div>
@@ -1193,32 +1193,32 @@ export default function Create({
                                                 value={form.data.portal_password}
                                                 onChange={(e) => form.setData('portal_password', e.target.value)}
                                                 placeholder="Default: 123456"
-                                                className="w-full pl-3 pr-10 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-sm font-mono text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition"
+                                                className="w-full pl-3 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm font-mono text-slate-900 dark:text-white focus:border-teal-500 focus:ring-1 focus:ring-teal-500 transition"
                                             />
                                             <button
                                                 type="button"
                                                 onClick={() => setShowPortalPassword(!showPortalPassword)}
-                                                className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-white"
+                                                className="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                                             >
                                                 {showPortalPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                                             </button>
                                         </div>
-                                        <p className="text-xs text-slate-400 leading-relaxed">
-                                            Defaulted to <strong className="text-slate-200">123456</strong> for simple onboarding. HR can view and communicate this verbally or via memo. Employee will set their private password upon first sign-in.
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                                            Defaulted to <strong className="text-slate-800 dark:text-slate-200">123456</strong> for simple onboarding. HR can view and communicate this verbally or via memo. Employee will set their private password upon first sign-in.
                                         </p>
                                     </div>
                                 </div>
                             ) : (
-                                <div className="p-6 rounded-2xl bg-slate-950/40 border border-slate-800 text-center text-xs text-slate-500">
+                                <div className="p-6 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800 text-center text-xs text-slate-500">
                                     Portal access is disabled for this employee. No user credentials will be generated.
                                 </div>
                             )}
 
-                            <div className="pt-6 border-t border-slate-800 flex justify-between">
+                            <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex justify-between">
                                 <button
                                     type="button"
                                     onClick={() => setActiveSection('banking')}
-                                    className="px-4 py-2 rounded-xl border border-slate-800 text-slate-400 hover:text-white text-xs font-semibold transition"
+                                    className="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition"
                                 >
                                     ← Back to Bank & EPF
                                 </button>

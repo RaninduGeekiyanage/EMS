@@ -187,14 +187,14 @@ export default function MyLeaves({
     const getStageBadge = (stage: string, status: string) => {
         if (status === 'rejected') {
             return (
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-red-500/10 text-red-400 border border-red-500/20">
+                <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-red-500/10 text-red-400 border border-red-500/20">
                     Rejected
                 </span>
             );
         }
         if (status === 'approved') {
             return (
-                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
+                <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                     <CheckCircle2 className="w-3 h-3" />
                     Approved
                 </span>
@@ -202,20 +202,20 @@ export default function MyLeaves({
         }
         if (stage === 'pending_hod') {
             return (
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20">
                     Awaiting HOD Review
                 </span>
             );
         }
         if (stage === 'pending_hr') {
             return (
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-blue-500/10 text-blue-400 border border-blue-500/20">
                     Awaiting HR Sign-off
                 </span>
             );
         }
         return (
-            <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-800 text-slate-400">
+            <span className="px-2.5 py-1 rounded-full text-[0.625rem] font-bold bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400">
                 {stage || status}
             </span>
         );
@@ -225,12 +225,12 @@ export default function MyLeaves({
         <AuthenticatedLayout title="My Leaves">
             <Head title="My Leaves — ESS Portal" />
 
-            <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+            <div className="space-y-2.5 fhd:space-y-4 w-full">
                 {/* Notice if no employee record linked */}
                 {!employee && (
-                    <div className="bg-amber-950/30 border border-amber-500/40 rounded-2xl p-4 flex items-center gap-3 text-amber-300 shadow-xl">
-                        <ShieldAlert className="w-5 h-5 flex-shrink-0 text-amber-400" />
-                        <div className="text-xs">
+                    <div className="bg-amber-950/30 border border-amber-500/40 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 flex items-center gap-2.5 fhd:gap-3 text-amber-300 shadow-sm fhd:shadow-xl">
+                        <ShieldAlert className="w-4 h-4 fhd:w-5 fhd:h-5 flex-shrink-0 text-amber-400" />
+                        <div className="text-xs flex flex-wrap items-baseline gap-x-2">
                             <p className="font-bold">No Employee Master Record Linked</p>
                             <p className="text-amber-400/80">
                                 Please contact HR to link your staff record so your leave entitlements can be loaded.
@@ -240,24 +240,24 @@ export default function MyLeaves({
                 )}
 
                 {/* Header Profile & Apply Button */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-slate-900/90 border border-slate-800 rounded-3xl p-6 shadow-xl">
-                    <div className="flex items-center gap-4">
-                        <div className="w-14 h-14 rounded-2xl bg-gradient-to-br from-teal-500 via-teal-600 to-emerald-800 text-white font-black text-xl flex items-center justify-center shadow-lg shadow-teal-600/30">
-                            <Palmtree className="w-7 h-7" />
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3.5 py-2.5 fhd:p-6 shadow-sm fhd:shadow-xl">
+                    <div className="flex items-center gap-3 fhd:gap-4">
+                        <div className="w-9 h-9 fhd:w-14 fhd:h-14 rounded-xl fhd:rounded-2xl bg-gradient-to-br from-teal-500 via-teal-600 to-emerald-800 text-white font-black text-sm fhd:text-xl flex items-center justify-center shadow-md fhd:shadow-lg shadow-teal-600/30 shrink-0">
+                            <Palmtree className="w-4 h-4 fhd:w-7 fhd:h-7" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                                <span className="px-2 py-0.5 fhd:px-2.5 rounded-full text-[0.625rem] font-bold uppercase tracking-wider bg-teal-500/10 text-teal-400 border border-teal-500/20">
                                     Time-Off & Absence
                                 </span>
-                                <span className="text-xs font-mono font-bold text-slate-400">
+                                <span className="text-xs font-mono font-bold text-slate-500 dark:text-slate-400">
                                     Year: {selectedYear}
                                 </span>
                             </div>
-                            <h1 className="text-2xl font-black text-white tracking-tight mt-0.5">
+                            <h1 className="text-base sm:text-lg fhd:text-2xl font-black text-slate-900 dark:text-white tracking-tight mt-0.5 leading-tight">
                                 My Leave & Time-Off Portal
                             </h1>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 mt-0.5 leading-tight">
                                 {employee?.full_name ?? 'Employee'} • {employee?.department_name ?? 'Team Member'}
                             </p>
                         </div>
@@ -266,31 +266,34 @@ export default function MyLeaves({
                     <button
                         type="button"
                         onClick={() => setApplyModalOpen(true)}
-                        className="inline-flex items-center gap-2 px-5 py-3 rounded-2xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-500 shadow-lg shadow-teal-600/30 transition self-start md:self-auto"
+                        className="inline-flex items-center gap-1.5 fhd:gap-2 px-3 py-1.5 fhd:px-5 fhd:py-3 rounded-xl fhd:rounded-2xl text-xs font-bold text-white bg-teal-600 hover:bg-teal-500 shadow-md fhd:shadow-lg shadow-teal-600/30 transition self-start md:self-auto"
                     >
-                        <Plus className="w-4 h-4" />
+                        <Plus className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                         Apply for Leave / Short Leave
                     </button>
                 </div>
 
                 {/* Statutory Entitlements Cards Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
+                <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5 fhd:gap-3.5">
                     {/* Annual / Casual / Medical cards */}
                     {entitlements.map((ent) => (
-                        <div key={ent.id} className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
-                            <div className="flex items-center justify-between">
-                                <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 truncate">
+                        <div key={ent.id} className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 shadow-sm fhd:shadow-lg">
+                            <div className="flex items-center justify-between gap-2">
+                                <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">
                                     {ent.type_name}
                                 </span>
-                                <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 font-bold">
+                                <span className="text-base font-black text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">
+                                    {ent.remaining_days}<span className="text-[0.6875rem] font-normal text-slate-500 ml-0.5">d</span>
+                                </span>
+                                <span className="hidden fhd:inline text-[0.625rem] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-bold">
                                     {ent.type_code}
                                 </span>
                             </div>
-                            <p className="text-2xl font-black text-white mt-2">
+                            <p className="hidden fhd:block text-2xl font-black text-slate-900 dark:text-white mt-2">
                                 {ent.remaining_days}
                                 <span className="text-xs font-normal text-slate-500 ml-1">left</span>
                             </p>
-                            <div className="flex items-center justify-between text-[10px] text-slate-400 mt-1">
+                            <div className="flex items-center justify-between text-[0.625rem] text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1">
                                 <span>Used: {ent.used_days}d</span>
                                 <span>Allocated: {ent.allocated_days}d</span>
                             </div>
@@ -298,34 +301,37 @@ export default function MyLeaves({
                     ))}
 
                     {/* Short Leaves Month Card */}
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
-                        <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">Short Leaves</span>
-                            <Clock className="w-4 h-4 text-cyan-400" />
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-3 py-2 fhd:p-4 shadow-sm fhd:shadow-lg">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 truncate">Short Leaves</span>
+                            <span className="text-base font-black text-cyan-300 font-mono fhd:hidden shrink-0">
+                                {remainingShortLeaves}<span className="text-[0.6875rem] font-normal text-slate-500">/2</span>
+                            </span>
+                            <Clock className="w-4 h-4 text-cyan-400 hidden fhd:block" />
                         </div>
-                        <p className="text-2xl font-black text-cyan-300 mt-2">
+                        <p className="hidden fhd:block text-2xl font-black text-cyan-300 mt-2">
                             {remainingShortLeaves}
                             <span className="text-xs font-normal text-slate-500 ml-1">/ 2 left</span>
                         </p>
-                        <p className="text-[10px] text-slate-400 mt-1">Max 2h • This month quota</p>
+                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 truncate">Max 2h • This month quota</p>
                     </div>
 
                     {/* Compensatory Off Card */}
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-lg">
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-lg">
                         <div className="flex items-center justify-between">
-                            <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400">C-Off Pool</span>
+                            <span className="text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">C-Off Pool</span>
                             <Sparkles className="w-4 h-4 text-amber-400" />
                         </div>
                         <p className="text-2xl font-black text-amber-300 mt-2">
                             {availableCompensatoryDays}
                             <span className="text-xs font-normal text-slate-500 ml-1">days</span>
                         </p>
-                        <p className="text-[10px] text-slate-400 mt-1">Unexpired earned off</p>
+                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-1">Unexpired earned off</p>
                     </div>
                 </div>
 
                 {/* Filter Bar */}
-                <div className="flex items-center justify-between gap-4 border-b border-slate-800 pb-3">
+                <div className="flex items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-3">
                     <div className="flex items-center gap-2">
                         {(['all', 'pending', 'approved', 'rejected'] as const).map((st) => (
                             <button
@@ -335,7 +341,7 @@ export default function MyLeaves({
                                 className={`px-3 py-1.5 rounded-xl text-xs font-bold transition capitalize ${
                                     statusFilter === st
                                         ? 'bg-teal-600 text-white shadow-md shadow-teal-600/30'
-                                        : 'text-slate-400 hover:text-white bg-slate-900/60 hover:bg-slate-800/80 border border-slate-800'
+                                        : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-white dark:bg-slate-900/60 hover:bg-slate-100 dark:hover:bg-slate-800/80 border border-slate-200 dark:border-slate-800'
                                 }`}
                             >
                                 {st}
@@ -349,10 +355,10 @@ export default function MyLeaves({
                 </div>
 
                 {/* Leave Requests Ledger */}
-                <div className="bg-slate-900/90 border border-slate-800 rounded-3xl overflow-hidden shadow-2xl">
-                    <div className="overflow-x-auto">
-                        <table className="w-full text-left text-xs text-slate-300">
-                            <thead className="bg-slate-950/70 text-[10px] font-bold uppercase tracking-wider text-slate-400 border-b border-slate-800">
+                <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl overflow-hidden shadow-2xl">
+                    <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
+                        <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
+                            <thead className="bg-slate-50 dark:bg-slate-950/70 text-[0.625rem] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800">
                                 <tr>
                                     <th className="py-3 px-4">Leave Type</th>
                                     <th className="py-3 px-4">Date / Duration</th>
@@ -364,15 +370,15 @@ export default function MyLeaves({
                                     <th className="py-3 px-4 text-right">Action</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-800/60">
+                            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                                 {filteredRequests.length > 0 ? (
                                     filteredRequests.map((req) => (
-                                        <tr key={req.id} className="hover:bg-slate-800/40 transition">
+                                        <tr key={req.id} className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition">
                                             <td className="py-3 px-4">
                                                 <div className="flex items-center gap-2">
-                                                    <span className="font-bold text-white">{req.leave_type_name}</span>
+                                                    <span className="font-bold text-slate-900 dark:text-white">{req.leave_type_name}</span>
                                                     {req.is_short_leave && (
-                                                        <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
+                                                        <span className="px-1.5 py-0.5 rounded text-[0.5625rem] font-bold bg-cyan-500/20 text-cyan-300 border border-cyan-500/30">
                                                             Short Leave
                                                         </span>
                                                     )}
@@ -395,14 +401,14 @@ export default function MyLeaves({
                                                         0.5 day ({req.half_day_type === 'first_half' ? 'Morning' : 'Afternoon'})
                                                     </span>
                                                 ) : (
-                                                    <span className="font-bold text-white font-mono">
+                                                    <span className="font-bold text-slate-900 dark:text-white font-mono">
                                                         {req.days_count} day(s)
                                                     </span>
                                                 )}
                                             </td>
                                             <td className="py-3 px-4">
                                                 {req.covering_employee_name ? (
-                                                    <span className="text-slate-300 flex items-center gap-1.5">
+                                                    <span className="text-slate-700 dark:text-slate-300 flex items-center gap-1.5">
                                                         <UserCheck className="w-3.5 h-3.5 text-indigo-400" />
                                                         {req.covering_employee_name}
                                                     </span>
@@ -410,13 +416,13 @@ export default function MyLeaves({
                                                     <span className="text-slate-600">—</span>
                                                 )}
                                             </td>
-                                            <td className="py-3 px-4 max-w-xs truncate text-slate-300">
+                                            <td className="py-3 px-4 max-w-xs truncate text-slate-700 dark:text-slate-300">
                                                 {req.reason}
                                             </td>
                                             <td className="py-3 px-4">
                                                 {getStageBadge(req.approval_stage, req.status)}
                                             </td>
-                                            <td className="py-3 px-4 max-w-xs truncate text-slate-400">
+                                            <td className="py-3 px-4 max-w-xs truncate text-slate-500 dark:text-slate-400">
                                                 {req.hod_remarks || req.rejection_reason || '—'}
                                             </td>
                                             <td className="py-3 px-4 text-right">
@@ -449,28 +455,28 @@ export default function MyLeaves({
                 {/* Apply for Leave Modal */}
                 {applyModalOpen && (
                     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-                        <div className="bg-slate-900 border border-slate-800 rounded-3xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
-                            <div className="flex items-center justify-between pb-3 border-b border-slate-800">
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+                            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                                 <div className="flex items-center gap-2.5">
                                     <div className="w-10 h-10 rounded-2xl bg-teal-600/10 text-teal-400 border border-teal-500/20 flex items-center justify-center font-bold">
                                         <Palmtree className="w-5 h-5" />
                                     </div>
                                     <div>
-                                        <h3 className="text-sm font-bold text-white">Apply for Leave / Time-Off</h3>
-                                        <p className="text-xs text-slate-400">Select standard leave or 2-hour short leave</p>
+                                        <h3 className="text-sm font-bold text-slate-900 dark:text-white">Apply for Leave / Time-Off</h3>
+                                        <p className="text-xs text-slate-500 dark:text-slate-400">Select standard leave or 2-hour short leave</p>
                                     </div>
                                 </div>
                                 <button
                                     type="button"
                                     onClick={() => setApplyModalOpen(false)}
-                                    className="p-1 rounded-lg text-slate-400 hover:text-white"
+                                    className="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                                 >
                                     <X className="w-4 h-4" />
                                 </button>
                             </div>
 
                             {/* Format Switcher */}
-                            <div className="grid grid-cols-2 gap-2 bg-slate-950 p-1 rounded-2xl border border-slate-800">
+                            <div className="grid grid-cols-2 gap-2 bg-slate-50 dark:bg-slate-950 p-1 rounded-2xl border border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setFormMode('standard')}
@@ -505,41 +511,41 @@ export default function MyLeaves({
                                         </div>
 
                                         <div className="space-y-1">
-                                            <label className="font-semibold text-slate-300">Date of Short Leave</label>
+                                            <label className="font-semibold text-slate-700 dark:text-slate-300">Date of Short Leave</label>
                                             <input
                                                 type="date"
                                                 value={formStartDate}
                                                 onChange={(e) => setFormStartDate(e.target.value)}
                                                 required
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-cyan-500"
+                                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-cyan-500"
                                             />
                                         </div>
 
                                         <div className="grid grid-cols-2 gap-3">
                                             <div className="space-y-1">
-                                                <label className="font-semibold text-slate-300">Departure (From)</label>
+                                                <label className="font-semibold text-slate-700 dark:text-slate-300">Departure (From)</label>
                                                 <input
                                                     type="time"
                                                     value={formShortFrom}
                                                     onChange={(e) => setFormShortFrom(e.target.value)}
                                                     required
-                                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-cyan-500"
+                                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-cyan-500"
                                                 />
                                             </div>
                                             <div className="space-y-1">
-                                                <label className="font-semibold text-slate-300">Return (To)</label>
+                                                <label className="font-semibold text-slate-700 dark:text-slate-300">Return (To)</label>
                                                 <input
                                                     type="time"
                                                     value={formShortTo}
                                                     onChange={(e) => setFormShortTo(e.target.value)}
                                                     required
-                                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-cyan-500"
+                                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-cyan-500"
                                                 />
                                             </div>
                                         </div>
 
-                                        <div className="flex items-center justify-between text-[11px] pt-1">
-                                            <span className="text-slate-400">Total Duration:</span>
+                                        <div className="flex items-center justify-between text-[0.6875rem] pt-1">
+                                            <span className="text-slate-500 dark:text-slate-400">Total Duration:</span>
                                             <span
                                                 className={`font-bold font-mono ${
                                                     shortLeaveMinutes > 120 || shortLeaveMinutes === 0
@@ -557,12 +563,12 @@ export default function MyLeaves({
                                 {formMode === 'standard' && (
                                     <div className="space-y-3">
                                         <div className="space-y-1">
-                                            <label className="font-semibold text-slate-300">Leave Type</label>
+                                            <label className="font-semibold text-slate-700 dark:text-slate-300">Leave Type</label>
                                             <select
                                                 value={formLeaveTypeId}
                                                 onChange={(e) => setFormLeaveTypeId(e.target.value)}
                                                 required
-                                                className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500"
+                                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                                             >
                                                 {leaveTypes.map((lt) => (
                                                     <option key={lt.id} value={lt.id}>
@@ -573,19 +579,19 @@ export default function MyLeaves({
                                         </div>
 
                                         <div className="flex items-center gap-3 py-1">
-                                            <label className="flex items-center gap-2 cursor-pointer text-slate-300">
+                                            <label className="flex items-center gap-2 cursor-pointer text-slate-700 dark:text-slate-300">
                                                 <input
                                                     type="checkbox"
                                                     checked={formIsHalfDay}
                                                     onChange={(e) => setFormIsHalfDay(e.target.checked)}
-                                                    className="rounded border-slate-700 text-teal-600 focus:ring-teal-500 bg-slate-950"
+                                                    className="rounded border-slate-300 dark:border-slate-700 text-teal-600 focus:ring-teal-500 bg-slate-50 dark:bg-slate-950"
                                                 />
                                                 <span className="font-semibold">Half-Day Application</span>
                                             </label>
 
                                             {formIsHalfDay && (
                                                 <div className="flex items-center gap-2">
-                                                    <label className="flex items-center gap-1 text-[11px] text-slate-400">
+                                                    <label className="flex items-center gap-1 text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                                         <input
                                                             type="radio"
                                                             name="half_day_type"
@@ -594,7 +600,7 @@ export default function MyLeaves({
                                                         />
                                                         Morning
                                                     </label>
-                                                    <label className="flex items-center gap-1 text-[11px] text-slate-400">
+                                                    <label className="flex items-center gap-1 text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                                         <input
                                                             type="radio"
                                                             name="half_day_type"
@@ -609,7 +615,7 @@ export default function MyLeaves({
 
                                         <div className="grid grid-cols-2 gap-3">
                                             <div className="space-y-1">
-                                                <label className="font-semibold text-slate-300">Start Date</label>
+                                                <label className="font-semibold text-slate-700 dark:text-slate-300">Start Date</label>
                                                 <input
                                                     type="date"
                                                     value={formStartDate}
@@ -620,18 +626,18 @@ export default function MyLeaves({
                                                         }
                                                     }}
                                                     required
-                                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-teal-500"
+                                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-teal-500"
                                                 />
                                             </div>
                                             <div className="space-y-1">
-                                                <label className="font-semibold text-slate-300">End Date</label>
+                                                <label className="font-semibold text-slate-700 dark:text-slate-300">End Date</label>
                                                 <input
                                                     type="date"
                                                     value={formIsHalfDay ? formStartDate : formEndDate}
                                                     disabled={formIsHalfDay}
                                                     onChange={(e) => setFormEndDate(e.target.value)}
                                                     required
-                                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white font-mono focus:outline-none focus:border-teal-500 disabled:opacity-50"
+                                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-teal-500 disabled:opacity-50"
                                                 />
                                             </div>
                                         </div>
@@ -640,11 +646,11 @@ export default function MyLeaves({
 
                                 {/* Covering Colleague */}
                                 <div className="space-y-1">
-                                    <label className="font-semibold text-slate-300">Designated Covering Colleague</label>
+                                    <label className="font-semibold text-slate-700 dark:text-slate-300">Designated Covering Colleague</label>
                                     <select
                                         value={formCoveringStaffId}
                                         onChange={(e) => setFormCoveringStaffId(e.target.value)}
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-teal-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-2 text-slate-900 dark:text-white focus:outline-none focus:border-teal-500"
                                     >
                                         <option value="">-- Optional / None --</option>
                                         {coveringStaff.map((cs) => (
@@ -657,14 +663,14 @@ export default function MyLeaves({
 
                                 {/* Reason */}
                                 <div className="space-y-1">
-                                    <label className="font-semibold text-slate-300">Reason / Notes</label>
+                                    <label className="font-semibold text-slate-700 dark:text-slate-300">Reason / Notes</label>
                                     <textarea
                                         value={formReason}
                                         onChange={(e) => setFormReason(e.target.value)}
                                         rows={3}
                                         required
                                         placeholder="Reason for leave or duty handover notes..."
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl p-3 text-white focus:outline-none focus:border-teal-500 placeholder-slate-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-teal-500 placeholder-slate-500"
                                     />
                                 </div>
 
@@ -672,7 +678,7 @@ export default function MyLeaves({
                                     <button
                                         type="button"
                                         onClick={() => setApplyModalOpen(false)}
-                                        className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-800"
+                                        className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800"
                                     >
                                         Cancel
                                     </button>

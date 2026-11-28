@@ -59,6 +59,7 @@ interface AnomalyItem {
     severity?: string;
     color?: string;
     note?: string;
+    detected_shift_code?: string | null;
 }
 
 interface AttendanceDailyRecord {
@@ -355,7 +356,7 @@ export default function Anomalies({
         <AuthenticatedLayout title="Attendance Exception Center & Overtime Approvals">
             <Head title="Attendance Exceptions & Overtime Approvals" />
 
-            <div className="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-6">
+            <div className=" w-full space-y-4">
 
                 {/* Banner / Lock Alert if Period is Frozen */}
                 {summary.is_month_locked && (
@@ -387,25 +388,25 @@ export default function Anomalies({
                 )}
 
                 {/* Header with Title and Global Actions */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4">
                     <div>
-                        <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
+                        <div className="flex items-center gap-2 text-[0.6875rem] fhd:text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">
                             <span>M04 Enterprise Suite</span>
                             <span>•</span>
                             <span>Exception Action Center</span>
                         </div>
-                        <h1 className="text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-3">
+                        <h1 className="text-base sm:text-lg fhd:text-2xl font-extrabold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 fhd:gap-3 leading-tight">
                             Attendance Anomalies & OT Approvals
                         </h1>
-                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
+                        <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 leading-tight">
                             Resolve missing punches, adjudicate unapproved half-days, grant overtime approvals, and lock period timesheets.
                         </p>
                     </div>
 
                     {/* Filter & Action Controls */}
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2 fhd:gap-3">
                         <div className="flex items-center bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3 py-1.5 shadow-sm">
-                            <Calendar className="w-4 h-4 text-slate-400 mr-2" />
+                            <Calendar className="w-4 h-4 text-slate-500 dark:text-slate-400 mr-2" />
                             <input
                                 type="month"
                                 value={month}
@@ -473,70 +474,73 @@ export default function Anomalies({
                 </div>
 
                 {/* KPI Metrics Summary Strip */}
-                <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-4 rounded-2xl shadow-sm relative overflow-hidden">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Punch Anomalies</span>
-                            <div className="w-8 h-8 rounded-lg bg-red-500/10 flex items-center justify-center text-red-500">
+                <div className="grid grid-cols-2 md:grid-cols-4 gap-2.5 fhd:gap-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl shadow-sm relative overflow-hidden">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Punch Anomalies</span>
+                            <span className="text-lg font-bold text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">{summary.total_anomalies}</span>
+                            <div className="hidden fhd:flex w-8 h-8 rounded-lg bg-red-500/10 items-center justify-center text-red-500">
                                 <AlertTriangle className="w-4 h-4" />
                             </div>
                         </div>
-                        <div className="mt-2 flex items-baseline gap-2">
-                            <span className="text-2xl font-bold text-slate-900 dark:text-white">
+                        <div className="mt-0.5 fhd:mt-2 flex items-baseline gap-2">
+                            <span className="hidden fhd:inline text-2xl font-bold text-slate-900 dark:text-white">
                                 {summary.total_anomalies}
                             </span>
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[0.6875rem] text-slate-500 truncate">
                                 ({summary.unapproved_half_days} half-day, {summary.missing_punches} missing)
                             </span>
                         </div>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-4 rounded-2xl shadow-sm relative overflow-hidden">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Pending OT Queue</span>
-                            <div className="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center text-amber-500">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl shadow-sm relative overflow-hidden">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Pending OT Queue</span>
+                            <span className="text-lg font-bold text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">{summary.pending_ot_count}</span>
+                            <div className="hidden fhd:flex w-8 h-8 rounded-lg bg-amber-500/10 items-center justify-center text-amber-500">
                                 <Clock className="w-4 h-4" />
                             </div>
                         </div>
-                        <div className="mt-2 flex items-baseline gap-2">
-                            <span className="text-2xl font-bold text-slate-900 dark:text-white">
+                        <div className="mt-0.5 fhd:mt-2 flex items-baseline gap-2">
+                            <span className="hidden fhd:inline text-2xl font-bold text-slate-900 dark:text-white">
                                 {summary.pending_ot_count}
                             </span>
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[0.6875rem] text-slate-500 truncate">
                                 ({summary.pending_ot_hours}h 1.5x / {summary.pending_double_ot_hours}h 2.0x)
                             </span>
                         </div>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-4 rounded-2xl shadow-sm relative overflow-hidden">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Pending Regularizations</span>
-                            <div className="w-8 h-8 rounded-lg bg-sky-500/10 flex items-center justify-center text-sky-500">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl shadow-sm relative overflow-hidden">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Pending Regularizations</span>
+                            <span className="text-lg font-bold text-slate-900 dark:text-white font-mono fhd:hidden shrink-0">{summary.pending_regularizations}</span>
+                            <div className="hidden fhd:flex w-8 h-8 rounded-lg bg-sky-500/10 items-center justify-center text-sky-500">
                                 <FileCheck className="w-4 h-4" />
                             </div>
                         </div>
-                        <div className="mt-2 flex items-baseline gap-2">
-                            <span className="text-2xl font-bold text-slate-900 dark:text-white">
+                        <div className="mt-0.5 fhd:mt-2 flex items-baseline gap-2">
+                            <span className="hidden fhd:inline text-2xl font-bold text-slate-900 dark:text-white">
                                 {summary.pending_regularizations}
                             </span>
-                            <span className="text-[11px] text-sky-600 dark:text-sky-400 font-semibold">
+                            <span className="text-[0.6875rem] text-sky-600 dark:text-sky-400 font-semibold truncate">
                                 Awaiting HOD / HR
                             </span>
                         </div>
                     </div>
 
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 p-4 rounded-2xl shadow-sm relative overflow-hidden">
-                        <div className="flex items-center justify-between">
-                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400">Timesheet Freeze Status</span>
-                            <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${summary.is_month_locked ? 'bg-amber-500/10 text-amber-500' : 'bg-emerald-500/10 text-emerald-500'}`}>
-                                {summary.is_month_locked ? <Lock className="w-4 h-4" /> : <Unlock className="w-4 h-4" />}
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 px-3 py-2 fhd:p-4 rounded-xl fhd:rounded-2xl shadow-sm relative overflow-hidden">
+                        <div className="flex items-center justify-between gap-2">
+                            <span className="text-xs font-medium text-slate-500 dark:text-slate-400 truncate">Timesheet Freeze Status</span>
+                            <div className={`w-6 h-6 fhd:w-8 fhd:h-8 rounded-lg flex items-center justify-center shrink-0 ${summary.is_month_locked ? 'bg-amber-500/10 text-amber-500' : 'bg-emerald-500/10 text-emerald-500'}`}>
+                                {summary.is_month_locked ? <Lock className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" /> : <Unlock className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />}
                             </div>
                         </div>
-                        <div className="mt-2">
-                            <span className={`text-sm font-bold uppercase tracking-wider ${summary.is_month_locked ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
+                        <div className="mt-0.5 fhd:mt-2 flex items-baseline justify-between gap-2 fhd:block">
+                            <span className={`text-xs fhd:text-sm font-bold uppercase tracking-wider truncate ${summary.is_month_locked ? 'text-amber-600 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
                                 {summary.is_month_locked ? 'Locked (Frozen)' : 'Open / Editable'}
                             </span>
-                            <p className="text-[10px] text-slate-400 mt-0.5">{monthLabel}</p>
+                            <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 fhd:mt-0.5 shrink-0">{monthLabel}</p>
                         </div>
                     </div>
                 </div>
@@ -620,7 +624,7 @@ export default function Anomalies({
                                 </p>
                             </div>
                         ) : (
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                                 <table className="w-full text-left text-xs">
                                     <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800">
                                         <tr>
@@ -655,7 +659,7 @@ export default function Anomalies({
                                                         <div className="font-semibold text-slate-900 dark:text-white">
                                                             {item.employee?.full_name ?? '—'}
                                                         </div>
-                                                        <div className="text-[10px] text-slate-400">
+                                                        <div className="text-[0.625rem] text-slate-500 dark:text-slate-400">
                                                             {item.employee?.emp_no}
                                                         </div>
                                                     </td>
@@ -676,23 +680,23 @@ export default function Anomalies({
                                                     <td className="py-3 px-4">
                                                         <div className="flex flex-wrap gap-1">
                                                             {isUnapprovedHalfDay && (
-                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">
+                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-red-100 dark:bg-red-950/60 text-red-700 dark:text-red-300 border border-red-200 dark:border-red-800">
                                                                     <AlertTriangle className="w-3 h-3" />
                                                                     Unapproved Half-Day (Unpaid)
                                                                 </span>
                                                             )}
                                                             {isMissing && (
-                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-amber-100 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
                                                                     Missing Punch
                                                                 </span>
                                                             )}
                                                             {isUnscheduledShift && (
-                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-semibold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
+                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.625rem] font-semibold bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">
                                                                     {unscheduledShiftAnomaly?.label ?? 'Unscheduled Shift'}
                                                                 </span>
                                                             )}
                                                             {item.late_minutes > 0 && (
-                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
+                                                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[0.625rem] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">
                                                                     Late: {item.late_minutes}m
                                                                 </span>
                                                             )}
@@ -733,7 +737,7 @@ export default function Anomalies({
                                                                         });
                                                                         setRegularizationModalOpen(true);
                                                                     }}
-                                                                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
+                                                                    className="px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition"
                                                                 >
                                                                     Regularize
                                                                 </button>
@@ -772,7 +776,7 @@ export default function Anomalies({
                                 No overtime hours recorded for this period.
                             </div>
                         ) : (
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                                 <table className="w-full text-left text-xs">
                                     <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800">
                                         <tr>
@@ -797,7 +801,7 @@ export default function Anomalies({
                                                     <div className="font-semibold text-slate-900 dark:text-white">
                                                         {item.employee?.full_name ?? '—'}
                                                     </div>
-                                                    <div className="text-[10px] text-slate-400">
+                                                    <div className="text-[0.625rem] text-slate-500 dark:text-slate-400">
                                                         {item.employee?.emp_no} • {item.employee?.department?.name}
                                                     </div>
                                                 </td>
@@ -819,14 +823,14 @@ export default function Anomalies({
                                                     {item.approved_double_ot_hours !== null ? `${Number(item.approved_double_ot_hours).toFixed(2)}h` : '—'}
                                                 </td>
                                                 <td className="py-3 px-4">
-                                                    <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider ${
+                                                    <span className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold uppercase tracking-wider ${
                                                         item.ot_approval_status === 'hr_confirmed'
-                                                            ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                            ? 'bg-emerald-100 text-emerald-700 dark:text-emerald-300'
                                                             : item.ot_approval_status === 'hod_approved'
-                                                            ? 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                                                            ? 'bg-sky-100 text-sky-700 dark:text-sky-300'
                                                             : item.ot_approval_status === 'rejected'
-                                                            ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                                                            : 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
+                                                            ? 'bg-red-100 text-red-700 dark:text-red-300'
+                                                            : 'bg-amber-100 text-amber-700 dark:text-amber-300'
                                                     }`}>
                                                         {item.ot_approval_status}
                                                     </span>
@@ -834,7 +838,7 @@ export default function Anomalies({
                                                 <td className="py-3 px-4 text-right">
                                                     <button
                                                         onClick={() => handleOpenOtModal(item)}
-                                                        className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/40 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-semibold text-xs transition"
+                                                        className="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 font-semibold text-xs transition"
                                                     >
                                                         Review / Approve
                                                     </button>
@@ -877,7 +881,7 @@ export default function Anomalies({
                                 No regularization requests recorded for this period.
                             </div>
                         ) : (
-                            <div className="overflow-x-auto">
+                            <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                                 <table className="w-full text-left text-xs">
                                     <thead className="bg-slate-50 dark:bg-slate-800/60 text-slate-600 dark:text-slate-400 font-semibold border-b border-slate-200 dark:border-slate-800">
                                         <tr>
@@ -900,16 +904,16 @@ export default function Anomalies({
                                                     <div className="font-semibold text-slate-900 dark:text-white">
                                                         {r.employee?.full_name ?? '—'}
                                                     </div>
-                                                    <div className="text-[10px] text-slate-400">
+                                                    <div className="text-[0.625rem] text-slate-500 dark:text-slate-400">
                                                         {r.employee?.emp_no} • {r.employee?.department?.name}
                                                     </div>
                                                 </td>
                                                 <td className="py-3 px-4">
-                                                    <span className="uppercase text-[10px] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
+                                                    <span className="uppercase text-[0.625rem] font-semibold text-slate-600 dark:text-slate-300 bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded-full">
                                                         {r.request_type.replace('_', ' ')}
                                                     </span>
                                                 </td>
-                                                <td className="py-3 px-4 font-mono text-[11px]">
+                                                <td className="py-3 px-4 font-mono text-[0.6875rem]">
                                                     {r.requested_check_in ? r.requested_check_in.substring(11, 16) : '—'}
                                                     {' → '}
                                                     {r.requested_check_out ? r.requested_check_out.substring(11, 16) : '—'}
@@ -919,19 +923,19 @@ export default function Anomalies({
                                                 </td>
                                                 <td className="py-3 px-4">
                                                     <div className="flex flex-col gap-0.5">
-                                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase tracking-wider w-fit ${
+                                                        <span className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold uppercase tracking-wider w-fit ${
                                                             r.status === 'approved'
-                                                                ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                                ? 'bg-emerald-100 text-emerald-700 dark:text-emerald-300'
                                                                 : r.status === 'pending_hr'
-                                                                ? 'bg-sky-100 text-sky-700 dark:bg-sky-950/60 dark:text-sky-300'
+                                                                ? 'bg-sky-100 text-sky-700 dark:text-sky-300'
                                                                 : r.status === 'pending_hod'
-                                                                ? 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300'
-                                                                : 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
+                                                                ? 'bg-amber-100 text-amber-700 dark:text-amber-300'
+                                                                : 'bg-red-100 text-red-700 dark:text-red-300'
                                                         }`}>
                                                             {r.status.replace('_', ' ')}
                                                         </span>
                                                         {r.is_bypassed_by_hr && (
-                                                            <span className="text-[9px] text-amber-600 dark:text-amber-400 font-bold">
+                                                            <span className="text-[0.5625rem] text-amber-600 dark:text-amber-400 font-bold">
                                                                 HR Bypassed
                                                             </span>
                                                         )}
@@ -969,7 +973,7 @@ export default function Anomalies({
 
                 {/* TAB 4: PERIOD FREEZE & LOCK */}
                 {tab === 'freeze' && (
-                    <div className="space-y-6">
+                    <div className="space-y-4">
                         <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-sm">
                             <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                 Monthly Attendance Timesheet Freeze & Sign-Off ({monthLabel})
@@ -982,10 +986,10 @@ export default function Anomalies({
                                 <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700/60 flex-1 min-w-[280px]">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-semibold text-slate-500">Company-Wide Lock</span>
-                                        <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold uppercase ${
+                                        <span className={`px-2 py-0.5 rounded-full text-[0.625rem] font-bold uppercase ${
                                             companyWideLock?.status === 'hr_locked'
-                                                ? 'bg-red-100 text-red-700 dark:bg-red-950/60 dark:text-red-300'
-                                                : 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
+                                                ? 'bg-red-100 text-red-700 dark:text-red-300'
+                                                : 'bg-emerald-100 text-emerald-700 dark:text-emerald-300'
                                         }`}>
                                             {companyWideLock?.status === 'hr_locked' ? 'Locked (Frozen)' : 'Open / Unlocked'}
                                         </span>
@@ -1046,17 +1050,17 @@ export default function Anomalies({
                                                 </div>
                                                 <div>
                                                     <p className="font-semibold text-slate-800 dark:text-slate-200">{d.name}</p>
-                                                    <p className="text-[10px] text-slate-400">
+                                                    <p className="text-[0.625rem] text-slate-500 dark:text-slate-400">
                                                         {lock?.hod_user ? `Signed off by ${lock.hod_user.name} on ${lock.hod_signed_off_at?.substring(0, 10)}` : 'Pending HOD review'}
                                                     </p>
                                                 </div>
                                             </div>
 
                                             <div className="flex items-center gap-3">
-                                                <span className={`px-2 py-0.5 rounded-full text-[10px] font-semibold uppercase ${
+                                                <span className={`px-2 py-0.5 rounded-full text-[0.625rem] font-semibold uppercase ${
                                                     isSignedOff
-                                                        ? 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300'
-                                                        : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400'
+                                                        ? 'bg-emerald-100 text-emerald-700 dark:text-emerald-300'
+                                                        : 'bg-slate-100 text-slate-600 dark:text-slate-400'
                                                 }`}>
                                                     {isSignedOff ? 'Signed Off' : 'Pending'}
                                                 </span>
@@ -1068,7 +1072,7 @@ export default function Anomalies({
                                                             setFreezeDeptId(d.id);
                                                             setFreezeModalOpen(true);
                                                         }}
-                                                        className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[11px] font-medium"
+                                                        className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[0.6875rem] font-medium"
                                                     >
                                                         Sign Off
                                                     </button>
@@ -1087,7 +1091,7 @@ export default function Anomalies({
             {/* --- MODAL 1: RESOLVE HALF-DAY ANOMALY --- */}
             {halfDayModalOpen && selectedDailyForResolution && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                             <div>
                                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -1097,7 +1101,7 @@ export default function Anomalies({
                                     {selectedDailyForResolution.employee?.full_name} • {selectedDailyForResolution.attendance_date}
                                 </p>
                             </div>
-                            <button onClick={() => setHalfDayModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setHalfDayModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-600">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -1126,7 +1130,7 @@ export default function Anomalies({
                                             <p className="font-semibold text-slate-800 dark:text-slate-200">
                                                 Mechanism C: Managerial Discretion (Paid Waiver)
                                             </p>
-                                            <p className="text-[11px] text-slate-500">
+                                            <p className="text-[0.6875rem] text-slate-500">
                                                 Grants paid status without altering biometric punch records. Requires auditable reason.
                                             </p>
                                         </div>
@@ -1149,7 +1153,7 @@ export default function Anomalies({
                                             <p className="font-semibold text-slate-800 dark:text-slate-200">
                                                 Mechanism B: Retroactive Leave Conversion
                                             </p>
-                                            <p className="text-[11px] text-slate-500">
+                                            <p className="text-[0.6875rem] text-slate-500">
                                                 Converts into 0.5 Day Leave, deducting 0.5 from entitlement balance.
                                             </p>
                                         </div>
@@ -1172,7 +1176,7 @@ export default function Anomalies({
                                             <p className="font-semibold text-slate-800 dark:text-slate-200">
                                                 Confirm as Unpaid / No-Pay Half Day
                                             </p>
-                                            <p className="text-[11px] text-slate-500">
+                                            <p className="text-[0.6875rem] text-slate-500">
                                                 Confirms this half-day as unauthorized for payroll salary deduction.
                                             </p>
                                         </div>
@@ -1234,7 +1238,7 @@ export default function Anomalies({
             {/* --- MODAL 2: GRANULAR OVERTIME APPROVAL --- */}
             {otModalOpen && selectedDailyForOt && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                             <div>
                                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -1244,7 +1248,7 @@ export default function Anomalies({
                                     {selectedDailyForOt.employee?.full_name} • {selectedDailyForOt.attendance_date}
                                 </p>
                             </div>
-                            <button onClick={() => setOtModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setOtModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-600">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -1252,14 +1256,14 @@ export default function Anomalies({
                         <form onSubmit={submitOtApproval} className="space-y-4 text-xs">
                             <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 flex justify-around text-center">
                                 <div>
-                                    <span className="text-[10px] text-slate-400 uppercase font-semibold">Raw 1.5x OT</span>
+                                    <span className="text-[0.625rem] text-slate-500 dark:text-slate-400 uppercase font-semibold">Raw 1.5x OT</span>
                                     <p className="text-base font-bold text-indigo-600 dark:text-indigo-400">
                                         {Number(selectedDailyForOt.ot_hours).toFixed(2)}h
                                     </p>
                                 </div>
                                 <div className="border-r border-slate-200 dark:border-slate-700" />
                                 <div>
-                                    <span className="text-[10px] text-slate-400 uppercase font-semibold">Raw 2.0x OT</span>
+                                    <span className="text-[0.625rem] text-slate-500 dark:text-slate-400 uppercase font-semibold">Raw 2.0x OT</span>
                                     <p className="text-base font-bold text-amber-600 dark:text-amber-400">
                                         {Number(selectedDailyForOt.double_ot_hours).toFixed(2)}h
                                     </p>
@@ -1351,7 +1355,7 @@ export default function Anomalies({
             {/* --- MODAL 3: NEW REGULARIZATION REQUEST --- */}
             {regularizationModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                             <div>
                                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -1361,7 +1365,7 @@ export default function Anomalies({
                                     Adjust biometric punch, excuse unapproved half day, or log outstation on-duty gate pass.
                                 </p>
                             </div>
-                            <button onClick={() => setRegularizationModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setRegularizationModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-600">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -1447,7 +1451,7 @@ export default function Anomalies({
                                     placeholder="State why the punch was missed or outstation duty details..."
                                     className="w-full bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 rounded-xl p-2.5 text-xs"
                                 />
-                                {regErrors.reason && <p className="text-red-500 text-[11px] mt-1">{regErrors.reason}</p>}
+                                {regErrors.reason && <p className="text-red-500 text-[0.6875rem] mt-1">{regErrors.reason}</p>}
                             </div>
 
                             <div className="flex items-center justify-end gap-3 pt-2">
@@ -1474,7 +1478,7 @@ export default function Anomalies({
             {/* --- MODAL 4: HOD / HR REVIEW & ACTION REGULARIZATION --- */}
             {actionRegModalOpen && selectedRegForAction && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                             <div>
                                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -1484,7 +1488,7 @@ export default function Anomalies({
                                     {selectedRegForAction.employee?.full_name} • {selectedRegForAction.attendance_date}
                                 </p>
                             </div>
-                            <button onClick={() => setActionRegModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setActionRegModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-600">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>
@@ -1492,13 +1496,13 @@ export default function Anomalies({
                         <form onSubmit={submitActionReg} className="space-y-4 text-xs">
                             <div className="p-3 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 space-y-1.5">
                                 <div className="flex justify-between">
-                                    <span className="text-slate-400">Request Type:</span>
+                                    <span className="text-slate-500 dark:text-slate-400">Request Type:</span>
                                     <span className="font-semibold uppercase text-slate-800 dark:text-slate-200">
                                         {selectedRegForAction.request_type.replace('_', ' ')}
                                     </span>
                                 </div>
                                 <div className="flex justify-between">
-                                    <span className="text-slate-400">Reason:</span>
+                                    <span className="text-slate-500 dark:text-slate-400">Reason:</span>
                                     <span className="font-semibold text-slate-800 dark:text-slate-200">
                                         {selectedRegForAction.reason}
                                     </span>
@@ -1538,7 +1542,7 @@ export default function Anomalies({
                             {actionRole === 'hr' && selectedRegForAction.status === 'pending_hod' && (
                                 <div className="p-3 bg-amber-500/10 border border-amber-500/30 rounded-xl text-amber-900 dark:text-amber-200 flex items-center gap-2">
                                     <ShieldAlert className="w-4 h-4 text-amber-500 flex-shrink-0" />
-                                    <span className="text-[11px] font-medium">
+                                    <span className="text-[0.6875rem] font-medium">
                                         HR Direct Bypass Active: Approving now will bypass the HOD stage and immediately synchronize the punch ledger.
                                     </span>
                                 </div>
@@ -1581,7 +1585,7 @@ export default function Anomalies({
             {/* --- MODAL 5: PERIOD FREEZE & LOCK --- */}
             {freezeModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
-                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-md md:max-w-lg w-full p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
                         <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
                             <div>
                                 <h3 className="font-bold text-base text-slate-900 dark:text-white">
@@ -1589,7 +1593,7 @@ export default function Anomalies({
                                 </h3>
                                 <p className="text-xs text-slate-500">{monthLabel}</p>
                             </div>
-                            <button onClick={() => setFreezeModalOpen(false)} className="text-slate-400 hover:text-slate-600">
+                            <button onClick={() => setFreezeModalOpen(false)} className="text-slate-500 dark:text-slate-400 hover:text-slate-600">
                                 <X className="w-5 h-5" />
                             </button>
                         </div>

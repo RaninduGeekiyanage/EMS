@@ -231,31 +231,31 @@ export default function Patterns({
         <AuthenticatedLayout>
             <Head title="Shift Groups & Rotation Templates" />
 
-            <div className="space-y-6">
+            <div className="space-y-2.5 fhd:space-y-4">
                 {/* 1. Header Banner & Actions */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-gradient-to-r from-slate-900 via-slate-900/90 to-indigo-950/40 p-6 rounded-2xl border border-slate-800 shadow-xl">
-                    <div className="space-y-1">
-                        <div className="flex items-center gap-3">
-                            <div className="p-2.5 rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30">
-                                <Sparkles className="w-6 h-6" />
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4 bg-gradient-to-r from-white via-slate-50 to-indigo-50/70 dark:from-slate-900 dark:via-slate-900/90 dark:to-indigo-950/40 px-4 py-2.5 fhd:p-6 rounded-xl fhd:rounded-2xl border border-slate-200 dark:border-slate-800 shadow-md fhd:shadow-xl">
+                    <div className="space-y-0.5 fhd:space-y-1">
+                        <div className="flex items-center gap-2.5 fhd:gap-3">
+                            <div className="p-1.5 fhd:p-2.5 rounded-lg fhd:rounded-xl bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 shrink-0">
+                                <Sparkles className="w-4 h-4 fhd:w-6 fhd:h-6" />
                             </div>
                             <div>
-                                <h1 className="text-xl font-bold text-white tracking-tight flex items-center gap-2">
+                                <h1 className="text-base sm:text-lg fhd:text-xl font-bold text-slate-900 dark:text-white tracking-tight flex items-center gap-2 leading-tight">
                                     Workforce Rotation &amp; Shift Patterns
                                 </h1>
-                                <p className="text-xs text-slate-400">
+                                <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 leading-tight">
                                     Define reusable weekly and cyclical shift patterns to automatically populate staff duty schedules.
                                 </p>
                             </div>
                         </div>
                     </div>
 
-                    <div className="flex flex-wrap items-center gap-3">
+                    <div className="flex flex-wrap items-center gap-2 fhd:gap-3">
                         <Link
                             href="/roster"
-                            className="px-3.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-700 text-xs font-semibold text-slate-200 transition flex items-center gap-2 shadow-sm"
+                            className="px-3 py-1.5 fhd:px-3.5 fhd:py-2 rounded-lg fhd:rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 border border-slate-300 dark:border-slate-700 text-xs font-semibold text-slate-800 dark:text-slate-200 transition flex items-center gap-1.5 fhd:gap-2 shadow-sm"
                         >
-                            <CalendarRange className="w-4 h-4 text-slate-400" />
+                            <CalendarRange className="w-3.5 h-3.5 fhd:w-4 fhd:h-4 text-slate-500 dark:text-slate-400" />
                             <span>Duty Roster Cockpit</span>
                         </Link>
 
@@ -263,9 +263,9 @@ export default function Patterns({
 
                         <button
                             onClick={openCreateBuilder}
-                            className="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition flex items-center gap-2 shadow-lg shadow-indigo-600/20"
+                            className="px-3 py-1.5 fhd:px-4 fhd:py-2 rounded-lg fhd:rounded-xl bg-indigo-600 hover:bg-indigo-500 text-xs font-semibold text-white transition flex items-center gap-1.5 fhd:gap-2 shadow-md fhd:shadow-lg shadow-indigo-600/20"
                         >
-                            <Plus className="w-4 h-4" />
+                            <Plus className="w-3.5 h-3.5 fhd:w-4 fhd:h-4" />
                             <span>Create Pattern</span>
                         </button>
                     </div>
@@ -274,50 +274,50 @@ export default function Patterns({
                 {/* 2. Operational Overview & Metrics Strip (Side-by-Side) */}
                 <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
                     {/* Left: Workforce Rotation Reference Guide */}
-                    <div className="lg:col-span-7 xl:col-span-8 bg-slate-900/90 border border-indigo-500/30 rounded-2xl p-4 shadow-xl relative overflow-hidden flex flex-col justify-between">
+                    <div className="lg:col-span-7 xl:col-span-8 bg-white dark:bg-slate-900/90 border border-indigo-500/30 rounded-2xl p-4 shadow-xl relative overflow-hidden flex flex-col justify-between">
                         <div className="absolute top-0 right-0 w-80 h-80 bg-indigo-600/10 rounded-full blur-3xl pointer-events-none" />
                         <div className="relative z-10 space-y-1">
                             <div className="flex flex-wrap items-center gap-2">
-                                <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                                <span className="px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold tracking-wider uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
                                     Rotation Patterns
                                 </span>
-                                <span className="text-xs text-slate-400 font-semibold">Sri Lankan &amp; Global Industry Standard</span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400 font-semibold">Sri Lankan &amp; Global Industry Standard</span>
                             </div>
-                            <h3 className="text-sm font-bold text-white mt-1">
+                            <h3 className="text-sm font-bold text-slate-900 dark:text-white mt-1">
                                 Workforce Rotation Formulas &amp; Recurring Shifts
                             </h3>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
                                 Standardize operational rotations across teams and departments with predictable cyclical shifts and guaranteed rest days.
                             </p>
                         </div>
 
-                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 pt-3 border-t border-slate-800/80 relative z-10">
-                            <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80">
+                        <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-3 pt-3 border-t border-slate-200 dark:border-slate-800/80 relative z-10">
+                            <div className="bg-slate-50 dark:bg-slate-950/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80">
                                 <div className="flex items-center justify-between mb-1">
                                     <span className="text-xs font-bold text-indigo-300">3 Shifts + 1 OFF</span>
-                                    <span className="text-[10px] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">4 Groups</span>
+                                    <span className="text-[0.625rem] font-mono text-emerald-400 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">4 Groups</span>
                                 </div>
-                                <p className="text-[10px] text-slate-400 leading-relaxed">
+                                <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 leading-relaxed">
                                     Groups A, B, C, D rotate Shift 1 &rarr; 2 &rarr; 3 &rarr; OFF. Guarantees 3 active shifts &amp; 1 resting daily.
                                 </p>
                             </div>
 
-                            <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80">
+                            <div className="bg-slate-50 dark:bg-slate-950/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80">
                                 <div className="flex items-center justify-between mb-1">
                                     <span className="text-xs font-bold text-indigo-300">2 Shifts + 1 OFF</span>
-                                    <span className="text-[10px] font-mono text-sky-400 bg-sky-500/10 px-1.5 py-0.5 rounded border border-sky-500/20">3 Groups</span>
+                                    <span className="text-[0.625rem] font-mono text-sky-400 bg-sky-500/10 px-1.5 py-0.5 rounded border border-sky-500/20">3 Groups</span>
                                 </div>
-                                <p className="text-[10px] text-slate-400 leading-relaxed">
+                                <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 leading-relaxed">
                                     Groups A, B, C rotate Shift 1 &rarr; Shift 2 &rarr; OFF. Guarantees 2 active shifts &amp; 1 resting staff daily.
                                 </p>
                             </div>
 
-                            <div className="bg-slate-950/60 p-2.5 rounded-xl border border-slate-800/80">
+                            <div className="bg-slate-50 dark:bg-slate-950/60 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800/80">
                                 <div className="flex items-center justify-between mb-1">
                                     <span className="text-xs font-bold text-indigo-300">General Day Shift</span>
-                                    <span className="text-[10px] font-mono text-purple-400 bg-purple-500/10 px-1.5 py-0.5 rounded border border-purple-500/20">1 Weekly</span>
+                                    <span className="text-[0.625rem] font-mono text-purple-400 bg-purple-500/10 px-1.5 py-0.5 rounded border border-purple-500/20">1 Weekly</span>
                                 </div>
-                                <p className="text-[10px] text-slate-400 leading-relaxed">
+                                <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 leading-relaxed">
                                     Fixed Mon–Fri office hours, Sat &amp; Sun OFF. No rotation required.
                                 </p>
                             </div>
@@ -326,52 +326,52 @@ export default function Patterns({
 
                     {/* Right: 4 Metrics Cards in compact 2x2 Grid */}
                     <div className="lg:col-span-5 xl:col-span-4 grid grid-cols-2 gap-3">
-                        <div className="bg-slate-900/80 border border-slate-800/80 p-3.5 rounded-2xl flex flex-col justify-between hover:border-slate-700 transition shadow-lg">
+                        <div className="bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl flex flex-col justify-between hover:border-slate-300 dark:border-slate-700 transition shadow-lg">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs text-slate-400 font-medium">Total Groups / Patterns</span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Total Groups / Patterns</span>
                                 <div className="p-2 rounded-xl bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                     <Sparkles className="w-4 h-4" />
                                 </div>
                             </div>
-                            <h4 className="text-2xl font-black text-white mt-2">{stats.total_patterns}</h4>
+                            <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-2">{stats.total_patterns}</h4>
                         </div>
 
-                        <div className="bg-slate-900/80 border border-slate-800/80 p-3.5 rounded-2xl flex flex-col justify-between hover:border-slate-700 transition shadow-lg">
+                        <div className="bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl flex flex-col justify-between hover:border-slate-300 dark:border-slate-700 transition shadow-lg">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs text-slate-400 font-medium">Weekly 7-Day</span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Weekly 7-Day</span>
                                 <div className="p-2 rounded-xl bg-sky-500/10 text-sky-400 border border-sky-500/20">
                                     <Calendar className="w-4 h-4" />
                                 </div>
                             </div>
-                            <h4 className="text-2xl font-black text-white mt-2">{stats.weekly_patterns}</h4>
+                            <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-2">{stats.weekly_patterns}</h4>
                         </div>
 
-                        <div className="bg-slate-900/80 border border-slate-800/80 p-3.5 rounded-2xl flex flex-col justify-between hover:border-slate-700 transition shadow-lg">
+                        <div className="bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl flex flex-col justify-between hover:border-slate-300 dark:border-slate-700 transition shadow-lg">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs text-slate-400 font-medium">Cyclical / Shift</span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Cyclical / Shift</span>
                                 <div className="p-2 rounded-xl bg-amber-500/10 text-amber-400 border border-amber-500/20">
                                     <RefreshCw className="w-4 h-4" />
                                 </div>
                             </div>
-                            <h4 className="text-2xl font-black text-white mt-2">{stats.cyclical_patterns}</h4>
+                            <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-2">{stats.cyclical_patterns}</h4>
                         </div>
 
-                        <div className="bg-slate-900/80 border border-slate-800/80 p-3.5 rounded-2xl flex flex-col justify-between hover:border-slate-700 transition shadow-lg">
+                        <div className="bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 p-3.5 rounded-2xl flex flex-col justify-between hover:border-slate-300 dark:border-slate-700 transition shadow-lg">
                             <div className="flex items-center justify-between">
-                                <span className="text-xs text-slate-400 font-medium">Active Personnel</span>
+                                <span className="text-xs text-slate-500 dark:text-slate-400 font-medium">Active Personnel</span>
                                 <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                     <Users className="w-4 h-4" />
                                 </div>
                             </div>
-                            <h4 className="text-2xl font-black text-white mt-2">{stats.total_active_employees}</h4>
+                            <h4 className="text-2xl font-black text-slate-900 dark:text-white mt-2">{stats.total_active_employees}</h4>
                         </div>
                     </div>
                 </div>
 
                 {/* 3. Search & Filters */}
-                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-slate-900/50 p-3 rounded-xl border border-slate-800">
+                <div className="flex flex-col sm:flex-row items-center justify-between gap-3 bg-white dark:bg-slate-900/50 p-3 rounded-xl border border-slate-200 dark:border-slate-800">
                     <div className="relative w-full sm:w-80">
-                        <Search className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
+                        <Search className="w-4 h-4 text-slate-500 dark:text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input
                             id="roster-patterns-search"
                             name="search"
@@ -380,7 +380,7 @@ export default function Patterns({
                             placeholder="Search roster by name or code..."
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full bg-slate-800/90 border border-slate-700/80 text-slate-200 text-xs rounded-xl pl-9 pr-4 py-2 focus:ring-2 focus:ring-indigo-500 placeholder:text-slate-500"
+                            className="w-full bg-slate-100 dark:bg-slate-800/90 border border-slate-300 dark:border-slate-700/80 text-slate-800 dark:text-slate-200 text-xs rounded-xl pl-9 pr-4 py-2 focus:ring-2 focus:ring-indigo-500 placeholder:text-slate-500"
                         />
                     </div>
 
@@ -430,13 +430,13 @@ export default function Patterns({
 
                 {/* 4. Enterprise Table View */}
                 {filteredPatterns.length === 0 ? (
-                    <div className="bg-slate-900/40 border border-dashed border-slate-800 rounded-2xl p-12 text-center space-y-4">
+                    <div className="bg-slate-50 dark:bg-slate-900/40 border border-dashed border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center space-y-4">
                         <div className="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mx-auto">
                             <Sparkles className="w-6 h-6" />
                         </div>
                         <div className="space-y-1">
-                            <h3 className="text-base font-bold text-white">No Shift Groups Found</h3>
-                            <p className="text-xs text-slate-400 max-w-sm mx-auto">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white">No Shift Groups Found</h3>
+                            <p className="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">
                                 No roster patterns match your search criteria. Create your organization's first reusable duty roster template or use 1-Click Group Set.
                             </p>
                         </div>
@@ -449,11 +449,11 @@ export default function Patterns({
                         </button>
                     </div>
                 ) : (
-                    <div className="overflow-hidden rounded-2xl border border-slate-800 bg-slate-900/70 shadow-2xl backdrop-blur-sm">
-                        <div className="overflow-x-auto">
+                    <div className="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/85 shadow-2xl backdrop-blur-sm">
+                        <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                             <table className="w-full text-left border-collapse">
                                 <thead>
-                                    <tr className="border-b border-slate-800 bg-slate-950/60 text-[11px] font-semibold text-slate-400 uppercase tracking-wider">
+                                    <tr className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 text-[0.6875rem] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">
                                         <th className="py-3.5 px-4">Shift Group / Code</th>
                                         <th className="py-3.5 px-4">Type &amp; Cycle</th>
                                         <th className="py-3.5 px-4 min-w-[200px]">Operational Validity</th>
@@ -461,7 +461,7 @@ export default function Patterns({
                                         <th className="py-3.5 px-4 text-right">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-800/60 text-xs">
+                                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 text-xs">
                                     {filteredPatterns.map((pattern) => {
                                         // Extract shift sequence chips
                                         let sequenceChips: { label: string; isRest: boolean; color?: string | null }[] = [];
@@ -493,15 +493,15 @@ export default function Patterns({
                                         return (
                                             <tr
                                                 key={pattern.id}
-                                                className="hover:bg-slate-800/40 transition-colors duration-150 group"
+                                                className="hover:bg-slate-100/70 dark:hover:bg-slate-800/40 transition-colors duration-150 group"
                                             >
                                                 {/* Group / Code & Name */}
                                                 <td className="py-3.5 px-4 align-middle">
                                                     <div className="flex items-center gap-2.5">
-                                                        <span className="font-mono font-bold text-[11px] text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-500/20 shrink-0">
+                                                        <span className="font-mono font-bold text-[0.6875rem] text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded-md border border-indigo-500/20 shrink-0">
                                                             {pattern.code}
                                                         </span>
-                                                        <div className="font-bold text-white text-xs group-hover:text-indigo-300 transition">
+                                                        <div className="font-bold text-slate-900 dark:text-white text-xs group-hover:text-indigo-300 transition">
                                                             {pattern.name}
                                                         </div>
                                                     </div>
@@ -510,18 +510,18 @@ export default function Patterns({
                                                 {/* Type & Cycle */}
                                                 <td className="py-3.5 px-4 align-middle whitespace-nowrap">
                                                     {pattern.pattern_type === 'cyclical' ? (
-                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[0.6875rem] font-semibold bg-amber-500/10 text-amber-300 border border-amber-500/20">
                                                             <RefreshCw className="w-3 h-3 text-amber-400" />
                                                             <span>Cyclical ({pattern.cycle_length_days}d cycle)</span>
                                                         </span>
                                                     ) : pattern.pattern_type === 'weekly' ? (
-                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[0.6875rem] font-semibold bg-sky-500/10 text-sky-300 border border-sky-500/20">
                                                             <Calendar className="w-3 h-3 text-sky-400" />
                                                             <span>Weekly (7-Day)</span>
                                                         </span>
                                                     ) : (
-                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-800 text-slate-300 border border-slate-700">
-                                                            <Clock className="w-3 h-3 text-slate-400" />
+                                                        <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[0.6875rem] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
+                                                            <Clock className="w-3 h-3 text-slate-500 dark:text-slate-400" />
                                                             <span>Daily Fixed</span>
                                                         </span>
                                                     )}
@@ -531,26 +531,26 @@ export default function Patterns({
                                                 <td className="py-3.5 px-4 align-middle whitespace-nowrap">
                                                     {pattern.start_date && pattern.end_date ? (
                                                         <div className="flex items-center gap-2">
-                                                            <div className="flex items-center gap-1.5 text-[11px] font-mono text-slate-300 bg-slate-950/60 px-2.5 py-1 rounded-md border border-slate-800">
+                                                            <div className="flex items-center gap-1.5 text-[0.6875rem] font-mono text-slate-700 dark:text-slate-300 bg-slate-50 dark:bg-slate-950/60 px-2.5 py-1 rounded-md border border-slate-200 dark:border-slate-800">
                                                                 <CalendarRange className="w-3.5 h-3.5 text-indigo-400 shrink-0" />
                                                                 <span>{pattern.start_date} &rarr; {pattern.end_date}</span>
                                                             </div>
                                                             {isExpired ? (
-                                                                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase">
+                                                                <span className="px-1.5 py-0.5 rounded text-[0.5625rem] font-bold bg-amber-500/10 text-amber-400 border border-amber-500/20 uppercase">
                                                                     Expired
                                                                 </span>
                                                             ) : isUpcoming ? (
-                                                                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase">
+                                                                <span className="px-1.5 py-0.5 rounded text-[0.5625rem] font-bold bg-sky-500/10 text-sky-400 border border-sky-500/20 uppercase">
                                                                     Upcoming
                                                                 </span>
                                                             ) : (
-                                                                <span className="px-1.5 py-0.5 rounded text-[9px] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase">
+                                                                <span className="px-1.5 py-0.5 rounded text-[0.5625rem] font-bold bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 uppercase">
                                                                     Active
                                                                 </span>
                                                             )}
                                                         </div>
                                                     ) : (
-                                                        <span className="text-[11px] text-slate-500 italic">No date range</span>
+                                                        <span className="text-[0.6875rem] text-slate-500 italic">No date range</span>
                                                     )}
                                                 </td>
 
@@ -560,7 +560,7 @@ export default function Patterns({
                                                         {sequenceChips.map((chip, idx) => (
                                                             <span
                                                                 key={idx}
-                                                                className={`px-1.5 py-0.5 rounded text-[10px] font-bold border transition whitespace-nowrap ${
+                                                                className={`px-1.5 py-0.5 rounded text-[0.625rem] font-bold border transition whitespace-nowrap ${
                                                                     chip.isRest
                                                                         ? 'bg-slate-800/80 border-slate-700 text-slate-400'
                                                                         : 'bg-indigo-600/20 border-indigo-500/30 text-indigo-200'
@@ -579,7 +579,7 @@ export default function Patterns({
                                                     <div className="flex items-center justify-end gap-1.5">
                                                         <button
                                                             onClick={() => openEditBuilder(pattern)}
-                                                            className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                                            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                                             title="Edit / Extend Range"
                                                         >
                                                             <Edit2 className="w-3.5 h-3.5" />
@@ -587,7 +587,7 @@ export default function Patterns({
 
                                                         <button
                                                             onClick={() => handleDeletePattern(pattern)}
-                                                            className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
+                                                            className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                                             title="Delete Roster Pattern"
                                                         >
                                                             <Trash2 className="w-3.5 h-3.5" />
@@ -602,12 +602,12 @@ export default function Patterns({
                         </div>
 
                         {/* Table Footer with Summary */}
-                        <div className="flex items-center justify-between px-4 py-3 border-t border-slate-800 bg-slate-950/40 text-xs text-slate-400">
+                        <div className="flex items-center justify-between px-4 py-3 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40 text-xs text-slate-500 dark:text-slate-400">
                             <span>
-                                Showing <strong className="text-white">{filteredPatterns.length}</strong> of{' '}
-                                <strong className="text-white">{patterns.length}</strong> shift patterns
+                                Showing <strong className="text-slate-900 dark:text-white">{filteredPatterns.length}</strong> of{' '}
+                                <strong className="text-slate-900 dark:text-white">{patterns.length}</strong> shift patterns
                             </span>
-                            <span className="text-[11px] text-slate-500">
+                            <span className="text-[0.6875rem] text-slate-500">
                                 Apply patterns directly to any employee or department from the Duty Roster matrix.
                             </span>
                         </div>
@@ -620,24 +620,24 @@ export default function Patterns({
             {/* ========================================================================= */}
             {isBuilderOpen && (
                 <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-                    <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-3xl w-full p-6 shadow-2xl space-y-6 my-8">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-3xl w-full p-6 shadow-2xl space-y-4 my-8">
+                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
                             <div className="flex items-center gap-2.5">
                                 <div className="p-2 rounded-xl bg-indigo-600/20 text-indigo-400">
                                     <Sparkles className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h3 className="text-base font-bold text-white">
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white">
                                         {editingPattern ? 'Edit Roster Pattern' : 'Create Roster Pattern'}
                                     </h3>
-                                    <p className="text-xs text-slate-400 mt-0.5">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                         Configure shift sequences, cycle duration, and statutory rest intervals.
                                     </p>
                                 </div>
                             </div>
                             <button
                                 onClick={() => setIsBuilderOpen(false)}
-                                className="p-1 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                className="p-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                             >
                                 <X className="w-5 h-5" />
                             </button>
@@ -647,31 +647,31 @@ export default function Patterns({
                             {/* Metadata */}
                             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">Roster Name</label>
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Roster Name</label>
                                     <input
                                         type="text"
                                         placeholder="e.g. 24/7 Security 4x2 Cycle"
                                         value={patternForm.data.name}
                                         onChange={(e) => patternForm.setData('name', e.target.value)}
-                                        className="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500"
                                         required
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">Pattern Code</label>
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pattern Code</label>
                                     <input
                                         type="text"
                                         placeholder="e.g. SEC-4X2"
                                         value={patternForm.data.code}
                                         onChange={(e) => patternForm.setData('code', e.target.value)}
-                                        className="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 uppercase"
+                                        className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500 uppercase"
                                         required
                                     />
                                 </div>
 
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">Pattern Type</label>
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">Pattern Type</label>
                                     <select
                                         value={patternForm.data.pattern_type}
                                         onChange={(e) => {
@@ -709,7 +709,7 @@ export default function Patterns({
                                                 });
                                             }
                                         }}
-                                        className="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500"
+                                        className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500"
                                     >
                                         <option value="weekly">Weekly 7-Day Matrix</option>
                                         <option value="cyclical">Rolling N-Day Cyclical</option>
@@ -718,14 +718,14 @@ export default function Patterns({
                             </div>
 
                             {/* Operational Validity Period */}
-                            <div className="bg-slate-950/60 p-4 rounded-xl border border-slate-800 space-y-3">
+                            <div className="bg-slate-50 dark:bg-slate-950/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800 space-y-3">
                                 <div className="flex items-center justify-between">
                                     <div className="flex items-center gap-2">
                                         <CalendarRange className="w-4 h-4 text-indigo-400" />
-                                        <span className="text-xs font-bold text-white">Roster Date Range (Operational Active Window)</span>
+                                        <span className="text-xs font-bold text-slate-900 dark:text-white">Roster Date Range (Operational Active Window)</span>
                                     </div>
                                     {patternForm.data.start_date && patternForm.data.end_date && (
-                                        <span className="text-[11px] font-mono text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
+                                        <span className="text-[0.6875rem] font-mono text-indigo-300 bg-indigo-500/10 px-2 py-0.5 rounded border border-indigo-500/20">
                                             {Math.max(0, Math.round((new Date(patternForm.data.end_date).getTime() - new Date(patternForm.data.start_date).getTime()) / (1000 * 60 * 60 * 24)) + 1)} Days
                                         </span>
                                     )}
@@ -733,26 +733,26 @@ export default function Patterns({
 
                                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                             Effective Start Date <span className="text-rose-400">*</span>
                                         </label>
                                         <input
                                             type="date"
                                             value={patternForm.data.start_date}
                                             onChange={(e) => patternForm.setData('start_date', e.target.value)}
-                                            className="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500"
                                             required
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                        <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                             Effective End Date <span className="text-rose-400">*</span>
                                         </label>
                                         <input
                                             type="date"
                                             value={patternForm.data.end_date}
                                             onChange={(e) => patternForm.setData('end_date', e.target.value)}
-                                            className="w-full bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500"
+                                            className="w-full bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-xl px-3 py-2 focus:ring-2 focus:ring-indigo-500"
                                             required
                                         />
                                     </div>
@@ -760,7 +760,7 @@ export default function Patterns({
 
                                 {/* Range Presets & Extension shortcuts */}
                                 <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                                    <span className="text-[10px] text-slate-500 uppercase font-bold mr-1">Quick Presets:</span>
+                                    <span className="text-[0.625rem] text-slate-500 uppercase font-bold mr-1">Quick Presets:</span>
                                     <button
                                         type="button"
                                         onClick={() => {
@@ -769,7 +769,7 @@ export default function Patterns({
                                             const end = new Date(now.getFullYear(), now.getMonth() + 1, 0).toISOString().split('T')[0];
                                             patternForm.setData({ ...patternForm.data, start_date: start, end_date: end });
                                         }}
-                                        className="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-medium transition"
+                                        className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[0.625rem] font-medium transition"
                                     >
                                         This Month
                                     </button>
@@ -782,7 +782,7 @@ export default function Patterns({
                                             d.setMonth(d.getMonth() + 3);
                                             patternForm.setData('end_date', d.toISOString().split('T')[0]);
                                         }}
-                                        className="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-medium transition"
+                                        className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[0.625rem] font-medium transition"
                                     >
                                         3 Months (Quarter)
                                     </button>
@@ -795,7 +795,7 @@ export default function Patterns({
                                             d.setMonth(d.getMonth() + 6);
                                             patternForm.setData('end_date', d.toISOString().split('T')[0]);
                                         }}
-                                        className="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-medium transition"
+                                        className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[0.625rem] font-medium transition"
                                     >
                                         6 Months
                                     </button>
@@ -808,7 +808,7 @@ export default function Patterns({
                                             d.setFullYear(d.getFullYear() + 1);
                                             patternForm.setData('end_date', d.toISOString().split('T')[0]);
                                         }}
-                                        className="px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 text-[10px] font-medium transition"
+                                        className="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-[0.625rem] font-medium transition"
                                     >
                                         1 Year (Annual)
                                     </button>
@@ -820,24 +820,24 @@ export default function Patterns({
                                                 currentEnd.setFullYear(currentEnd.getFullYear() + 1);
                                                 patternForm.setData('end_date', currentEnd.toISOString().split('T')[0]);
                                             }}
-                                            className="px-2.5 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[10px] font-bold border border-indigo-500/40 transition flex items-center gap-1"
+                                            className="px-2.5 py-0.5 rounded-md bg-indigo-600/30 hover:bg-indigo-600/50 text-indigo-300 text-[0.625rem] font-bold border border-indigo-500/40 transition flex items-center gap-1"
                                         >
                                             <Plus className="w-3 h-3" />
                                             <span>Extend +1 Year</span>
                                         </button>
                                     )}
                                 </div>
-                                <p className="text-[10px] text-slate-500 italic">
+                                <p className="text-[0.625rem] text-slate-500 italic">
                                     Setting bounded date ranges prevents database row explosion. Extending a roster never affects existing or historical attendance logs.
                                 </p>
                             </div>
 
                             {/* Weekly Sequence Builder */}
                             {patternForm.data.pattern_type === 'weekly' && Array.isArray(patternForm.data.pattern_data) && (
-                                <div className="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                                <div className="space-y-3 bg-slate-50 dark:bg-slate-950/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
                                     <div className="flex items-center justify-between">
                                         <span className="text-xs font-bold text-indigo-400">Weekly 7-Day Day-by-Day Setup</span>
-                                        <span className="text-[11px] text-slate-400">Mon ➔ Sun</span>
+                                        <span className="text-[0.6875rem] text-slate-500 dark:text-slate-400">Mon ➔ Sun</span>
                                     </div>
 
                                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -851,9 +851,9 @@ export default function Patterns({
                                                 return (
                                                     <div
                                                         key={dayName}
-                                                        className="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-xs"
+                                                        className="flex items-center gap-2 bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs"
                                                     >
-                                                        <span className="w-12 font-bold text-slate-300">{dayName.substring(0, 3)}</span>
+                                                        <span className="w-12 font-bold text-slate-700 dark:text-slate-300">{dayName.substring(0, 3)}</span>
                                                         <select
                                                             disabled={dayCfg.is_rest_day}
                                                             value={dayCfg.shift_id}
@@ -862,7 +862,7 @@ export default function Patterns({
                                                                 updated[idx] = { ...dayCfg, shift_id: e.target.value };
                                                                 patternForm.setData('pattern_data', updated);
                                                             }}
-                                                            className="flex-1 bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1.5 disabled:opacity-30"
+                                                            className="flex-1 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-lg px-2 py-1.5 disabled:opacity-30"
                                                         >
                                                             {shifts.map((s) => (
                                                                 <option key={s.id} value={s.id}>
@@ -870,7 +870,7 @@ export default function Patterns({
                                                                 </option>
                                                             ))}
                                                         </select>
-                                                        <label className="flex items-center gap-1 text-[11px] text-amber-400 cursor-pointer">
+                                                        <label className="flex items-center gap-1 text-[0.6875rem] text-amber-400 cursor-pointer">
                                                             <input
                                                                 type="checkbox"
                                                                 checked={dayCfg.is_rest_day}
@@ -879,7 +879,7 @@ export default function Patterns({
                                                                     updated[idx] = { ...dayCfg, is_rest_day: e.target.checked };
                                                                     patternForm.setData('pattern_data', updated);
                                                                 }}
-                                                                className="rounded bg-slate-800 border-slate-700 text-amber-500"
+                                                                className="rounded bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-amber-500"
                                                             />
                                                             <span>Off</span>
                                                         </label>
@@ -893,7 +893,7 @@ export default function Patterns({
 
                             {/* Cyclical Steps Builder */}
                             {patternForm.data.pattern_type === 'cyclical' && (
-                                <div className="space-y-3 bg-slate-950/60 p-4 rounded-xl border border-slate-800">
+                                <div className="space-y-3 bg-slate-50 dark:bg-slate-950/60 p-4 rounded-xl border border-slate-200 dark:border-slate-800">
                                     <div className="flex items-center justify-between">
                                         <div className="text-xs font-bold text-indigo-400">
                                             Cycle Rotation Steps ({patternForm.data.pattern_data?.steps?.length || 0} Steps)
@@ -924,9 +924,9 @@ export default function Patterns({
                                         {(patternForm.data.pattern_data?.steps || []).map((step: any, idx: number) => (
                                             <div
                                                 key={idx}
-                                                className="flex items-center gap-2 bg-slate-900 p-2.5 rounded-lg border border-slate-800 text-xs"
+                                                className="flex items-center gap-2 bg-white dark:bg-slate-900 p-2.5 rounded-lg border border-slate-200 dark:border-slate-800 text-xs"
                                             >
-                                                <span className="w-14 text-slate-400 font-bold">Step {idx + 1}</span>
+                                                <span className="w-14 text-slate-500 dark:text-slate-400 font-bold">Step {idx + 1}</span>
                                                 <select
                                                     disabled={step.is_rest_day}
                                                     value={step.shift_id}
@@ -935,7 +935,7 @@ export default function Patterns({
                                                         steps[idx] = { ...step, shift_id: e.target.value };
                                                         patternForm.setData('pattern_data', { steps });
                                                     }}
-                                                    className="flex-1 bg-slate-800 border border-slate-700 text-slate-200 text-xs rounded-lg px-2 py-1.5 disabled:opacity-30"
+                                                    className="flex-1 bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs rounded-lg px-2 py-1.5 disabled:opacity-30"
                                                 >
                                                     {shifts.map((s) => (
                                                         <option key={s.id} value={s.id}>
@@ -943,7 +943,7 @@ export default function Patterns({
                                                         </option>
                                                     ))}
                                                 </select>
-                                                <label className="flex items-center gap-1 text-[11px] text-amber-400">
+                                                <label className="flex items-center gap-1 text-[0.6875rem] text-amber-400">
                                                     <input
                                                         type="checkbox"
                                                         checked={step.is_rest_day}
@@ -952,7 +952,7 @@ export default function Patterns({
                                                             steps[idx] = { ...step, is_rest_day: e.target.checked };
                                                             patternForm.setData('pattern_data', { steps });
                                                         }}
-                                                        className="rounded bg-slate-800 border-slate-700 text-amber-500"
+                                                        className="rounded bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-amber-500"
                                                     />
                                                     <span>Off</span>
                                                 </label>
@@ -976,11 +976,11 @@ export default function Patterns({
                                 </div>
                             )}
 
-                            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-800">
+                            <div className="flex items-center justify-end gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
                                 <button
                                     type="button"
                                     onClick={() => setIsBuilderOpen(false)}
-                                    className="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-300 transition"
+                                    className="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-slate-700 dark:text-slate-300 transition"
                                 >
                                     Cancel
                                 </button>

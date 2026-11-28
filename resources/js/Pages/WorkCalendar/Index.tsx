@@ -158,37 +158,37 @@ export default function Index({ holidays, stats, currentYear }: Props) {
         switch (type) {
             case 'poya':
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-purple-500/10 text-purple-300 border border-purple-500/20">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-purple-500/10 text-purple-300 border border-purple-500/20">
                         <Moon className="w-3 h-3 text-purple-400" /> Poya Holiday
                     </span>
                 );
             case 'statutory':
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-amber-500/10 text-amber-300 border border-amber-500/20">
                         <Landmark className="w-3 h-3 text-amber-400" /> Statutory Holiday
                     </span>
                 );
             case 'mercantile':
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-500/10 text-sky-300 border border-sky-500/20">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-sky-500/10 text-sky-300 border border-sky-500/20">
                         <Sun className="w-3 h-3 text-sky-400" /> Mercantile Holiday
                     </span>
                 );
             case 'company':
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-emerald-500/10 text-emerald-300 border border-emerald-500/20">
                         <Sparkles className="w-3 h-3 text-emerald-400" /> Company Holiday
                     </span>
                 );
             case 'special':
                 return (
-                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-pink-500/10 text-pink-300 border border-pink-500/20">
+                    <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-pink-500/10 text-pink-300 border border-pink-500/20">
                         <CalendarIcon className="w-3 h-3 text-pink-400" /> Special Holiday
                     </span>
                 );
             default:
                 return (
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700 capitalize">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[0.625rem] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 capitalize">
                         {type}
                     </span>
                 );
@@ -197,23 +197,23 @@ export default function Index({ holidays, stats, currentYear }: Props) {
 
     return (
         <AuthenticatedLayout title="Work Calendar & Public Holidays" backUrl="/shifts">
-            <div className="max-w-7xl mx-auto space-y-4">
+            <div className="w-full space-y-2.5 fhd:space-y-4">
                 {/* Header Subnavigation Bar */}
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-2 border-b border-slate-800/80">
-                    <div className="flex items-center gap-3">
-                        <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-600 via-indigo-600 to-sky-600 flex items-center justify-center shadow-lg shadow-indigo-500/20">
-                            <CalendarIcon className="w-5 h-5 text-white" />
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 fhd:gap-4 pb-1.5 fhd:pb-2 border-b border-slate-200 dark:border-slate-800/80">
+                    <div className="flex items-center gap-2.5 fhd:gap-3">
+                        <div className="w-8 h-8 fhd:w-10 fhd:h-10 rounded-lg fhd:rounded-xl bg-gradient-to-tr from-amber-600 via-indigo-600 to-sky-600 flex items-center justify-center shadow-md fhd:shadow-lg shadow-indigo-500/20 shrink-0">
+                            <CalendarIcon className="w-4 h-4 fhd:w-5 fhd:h-5 text-slate-900 dark:text-white" />
                         </div>
                         <div>
                             <div className="flex items-center gap-2">
-                                <h1 className="text-xl font-bold tracking-tight text-white">
+                                <h1 className="text-base sm:text-lg fhd:text-xl font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                                     Work Calendar & Public Holidays
                                 </h1>
-                                <span className="text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                                <span className="text-[0.6875rem] fhd:text-xs font-semibold px-2 py-0.5 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
                                     Sri Lanka
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400">
+                            <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 leading-tight">
                                 Statutory gazetted holidays, Poya days, and mercantile overtime multiplier calendars
                             </p>
                         </div>
@@ -222,21 +222,21 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                     <div className="flex flex-wrap items-center gap-2">
                         <Link
                             href="/attendance/daily"
-                            className="text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition flex items-center gap-1.5"
+                            className="text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/85 transition flex items-center gap-1.5"
                         >
                             <Clock className="w-3.5 h-3.5 text-indigo-400" />
                             Daily Attendance Ledger
                         </Link>
                         <Link
                             href="/shifts"
-                            className="text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition flex items-center gap-1.5"
+                            className="text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/85 transition flex items-center gap-1.5"
                         >
                             <Clock className="w-3.5 h-3.5 text-sky-400" />
                             Shift Rosters
                         </Link>
                         <Link
                             href="/attendance/import"
-                            className="text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition flex items-center gap-1.5"
+                            className="text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/85 transition flex items-center gap-1.5"
                         >
                             <Fingerprint className="w-3.5 h-3.5 text-cyan-400" />
                             Biometric Import
@@ -261,55 +261,55 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                     </div>
                 </div>
                 {/* Year Selector & Summary KPIs */}
-                <div className="p-5 rounded-2xl bg-slate-900/60 border border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div className="p-5 rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-4">
                     <div className="flex items-center gap-4">
-                        <div className="flex items-center gap-2 bg-slate-950 p-1.5 rounded-2xl border border-slate-800">
+                        <div className="flex items-center gap-2 bg-slate-50 dark:bg-slate-950 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800">
                             <button
                                 type="button"
                                 onClick={() => handleYearChange(-1)}
-                                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                             >
                                 <ChevronLeft className="w-4 h-4" />
                             </button>
-                            <span className="text-xl font-bold font-mono px-4 text-white">{selectedYear}</span>
+                            <span className="text-xl font-bold font-mono px-4 text-slate-900 dark:text-white">{selectedYear}</span>
                             <button
                                 type="button"
                                 onClick={() => handleYearChange(1)}
-                                className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                className="p-2 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                             >
                                 <ChevronRight className="w-4 h-4" />
                             </button>
                         </div>
                         <div>
-                            <h2 className="text-base font-bold text-white">Annual Statutory Calendar</h2>
-                            <p className="text-xs text-slate-400">
+                            <h2 className="text-base font-bold text-slate-900 dark:text-white">Annual Statutory Calendar</h2>
+                            <p className="text-xs text-slate-500 dark:text-slate-400">
                                 Work calendar drives overtime multipliers (2.0x on Poya/Statutory) and payroll day counts.
                             </p>
                         </div>
                     </div>
 
                     <div className="grid grid-cols-4 gap-3 text-center text-xs">
-                        <div className="px-3.5 py-2 rounded-2xl bg-slate-950/60 border border-slate-800">
-                            <span className="text-slate-400 block text-[10px]">Total</span>
-                            <span className="text-base font-bold text-white">{stats.total_holidays}</span>
+                        <div className="px-3.5 py-2 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                            <span className="text-slate-500 dark:text-slate-400 block text-[0.625rem]">Total</span>
+                            <span className="text-base font-bold text-slate-900 dark:text-white">{stats.total_holidays}</span>
                         </div>
-                        <div className="px-3.5 py-2 rounded-2xl bg-slate-950/60 border border-slate-800">
-                            <span className="text-purple-400 block text-[10px]">Poya</span>
+                        <div className="px-3.5 py-2 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                            <span className="text-purple-400 block text-[0.625rem]">Poya</span>
                             <span className="text-base font-bold text-purple-400">{stats.poya_days}</span>
                         </div>
-                        <div className="px-3.5 py-2 rounded-2xl bg-slate-950/60 border border-slate-800">
-                            <span className="text-amber-400 block text-[10px]">Statutory</span>
+                        <div className="px-3.5 py-2 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                            <span className="text-amber-400 block text-[0.625rem]">Statutory</span>
                             <span className="text-base font-bold text-amber-400">{stats.statutory_days}</span>
                         </div>
-                        <div className="px-3.5 py-2 rounded-2xl bg-slate-950/60 border border-slate-800">
-                            <span className="text-sky-400 block text-[10px]">Mercantile</span>
+                        <div className="px-3.5 py-2 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                            <span className="text-sky-400 block text-[0.625rem]">Mercantile</span>
                             <span className="text-base font-bold text-sky-400">{stats.mercantile_days}</span>
                         </div>
                     </div>
                 </div>
 
                 {/* Toolbar: Search, Filters & Counter */}
-                <div className="p-3.5 rounded-2xl bg-slate-900/60 border border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-3">
+                <div className="p-3.5 rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 flex flex-col md:flex-row items-center justify-between gap-3">
                     <div className="flex flex-wrap items-center gap-2.5 w-full md:w-auto">
                         {/* Search Box */}
                         <div className="relative flex-1 md:w-64">
@@ -322,13 +322,13 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                 placeholder="Search by name, date..."
                                 value={searchQuery}
                                 onChange={(e) => setSearchQuery(e.target.value)}
-                                className="w-full bg-slate-950 border border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
+                                className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-9 pr-3 py-1.5 text-xs text-slate-900 dark:text-white placeholder-slate-500 focus:outline-none focus:border-indigo-500"
                             />
                             {searchQuery && (
                                 <button
                                     type="button"
                                     onClick={() => setSearchQuery('')}
-                                    className="absolute right-2.5 top-2 text-slate-500 hover:text-slate-300 text-xs"
+                                    className="absolute right-2.5 top-2 text-slate-500 hover:text-slate-700 dark:text-slate-300 text-xs"
                                 >
                                     <X className="w-3.5 h-3.5" />
                                 </button>
@@ -336,13 +336,13 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                         </div>
 
                         {/* Holiday Type Filter Pills */}
-                        <div className="flex items-center gap-1 bg-slate-950 p-1 rounded-xl border border-slate-800 text-xs">
+                        <div className="flex items-center gap-1 bg-slate-50 dark:bg-slate-950 p-1 rounded-xl border border-slate-200 dark:border-slate-800 text-xs">
                             {(['all', 'poya', 'statutory', 'mercantile'] as const).map((type) => (
                                 <button
                                     key={type}
                                     type="button"
                                     onClick={() => setFilterType(type)}
-                                    className={`px-3 py-1 rounded-lg capitalize font-medium text-[11px] transition ${
+                                    className={`px-3 py-1 rounded-lg capitalize font-medium text-[0.6875rem] transition ${
                                         filterType === type
                                             ? 'bg-indigo-600 text-white'
                                             : 'text-slate-400 hover:text-slate-200'
@@ -354,21 +354,21 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                         </div>
                     </div>
 
-                    <div className="flex items-center gap-3 self-end md:self-auto text-xs text-slate-400">
+                    <div className="flex items-center gap-3 self-end md:self-auto text-xs text-slate-500 dark:text-slate-400">
                         <span>
-                            Showing <strong className="text-white">{filteredHolidays.length > 0 ? (currentPage - 1) * PAGE_SIZE + 1 : 0}</strong>–
-                            <strong className="text-white">{Math.min(currentPage * PAGE_SIZE, filteredHolidays.length)}</strong> of{' '}
-                            <strong className="text-white">{filteredHolidays.length}</strong> in {selectedYear}
+                            Showing <strong className="text-slate-900 dark:text-white">{filteredHolidays.length > 0 ? (currentPage - 1) * PAGE_SIZE + 1 : 0}</strong>–
+                            <strong className="text-slate-900 dark:text-white">{Math.min(currentPage * PAGE_SIZE, filteredHolidays.length)}</strong> of{' '}
+                            <strong className="text-slate-900 dark:text-white">{filteredHolidays.length}</strong> in {selectedYear}
                             {filteredHolidays.length !== holidays.length && ` (${holidays.length} total)`}
                         </span>
                     </div>
                 </div>
 
                 {/* Traditional Data Table View */}
-                <div className="rounded-2xl border border-slate-800/80 bg-slate-900/60 overflow-hidden shadow-xl">
-                    <div className="overflow-x-auto">
+                <div className="rounded-2xl border border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/85 overflow-hidden shadow-xl">
+                    <div className="overflow-x-auto max-h-[60vh] overflow-y-auto">
                         <table className="w-full text-left text-xs">
-                            <thead className="border-b border-slate-800 bg-slate-950/70 text-slate-400 uppercase text-[10px] tracking-wider font-semibold">
+                            <thead className="border-b border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/70 text-slate-500 dark:text-slate-400 uppercase text-[0.625rem] tracking-wider font-semibold">
                                 <tr>
                                     <th className="py-3.5 px-4">Date</th>
                                     <th className="py-3.5 px-4">Day</th>
@@ -378,40 +378,40 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                     <th className="py-3.5 px-4 text-right">Actions</th>
                                 </tr>
                             </thead>
-                            <tbody className="divide-y divide-slate-800/60">
+                            <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                                 {paginatedHolidays.map((holiday) => {
                                     const { cleanStr, monthName, dayNum, weekday } = parseDateParts(holiday.holiday_date);
                                     const isDoubleOt = ['poya', 'statutory', 'company'].includes(holiday.type);
 
                                     return (
-                                        <tr key={holiday.id} className="hover:bg-slate-800/30 transition group">
+                                        <tr key={holiday.id} className="hover:bg-slate-100/60 dark:hover:bg-slate-800/30 transition group">
                                             {/* Date */}
                                             <td className="py-3 px-4 whitespace-nowrap">
                                                 <div className="flex items-center gap-3">
-                                                    <div className="w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 flex flex-col items-center justify-center text-center flex-shrink-0">
-                                                        <span className="text-[9px] uppercase font-bold text-indigo-400 leading-none">
+                                                    <div className="w-10 h-10 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col items-center justify-center text-center flex-shrink-0">
+                                                        <span className="text-[0.5625rem] uppercase font-bold text-indigo-400 leading-none">
                                                             {monthName}
                                                         </span>
-                                                        <span className="text-sm font-extrabold text-white leading-tight font-mono">
+                                                        <span className="text-sm font-extrabold text-slate-900 dark:text-white leading-tight font-mono">
                                                             {dayNum}
                                                         </span>
                                                     </div>
-                                                    <span className="font-mono text-xs font-semibold text-slate-200">{cleanStr}</span>
+                                                    <span className="font-mono text-xs font-semibold text-slate-800 dark:text-slate-200">{cleanStr}</span>
                                                 </div>
                                             </td>
 
                                             {/* Weekday */}
-                                            <td className="py-3 px-4 whitespace-nowrap text-slate-300 font-medium">
+                                            <td className="py-3 px-4 whitespace-nowrap text-slate-700 dark:text-slate-300 font-medium">
                                                 {weekday}
                                             </td>
 
                                             {/* Holiday Name & Description */}
                                             <td className="py-3 px-4">
-                                                <div className="font-semibold text-white text-sm">
+                                                <div className="font-semibold text-slate-900 dark:text-white text-sm">
                                                     {holiday.name}
                                                 </div>
                                                 {holiday.description && (
-                                                    <p className="text-[11px] text-slate-400 mt-0.5 line-clamp-1 max-w-md">
+                                                    <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-1 max-w-md">
                                                         {holiday.description}
                                                     </p>
                                                 )}
@@ -429,7 +429,7 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                                         2.0x Double OT
                                                     </span>
                                                 ) : (
-                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-800 text-slate-300 border border-slate-700 font-mono">
+                                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 font-mono">
                                                         Standard Day
                                                     </span>
                                                 )}
@@ -442,7 +442,7 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                                         type="button"
                                                         onClick={() => openEditModal(holiday)}
                                                         title="Edit Holiday"
-                                                        className="p-1.5 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800 transition"
+                                                        className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                                     >
                                                         <Edit2 className="w-4 h-4" />
                                                     </button>
@@ -450,7 +450,7 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                                         type="button"
                                                         onClick={() => handleDeleteHoliday(holiday.id, holiday.name)}
                                                         title="Delete Holiday"
-                                                        className="p-1.5 rounded-lg text-slate-400 hover:text-rose-400 hover:bg-slate-800 transition"
+                                                        className="p-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-rose-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition"
                                                     >
                                                         <Trash2 className="w-4 h-4" />
                                                     </button>
@@ -462,10 +462,10 @@ export default function Index({ holidays, stats, currentYear }: Props) {
 
                                 {filteredHolidays.length === 0 && (
                                     <tr>
-                                        <td colSpan={6} className="py-16 text-center text-slate-400">
+                                        <td colSpan={6} className="py-16 text-center text-slate-500 dark:text-slate-400">
                                             <CalendarIcon className="w-12 h-12 mx-auto text-slate-600 mb-3" />
-                                            <h3 className="text-base font-semibold text-white">No Holidays Found for {selectedYear}</h3>
-                                            <p className="text-xs text-slate-400 mt-1 max-w-sm mx-auto">
+                                            <h3 className="text-base font-semibold text-slate-900 dark:text-white">No Holidays Found for {selectedYear}</h3>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1 max-w-sm mx-auto">
                                                 {searchQuery || filterType !== 'all'
                                                     ? 'No holidays match your active filter or search criteria. Try clearing search filters.'
                                                     : 'No public holidays are registered for this year yet. Click below to populate standard gazetted holidays.'}
@@ -495,11 +495,11 @@ export default function Index({ holidays, stats, currentYear }: Props) {
 
                     {/* Pagination Bar (Max 10 records per page) */}
                     {filteredHolidays.length > 0 && (
-                        <div className="p-3.5 border-t border-slate-800 bg-slate-950/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-400">
+                        <div className="p-3.5 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500 dark:text-slate-400">
                             <div>
-                                Showing <span className="font-semibold text-white">{(currentPage - 1) * PAGE_SIZE + 1}</span> to{' '}
-                                <span className="font-semibold text-white">{Math.min(currentPage * PAGE_SIZE, filteredHolidays.length)}</span> of{' '}
-                                <span className="font-semibold text-white">{filteredHolidays.length}</span> holidays
+                                Showing <span className="font-semibold text-slate-900 dark:text-white">{(currentPage - 1) * PAGE_SIZE + 1}</span> to{' '}
+                                <span className="font-semibold text-slate-900 dark:text-white">{Math.min(currentPage * PAGE_SIZE, filteredHolidays.length)}</span> of{' '}
+                                <span className="font-semibold text-slate-900 dark:text-white">{filteredHolidays.length}</span> holidays
                                 {totalPages > 1 && (
                                     <span className="ml-1.5 text-slate-500">(Page {currentPage} of {totalPages})</span>
                                 )}
@@ -573,17 +573,17 @@ export default function Index({ holidays, stats, currentYear }: Props) {
 
             {/* Holiday Modal */}
             {isHolidayModalOpen && (
-                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/80 backdrop-blur-sm">
-                    <div className="w-full max-w-md rounded-3xl bg-slate-900 border border-slate-800 p-6 shadow-2xl relative">
-                        <div className="flex items-center justify-between pb-4 border-b border-slate-800">
-                            <h3 className="text-base font-bold text-white flex items-center gap-2">
+                <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-50 dark:bg-slate-950/80 backdrop-blur-sm">
+                    <div className="w-full max-w-md md:max-w-lg rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 p-6 shadow-2xl max-h-[90vh] overflow-y-auto relative">
+                        <div className="flex items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                 <CalendarIcon className="w-5 h-5 text-amber-400" />
                                 {editingHoliday ? 'Edit Public Holiday' : 'Add Public Holiday'}
                             </h3>
                             <button
                                 type="button"
                                 onClick={() => setIsHolidayModalOpen(false)}
-                                className="p-1 text-slate-400 hover:text-white rounded-lg hover:bg-slate-800"
+                                className="p-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800"
                             >
                                 <X className="w-5 h-5" />
                             </button>
@@ -591,7 +591,7 @@ export default function Index({ holidays, stats, currentYear }: Props) {
 
                         <form onSubmit={handleHolidaySubmit} className="mt-6 space-y-4">
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     Holiday Name *
                                 </label>
                                 <input
@@ -600,13 +600,13 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                     onChange={(e) => holidayForm.setData('name', e.target.value)}
                                     required
                                     placeholder="e.g. Vesak Full Moon Poya Day"
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                         Holiday Date *
                                     </label>
                                     <input
@@ -614,11 +614,11 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                         value={holidayForm.data.holiday_date}
                                         onChange={(e) => holidayForm.setData('holiday_date', e.target.value)}
                                         required
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                     />
                                 </div>
                                 <div>
-                                    <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                    <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                         Statutory Type *
                                     </label>
                                     <select
@@ -629,7 +629,7 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                                 e.target.value as 'statutory' | 'mercantile' | 'poya' | 'company' | 'special'
                                             )
                                         }
-                                        className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                        className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                     >
                                         <option value="poya">Poya Day (2.0x OT)</option>
                                         <option value="statutory">Statutory Holiday (2.0x OT)</option>
@@ -641,7 +641,7 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                             </div>
 
                             <div>
-                                <label className="block text-xs font-semibold text-slate-300 mb-1">
+                                <label className="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1">
                                     Description & Gazette Reference
                                 </label>
                                 <textarea
@@ -649,15 +649,15 @@ export default function Index({ holidays, stats, currentYear }: Props) {
                                     onChange={(e) => holidayForm.setData('description', e.target.value)}
                                     rows={2}
                                     placeholder="Government gazette reference or operational notes..."
-                                    className="w-full bg-slate-950 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-white focus:outline-none focus:border-indigo-500"
+                                    className="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500"
                                 />
                             </div>
 
-                            <div className="pt-6 border-t border-slate-800 flex items-center justify-end gap-3">
+                            <div className="pt-6 border-t border-slate-200 dark:border-slate-800 flex items-center justify-end gap-3">
                                 <button
                                     type="button"
                                     onClick={() => setIsHolidayModalOpen(false)}
-                                    className="px-4 py-2 text-xs font-medium text-slate-400 hover:text-slate-200"
+                                    className="px-4 py-2 text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200"
                                 >
                                     Cancel
                                 </button>

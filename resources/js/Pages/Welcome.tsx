@@ -8,7 +8,7 @@ interface Props {
 
 export default function Welcome({ title = 'EMS — Employee Management System' }: Props) {
     return (
-        <div className="min-h-screen bg-slate-950 text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
+        <div className="min-h-screen bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-indigo-500 selection:text-white">
             <Head title="Welcome" />
 
             {/* Header / Navbar */}

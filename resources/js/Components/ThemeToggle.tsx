@@ -54,7 +54,7 @@ export default function ThemeToggle() {
             <button
                 type="button"
                 onClick={() => setDropdownOpen(!dropdownOpen)}
-                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus:outline-none dark:border-slate-800 dark:bg-slate-900 dark:text-slate-400 dark:hover:border-slate-700 dark:hover:bg-slate-800/80 dark:hover:text-slate-200"
+                className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 focus:outline-none dark:hover:border-slate-700 dark:hover:bg-slate-800/80 dark:hover:text-slate-200"
                 title={`Theme: ${theme.charAt(0).toUpperCase() + theme.slice(1)}`}
                 aria-label="Toggle Theme"
             >
@@ -66,7 +66,7 @@ export default function ThemeToggle() {
             {dropdownOpen && (
                 <div
                     onMouseLeave={() => setDropdownOpen(false)}
-                    className="absolute right-0 mt-2 w-36 rounded-xl border border-slate-200 bg-white p-1 text-xs font-medium shadow-xl dark:border-slate-800 dark:bg-slate-900 z-50 animate-in fade-in zoom-in-95 duration-100"
+                    className="absolute right-0 mt-2 w-36 rounded-xl border border-slate-200 bg-white p-1 text-xs font-medium shadow-xl dark:bg-slate-900 z-50 animate-in fade-in zoom-in-95 duration-100"
                 >
                     <button
                         type="button"
@@ -76,8 +76,8 @@ export default function ThemeToggle() {
                         }}
                         className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition ${
                             theme === 'light'
-                                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 font-semibold'
-                                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                                ? 'bg-indigo-50 text-indigo-700 dark:text-indigo-300 font-semibold'
+                                : 'text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                     >
                         <Sun className="h-3.5 w-3.5 text-amber-500" />
@@ -92,8 +92,8 @@ export default function ThemeToggle() {
                         }}
                         className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition ${
                             theme === 'dark'
-                                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 font-semibold'
-                                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                                ? 'bg-indigo-50 text-indigo-700 dark:text-indigo-300 font-semibold'
+                                : 'text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                     >
                         <Moon className="h-3.5 w-3.5 text-indigo-400" />
@@ -108,8 +108,8 @@ export default function ThemeToggle() {
                         }}
                         className={`flex w-full items-center gap-2.5 rounded-lg px-2.5 py-1.5 transition ${
                             theme === 'system'
-                                ? 'bg-indigo-50 text-indigo-700 dark:bg-indigo-950/60 dark:text-indigo-300 font-semibold'
-                                : 'text-slate-700 hover:bg-slate-100 dark:text-slate-300 dark:hover:bg-slate-800'
+                                ? 'bg-indigo-50 text-indigo-700 dark:text-indigo-300 font-semibold'
+                                : 'text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800'
                         }`}
                     >
                         <Laptop className="h-3.5 w-3.5 text-slate-500 dark:text-slate-400" />

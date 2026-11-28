@@ -437,7 +437,7 @@ export default function Import({
                 );
             default:
                 return (
-                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-400 border border-slate-500/20">
+                    <span className="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slate-500/10 text-slate-500 dark:text-slate-400 border border-slate-500/20">
                         {status}
                     </span>
                 );
@@ -448,19 +448,19 @@ export default function Import({
         switch (type.toLowerCase()) {
             case 'in':
                 return (
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
+                    <span className="px-2 py-0.5 rounded text-[0.6875rem] font-bold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">
                         IN
                     </span>
                 );
             case 'out':
                 return (
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
+                    <span className="px-2 py-0.5 rounded text-[0.6875rem] font-bold bg-amber-500/15 text-amber-400 border border-amber-500/30">
                         OUT
                     </span>
                 );
             default:
                 return (
-                    <span className="px-2 py-0.5 rounded text-[11px] font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">
+                    <span className="px-2 py-0.5 rounded text-[0.6875rem] font-bold bg-sky-500/15 text-sky-400 border border-sky-500/30">
                         AUTO
                     </span>
                 );
@@ -469,33 +469,33 @@ export default function Import({
 
     return (
         <AuthenticatedLayout title="Biometric Attendance Ingestion" backUrl="/attendance/daily">
-            <div className="max-w-7xl mx-auto space-y-4 md:space-y-5">
+            <div className="w-full space-y-2.5 fhd:space-y-5">
                 {/* Header Subnavigation Bar */}
-                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pb-3 border-b border-slate-800/80">
-                    <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-cyan-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-lg shadow-indigo-500/20 shrink-0">
-                            <Fingerprint className="w-5 h-5 text-white" />
+                <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-2.5 fhd:gap-3 pb-2 fhd:pb-3 border-b border-slate-200 dark:border-slate-800/80">
+                    <div className="flex items-center gap-2.5 fhd:gap-3">
+                        <div className="w-8 h-8 fhd:w-9 fhd:h-9 rounded-lg fhd:rounded-xl bg-gradient-to-tr from-cyan-600 via-indigo-600 to-purple-600 flex items-center justify-center shadow-md fhd:shadow-lg shadow-indigo-500/20 shrink-0">
+                            <Fingerprint className="w-4 h-4 fhd:w-5 fhd:h-5 text-slate-900 dark:text-white" />
                         </div>
                         <div>
                             <div className="flex flex-wrap items-center gap-2">
-                                <h1 className="text-lg font-bold tracking-tight text-white">
+                                <h1 className="text-base sm:text-lg font-bold tracking-tight text-slate-900 dark:text-white leading-tight">
                                     Biometric Attendance Ingestion
                                 </h1>
-                                <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
+                                <span className="text-[0.6875rem] font-semibold px-2 py-0.5 rounded-full bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">
                                     M02 Phase 2
                                 </span>
                                 {/* Simple Active Ingestion Configuration indicator */}
                                 <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-xs bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">
                                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse" />
-                                    <span className="text-slate-400 font-normal">Active Config:</span>
-                                    <strong className="text-white font-semibold">
+                                    <span className="text-slate-500 dark:text-slate-400 font-normal">Active Config:</span>
+                                    <strong className="text-slate-900 dark:text-white font-semibold">
                                         {currentActiveProfile
                                             ? `${currentActiveProfile.name} (${currentActiveProfile.device_brand.toUpperCase()})`
                                             : (currentStandardAdapter?.name ?? 'ZKTeco Standard DAT')}
                                     </strong>
                                 </span>
                             </div>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 Direct USB/CSV/Excel upload, ZKTeco biometric log parser, and punch validation pipeline
                             </p>
                         </div>
@@ -513,28 +513,28 @@ export default function Import({
                         )}
                         <Link
                             href="/attendance/daily"
-                            className="text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition flex items-center gap-1.5"
+                            className="text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/85 transition flex items-center gap-1.5"
                         >
                             <Clock className="w-3.5 h-3.5 text-indigo-400" />
                             Daily Attendance Ledger
                         </Link>
                         <Link
                             href="/shifts"
-                            className="text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition flex items-center gap-1.5"
+                            className="text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/85 transition flex items-center gap-1.5"
                         >
                             <Clock className="w-3.5 h-3.5 text-indigo-400" />
                             Shifts Roster
                         </Link>
                         <Link
                             href="/work-calendar"
-                            className="text-xs font-medium text-slate-300 hover:text-white px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 bg-slate-900/60 transition flex items-center gap-1.5"
+                            className="text-xs font-medium text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900/85 transition flex items-center gap-1.5"
                         >
                             <Calendar className="w-3.5 h-3.5 text-indigo-400" />
                             Work Calendar
                         </Link>
                         <Link
                             href="/employees"
-                            className="text-xs font-medium text-slate-400 hover:text-slate-200 px-3 py-1.5 rounded-lg border border-slate-800 hover:border-slate-700 transition"
+                            className="text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:border-slate-700 transition"
                         >
                             Employees Directory
                         </Link>
@@ -543,23 +543,23 @@ export default function Import({
 
                 {/* Metric Summary Cards - Compact Single Line */}
                 <div className="grid grid-cols-2 lg:grid-cols-5 gap-2.5">
-                    <div className="px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm flex items-center justify-between gap-2 hover:border-slate-700 transition">
+                    <div className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 backdrop-blur-sm flex items-center justify-between gap-2 hover:border-slate-300 dark:border-slate-700 transition">
                         <div className="flex items-center gap-2 min-w-0">
                             <Database className="w-4 h-4 text-indigo-400 shrink-0" />
-                            <span className="text-xs text-slate-400 truncate">Ingested Punches</span>
+                            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">Ingested Punches</span>
                         </div>
-                        <span className="text-sm font-bold text-white shrink-0">{stats.total_logs.toLocaleString()}</span>
+                        <span className="text-sm font-bold text-slate-900 dark:text-white shrink-0">{stats.total_logs.toLocaleString()}</span>
                     </div>
 
-                    <div className="px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm flex items-center justify-between gap-2 hover:border-slate-700 transition">
+                    <div className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 backdrop-blur-sm flex items-center justify-between gap-2 hover:border-slate-300 dark:border-slate-700 transition">
                         <div className="flex items-center gap-2 min-w-0">
                             <HardDrive className="w-4 h-4 text-cyan-400 shrink-0" />
-                            <span className="text-xs text-slate-400 truncate">Import Batches</span>
+                            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">Import Batches</span>
                         </div>
                         <div className="flex items-center gap-1.5 shrink-0">
-                            <span className="text-sm font-bold text-white">{stats.total_imports}</span>
+                            <span className="text-sm font-bold text-slate-900 dark:text-white">{stats.total_imports}</span>
                             {stats.last_import_status && stats.last_import_status !== 'none' && (
-                                <span className="text-[10px] text-slate-500">({stats.last_import_status})</span>
+                                <span className="text-[0.625rem] text-slate-500">({stats.last_import_status})</span>
                             )}
                         </div>
                     </div>
@@ -585,19 +585,19 @@ export default function Import({
                             <span className="text-sm font-bold text-amber-400">
                                 {stats.pending_staging_punches ?? 0}
                             </span>
-                            <span className="text-[10px] text-slate-500">pending</span>
+                            <span className="text-[0.625rem] text-slate-500">pending</span>
                             {Boolean(stats.failed_staging_punches && stats.failed_staging_punches > 0) && (
-                                <span className="text-[10px] text-rose-400 bg-rose-500/20 border border-rose-500/30 px-1.5 py-0.5 rounded-full font-semibold ml-0.5" title="Failed staging punches awaiting mapping or retry">
+                                <span className="text-[0.625rem] text-rose-400 bg-rose-500/20 border border-rose-500/30 px-1.5 py-0.5 rounded-full font-semibold ml-0.5" title="Failed staging punches awaiting mapping or retry">
                                     {stats.failed_staging_punches} failed
                                 </span>
                             )}
                         </div>
                     </div>
 
-                    <div className="px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm flex items-center justify-between gap-2 hover:border-slate-700 transition">
+                    <div className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 backdrop-blur-sm flex items-center justify-between gap-2 hover:border-slate-300 dark:border-slate-700 transition">
                         <div className="flex items-center gap-2 min-w-0">
                             <Users className="w-4 h-4 text-amber-400 shrink-0" />
-                            <span className="text-xs text-slate-400 truncate">Missing PINs</span>
+                            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">Missing PINs</span>
                         </div>
                         <span className="text-sm font-bold text-amber-400 shrink-0">
                             {stats.unmapped_employees_count}
@@ -605,19 +605,19 @@ export default function Import({
                         </span>
                     </div>
 
-                    <div className="px-3.5 py-2.5 rounded-xl bg-slate-900/60 border border-slate-800/80 backdrop-blur-sm flex items-center justify-between gap-2 hover:border-slate-700 transition">
+                    <div className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800/80 backdrop-blur-sm flex items-center justify-between gap-2 hover:border-slate-300 dark:border-slate-700 transition">
                         <div className="flex items-center gap-2 min-w-0">
                             <Cpu className="w-4 h-4 text-purple-400 shrink-0" />
-                            <span className="text-xs text-slate-400 truncate">Adapters</span>
+                            <span className="text-xs text-slate-500 dark:text-slate-400 truncate">Adapters</span>
                         </div>
-                        <span className="text-sm font-bold text-white shrink-0">{adapters.length}</span>
+                        <span className="text-sm font-bold text-slate-900 dark:text-white shrink-0">{adapters.length}</span>
                     </div>
                 </div>
 
                 {/* Import Workflow Container */}
-                <div className="p-4 md:p-5 rounded-2xl bg-slate-900/50 border border-slate-800/80 backdrop-blur-md shadow-2xl relative">
+                <div className="p-4 md:p-5 rounded-2xl bg-white dark:bg-slate-900/50 border border-slate-200 dark:border-slate-800/80 backdrop-blur-md shadow-2xl relative">
                     {/* Workflow Source Mode Selector Tabs */}
-                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-800/80 mb-4">
+                    <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800/80 mb-4">
                         <div className="flex items-center gap-2">
                             <button
                                 type="button"
@@ -654,7 +654,7 @@ export default function Import({
                                 Sync from Staging DB
                                 {stats.pending_staging_punches !== undefined && stats.pending_staging_punches > 0 && (
                                     <span
-                                        className={`px-1.5 py-0.2 rounded-full text-[10px] font-bold ${
+                                        className={`px-1.5 py-0.2 rounded-full text-[0.625rem] font-bold ${
                                             activeTab === 'staging'
                                                 ? 'bg-slate-950 text-amber-400'
                                                 : 'bg-amber-500 text-slate-950'
@@ -669,35 +669,35 @@ export default function Import({
                         {/* Format template download shortcut & format switcher (File tab only) */}
                         {activeTab === 'file' && (
                             <div className="flex flex-wrap items-center gap-1.5 shrink-0">
-                                <span className="text-[11px] text-slate-400">Templates:</span>
+                                <span className="text-[0.6875rem] text-slate-500 dark:text-slate-400">Templates:</span>
                                 <a
                                     href="/attendance/import/template/zkteco"
-                                    className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 border border-slate-700/50"
+                                    className="text-[0.6875rem] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 border border-slate-300 dark:border-slate-700/50"
                                 >
                                     <Download className="w-3 h-3 text-cyan-400" /> ZKTeco
                                 </a>
                                 <a
                                     href="/attendance/import/template/hikvision"
-                                    className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 border border-slate-700/50"
+                                    className="text-[0.6875rem] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 border border-slate-300 dark:border-slate-700/50"
                                 >
                                     <Download className="w-3 h-3 text-blue-400" /> Hikvision
                                 </a>
                                 <a
                                     href="/attendance/import/template/realand"
-                                    className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 border border-slate-700/50"
+                                    className="text-[0.6875rem] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 border border-slate-300 dark:border-slate-700/50"
                                 >
                                     <Download className="w-3 h-3 text-indigo-400" /> Realand
                                 </a>
                                 <a
                                     href="/attendance/import/template/csv"
-                                    className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 border border-slate-700/50"
+                                    className="text-[0.6875rem] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 border border-slate-300 dark:border-slate-700/50"
                                 >
                                     <Download className="w-3 h-3 text-emerald-400" /> CSV
                                 </a>
                                 <button
                                     type="button"
                                     onClick={() => setShowAdapterOverride(!showAdapterOverride)}
-                                    className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white transition flex items-center gap-1 border border-slate-700 ml-1"
+                                    className="text-[0.6875rem] font-medium px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white transition flex items-center gap-1 border border-slate-300 dark:border-slate-700 ml-1"
                                 >
                                     <Cpu className="w-3 h-3 text-indigo-400" />
                                     {showAdapterOverride ? 'Hide Formats' : 'Change Format'}
@@ -719,9 +719,9 @@ export default function Import({
                         <>
                             {/* Optional Ad-hoc Adapter Override */}
                             {showAdapterOverride && (
-                                <div className="mb-4 p-3.5 rounded-xl bg-slate-950/60 border border-slate-800 space-y-2.5">
-                                    <div className="flex items-center justify-between text-xs text-slate-400">
-                                        <span className="font-semibold text-slate-300">Override Ingestion Format (Ad-hoc)</span>
+                                <div className="mb-4 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2.5">
+                                    <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                                        <span className="font-semibold text-slate-700 dark:text-slate-300">Override Ingestion Format (Ad-hoc)</span>
                                         <span>Overrides default format for this upload only</span>
                                     </div>
                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
@@ -742,10 +742,10 @@ export default function Import({
                                                     }`}
                                                 >
                                                     <div className="flex items-center justify-between">
-                                                        <span className="uppercase text-[10px] font-bold text-blue-400">{prof.device_brand}</span>
+                                                        <span className="uppercase text-[0.625rem] font-bold text-blue-400">{prof.device_brand}</span>
                                                         {isSelected && <Check className="w-3.5 h-3.5 text-blue-400" />}
                                                     </div>
-                                                    <div className="font-medium text-white truncate mt-1">{prof.name}</div>
+                                                    <div className="font-medium text-slate-900 dark:text-white truncate mt-1">{prof.name}</div>
                                                 </div>
                                             );
                                         })}
@@ -766,10 +766,10 @@ export default function Import({
                                                     }`}
                                                 >
                                                     <div className="flex items-center justify-between">
-                                                        <span className="uppercase text-[10px] font-bold text-indigo-400">{adap.badge}</span>
+                                                        <span className="uppercase text-[0.625rem] font-bold text-indigo-400">{adap.badge}</span>
                                                         {isSelected && <Check className="w-3.5 h-3.5 text-indigo-400" />}
                                                     </div>
-                                                    <div className="font-medium text-white truncate mt-1">{adap.name}</div>
+                                                    <div className="font-medium text-slate-900 dark:text-white truncate mt-1">{adap.name}</div>
                                                 </div>
                                             );
                                         })}
@@ -779,7 +779,7 @@ export default function Import({
 
                             {/* Upload File & Ingestion Settings */}
                             <div className="space-y-2.5">
-                                <label className="text-xs font-semibold uppercase tracking-wider text-slate-400">
+                                <label className="text-xs font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
                                     Upload File & Ingestion Settings
                                 </label>
 
@@ -819,10 +819,10 @@ export default function Import({
                                                     <FileText className="w-6 h-6" />
                                                 </div>
                                                 <div>
-                                                    <span className="text-sm font-bold text-white">
+                                                    <span className="text-sm font-bold text-slate-900 dark:text-white">
                                                         {selectedFile.name}
                                                     </span>
-                                                    <span className="text-xs text-slate-400 ml-2">
+                                                    <span className="text-xs text-slate-500 dark:text-slate-400 ml-2">
                                                         ({(selectedFile.size / 1024).toFixed(1)} KB)
                                                     </span>
                                                 </div>
@@ -832,11 +832,11 @@ export default function Import({
                                             </div>
                                         ) : (
                                             <div className="flex flex-col items-center gap-2">
-                                                <div className="w-12 h-12 rounded-2xl bg-slate-900 border border-slate-800 flex items-center justify-center text-slate-400 shadow-inner">
+                                                <div className="w-12 h-12 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center text-slate-500 dark:text-slate-400 shadow-inner">
                                                     <UploadCloud className="w-6 h-6 text-indigo-400" />
                                                 </div>
                                                 <div>
-                                                    <span className="text-sm font-semibold text-slate-200">
+                                                    <span className="text-sm font-semibold text-slate-800 dark:text-slate-200">
                                                         Drag & drop your biometric punch file here
                                                     </span>
                                                     <p className="text-xs text-slate-500 mt-0.5">
@@ -848,17 +848,17 @@ export default function Import({
                                     </div>
 
                                     {/* Optional terminal settings */}
-                                    <div className="p-5 rounded-2xl bg-slate-950/40 border border-slate-800 space-y-4 flex flex-col justify-between">
+                                    <div className="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/40 border border-slate-200 dark:border-slate-800 space-y-4 flex flex-col justify-between">
                                         <div>
-                                            <h4 className="text-xs font-semibold text-slate-300">
+                                            <h4 className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                                                 Terminal / Device Details
                                             </h4>
-                                            <p className="text-[11px] text-slate-500 mt-0.5">
+                                            <p className="text-[0.6875rem] text-slate-500 mt-0.5">
                                                 Assign an optional terminal serial or branch location identifier.
                                             </p>
 
                                             <div className="mt-3">
-                                                <label className="text-[11px] font-medium text-slate-400">
+                                                <label className="text-[0.6875rem] font-medium text-slate-500 dark:text-slate-400">
                                                     Device Identifier (Optional)
                                                 </label>
                                                 <input
@@ -866,7 +866,7 @@ export default function Import({
                                                     value={deviceIdInput}
                                                     onChange={(e) => setDeviceIdInput(e.target.value)}
                                                     placeholder="e.g. ZK-LOBBY-01"
-                                                    className="mt-1 w-full text-xs px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 focus:border-indigo-500 focus:outline-none text-slate-200 placeholder:text-slate-600 font-mono"
+                                                    className="mt-1 w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:outline-none text-slate-800 dark:text-slate-200 placeholder:text-slate-600 font-mono"
                                                 />
                                             </div>
                                         </div>
@@ -898,14 +898,14 @@ export default function Import({
                     {/* TAB 2: DIRECT DATABASE STAGING WORKFLOW */}
                     {activeTab === 'staging' && (
                         <div className="space-y-4">
-                            <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800 space-y-4">
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-800/80 pb-3">
+                            <div className="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-4">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-200 dark:border-slate-800/80 pb-3">
                                     <div>
-                                        <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                                        <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                             <Database className="w-4 h-4 text-amber-400" />
                                             Direct Database Staging Punch Buffer
                                         </h3>
-                                        <p className="text-xs text-slate-400 mt-0.5">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                             Synchronize records pushed into <code className="text-amber-400 font-mono">raw_biometric_punches</code> by background daemons or direct database jobs.
                                         </p>
                                     </div>
@@ -959,7 +959,7 @@ export default function Import({
                                 <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
                                     {/* Profile Selector */}
                                     <div>
-                                        <label htmlFor="staging-profile-id" className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+                                        <label htmlFor="staging-profile-id" className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
                                             Biometric Profile Mapping
                                         </label>
                                         <select
@@ -967,7 +967,7 @@ export default function Import({
                                             name="profile_id"
                                             value={stagingProfileId}
                                             onChange={(e) => setStagingProfileId(e.target.value)}
-                                            className="w-full text-xs px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 focus:border-amber-500 focus:outline-none text-slate-200"
+                                            className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-amber-500 focus:outline-none text-slate-800 dark:text-slate-200"
                                         >
                                             <option value="">Default Column Config</option>
                                             {profiles.map((p) => (
@@ -980,7 +980,7 @@ export default function Import({
 
                                     {/* Date From */}
                                     <div>
-                                        <label htmlFor="staging-start-date" className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+                                        <label htmlFor="staging-start-date" className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
                                             Start Date (Optional)
                                         </label>
                                         <input
@@ -989,13 +989,13 @@ export default function Import({
                                             type="date"
                                             value={stagingStartDate}
                                             onChange={(e) => setStagingStartDate(e.target.value)}
-                                            className="w-full text-xs px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 focus:border-amber-500 focus:outline-none text-slate-200"
+                                            className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-amber-500 focus:outline-none text-slate-800 dark:text-slate-200"
                                         />
                                     </div>
 
                                     {/* Date To */}
                                     <div>
-                                        <label htmlFor="staging-end-date" className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+                                        <label htmlFor="staging-end-date" className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
                                             End Date (Optional)
                                         </label>
                                         <input
@@ -1004,13 +1004,13 @@ export default function Import({
                                             type="date"
                                             value={stagingEndDate}
                                             onChange={(e) => setStagingEndDate(e.target.value)}
-                                            className="w-full text-xs px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 focus:border-amber-500 focus:outline-none text-slate-200"
+                                            className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-amber-500 focus:outline-none text-slate-800 dark:text-slate-200"
                                         />
                                     </div>
 
                                     {/* Device SN filter */}
                                     <div>
-                                        <label htmlFor="staging-device-sn" className="text-[11px] font-semibold uppercase tracking-wider text-slate-400 block mb-1">
+                                        <label htmlFor="staging-device-sn" className="text-[0.6875rem] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400 block mb-1">
                                             Terminal / Device SN
                                         </label>
                                         <input
@@ -1020,21 +1020,21 @@ export default function Import({
                                             value={stagingDeviceSn}
                                             onChange={(e) => setStagingDeviceSn(e.target.value)}
                                             placeholder="e.g. ZK-LOBBY-01 (All)"
-                                            className="w-full text-xs px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 focus:border-amber-500 focus:outline-none text-slate-200 font-mono placeholder:text-slate-600"
+                                            className="w-full text-xs px-3 py-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 focus:border-amber-500 focus:outline-none text-slate-800 dark:text-slate-200 font-mono placeholder:text-slate-600"
                                         />
                                     </div>
                                 </div>
 
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2">
                                     <div className="flex items-center gap-3">
-                                        <label htmlFor="staging-buffer-status" className="text-xs text-slate-400 flex items-center gap-1.5">
+                                        <label htmlFor="staging-buffer-status" className="text-xs text-slate-500 dark:text-slate-400 flex items-center gap-1.5">
                                             <span>Buffer Status:</span>
                                             <select
                                                 id="staging-buffer-status"
                                                 name="staging_status"
                                                 value={stagingStatus}
                                                 onChange={(e) => setStagingStatus(e.target.value)}
-                                                className="text-xs px-2.5 py-1 rounded-lg bg-slate-900 border border-slate-800 text-slate-300 focus:border-amber-500 focus:outline-none font-medium"
+                                                className="text-xs px-2.5 py-1 rounded-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 focus:border-amber-500 focus:outline-none font-medium"
                                             >
                                                 <option value="pending">Pending Only (Unsynced)</option>
                                                 <option value="all">All Records</option>
@@ -1087,21 +1087,21 @@ export default function Import({
 
                     {/* Step 3: Live Preview & Validation Grid */}
                     {previewData && (
-                        <div className="mt-8 pt-6 border-t border-slate-800 space-y-4 animate-in fade-in duration-300">
+                        <div className="mt-8 pt-6 border-t border-slate-200 dark:border-slate-800 space-y-4 animate-in fade-in duration-300">
                             <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
                                 <div>
-                                    <h3 className="text-base font-bold text-white flex items-center gap-2">
+                                    <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                         <CheckCircle2 className="w-5 h-5 text-emerald-400" />
                                         Punch Validation Preview
                                     </h3>
-                                    <p className="text-xs text-slate-400">
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">
                                         Review detected attendance records and employee matching before saving to database.
                                     </p>
                                 </div>
 
                                 <div className="flex items-center gap-3">
                                     <div className="flex items-center gap-2 text-xs">
-                                        <span className="px-2.5 py-1 rounded-lg bg-slate-800 text-slate-300 font-mono">
+                                        <span className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 font-mono">
                                             Total: {previewData.total_rows}
                                         </span>
                                         {previewData.ready_count !== undefined ? (
@@ -1115,7 +1115,7 @@ export default function Import({
                                         )}
                                         {(previewData.duplicate_count ?? 0) > 0 && (
                                             <span
-                                                className="px-2.5 py-1 rounded-lg bg-slate-800/80 text-slate-400 font-mono border border-slate-700/60"
+                                                className="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800/80 text-slate-500 dark:text-slate-400 font-mono border border-slate-300 dark:border-slate-700/60"
                                                 title="Punches that already exist in attendance logs or duplicate in this batch"
                                             >
                                                 In Logs / Duplicate: {previewData.duplicate_count}
@@ -1171,7 +1171,7 @@ export default function Import({
                                                 key={item.biometric_id}
                                                 type="button"
                                                 onClick={() => openMapModal(item.biometric_id)}
-                                                className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/30 text-[11px] font-mono flex items-center gap-1"
+                                                className="px-2.5 py-1 rounded-lg bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-500/30 text-[0.6875rem] font-mono flex items-center gap-1"
                                                 title={`Map biometric ID ${item.biometric_id} to an employee`}
                                             >
                                                 Map #{item.biometric_id} ({item.occurrences}x) →
@@ -1182,9 +1182,10 @@ export default function Import({
                             )}
 
                             {/* Preview Grid Table */}
-                            <div className="rounded-2xl border border-slate-800 overflow-hidden bg-slate-950/60 max-h-96 overflow-y-auto">
-                                <table className="w-full text-left text-xs text-slate-300">
-                                    <thead className="bg-slate-900/80 text-slate-400 uppercase text-[10px] tracking-wider sticky top-0 backdrop-blur-sm border-b border-slate-800">
+                            <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden bg-slate-50 dark:bg-slate-950/60 max-h-96 overflow-y-auto">
+                                <div className="overflow-x-auto max-h-[60vh] overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                                <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
+                                    <thead className="bg-white dark:bg-slate-900/85 text-slate-500 dark:text-slate-400 uppercase text-[0.625rem] tracking-wider sticky top-0 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
                                         <tr>
                                             <th className="py-3 px-4">Line</th>
                                             <th className="py-3 px-4">Biometric ID</th>
@@ -1195,29 +1196,29 @@ export default function Import({
                                             <th className="py-3 px-4 text-right">Status</th>
                                         </tr>
                                     </thead>
-                                    <tbody className="divide-y divide-slate-800/60">
+                                    <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60">
                                         {previewData.preview_rows.map((row, idx) => (
                                             <tr
                                                 key={idx}
-                                                className="hover:bg-slate-900/40 transition"
+                                                className="hover:bg-slate-50 dark:hover:bg-slate-900/40 transition"
                                             >
                                                 <td className="py-2.5 px-4 font-mono text-slate-500">
                                                     #{row.line_number}
                                                 </td>
-                                                <td className="py-2.5 px-4 font-mono font-bold text-slate-200">
+                                                <td className="py-2.5 px-4 font-mono font-bold text-slate-800 dark:text-slate-200">
                                                     {row.biometric_id}
                                                 </td>
                                                 <td className="py-2.5 px-4">
                                                     {row.matched_employee ? (
                                                         <div className="flex items-center gap-2">
-                                                            <div className="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-[10px]">
+                                                            <div className="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-300 flex items-center justify-center font-bold text-[0.625rem]">
                                                                 {row.matched_employee.full_name.charAt(0)}
                                                             </div>
                                                             <div>
-                                                                <span className="font-semibold text-slate-100 block">
+                                                                <span className="font-semibold text-slate-900 dark:text-slate-100 block">
                                                                     {row.matched_employee.full_name}
                                                                 </span>
-                                                                <span className="text-[10px] text-slate-400 font-mono">
+                                                                <span className="text-[0.625rem] text-slate-500 dark:text-slate-400 font-mono">
                                                                     {row.matched_employee.emp_no} • {row.matched_employee.department}
                                                                 </span>
                                                             </div>
@@ -1226,35 +1227,35 @@ export default function Import({
                                                         <button
                                                             type="button"
                                                             onClick={() => openMapModal(row.biometric_id)}
-                                                            className="text-amber-400 hover:text-amber-300 underline font-medium text-[11px]"
+                                                            className="text-amber-400 hover:text-amber-300 underline font-medium text-[0.6875rem]"
                                                         >
                                                             Unassigned (Click to map)
                                                         </button>
                                                     )}
                                                 </td>
-                                                <td className="py-2.5 px-4 font-mono text-slate-300">
+                                                <td className="py-2.5 px-4 font-mono text-slate-700 dark:text-slate-300">
                                                     {row.punch_datetime}
                                                 </td>
                                                 <td className="py-2.5 px-4">
                                                     {getPunchBadge(row.punch_type)}
                                                 </td>
-                                                <td className="py-2.5 px-4 font-mono text-slate-400 text-[11px]">
+                                                <td className="py-2.5 px-4 font-mono text-slate-500 dark:text-slate-400 text-[0.6875rem]">
                                                     {row.device_id || '—'}
                                                 </td>
                                                 <td className="py-2.5 px-4 text-right">
                                                     {row.status === 'ready' && (
-                                                        <span className="text-emerald-400 font-semibold text-[11px]">
+                                                        <span className="text-emerald-400 font-semibold text-[0.6875rem]">
                                                             ✓ Ready
                                                         </span>
                                                     )}
                                                     {row.status === 'unmapped' && (
-                                                        <span className="text-amber-400 font-semibold text-[11px]">
+                                                        <span className="text-amber-400 font-semibold text-[0.6875rem]">
                                                             ⚠ Unmapped
                                                         </span>
                                                     )}
                                                     {row.status === 'duplicate' && (
                                                         <span
-                                                            className="text-slate-400 font-medium text-[11px] bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700/60"
+                                                            className="text-slate-500 dark:text-slate-400 font-medium text-[0.6875rem] bg-slate-100 dark:bg-slate-800/80 px-2 py-0.5 rounded border border-slate-300 dark:border-slate-700/60"
                                                             title="Already present in attendance logs or duplicate in batch"
                                                         >
                                                             In Logs / Duplicate
@@ -1265,24 +1266,25 @@ export default function Import({
                                         ))}
                                     </tbody>
                                 </table>
+                                </div>
                             </div>
                         </div>
                     )}
                 </div>
 
                 {/* Past Ingestion History */}
-                <div className="p-6 md:p-8 rounded-3xl bg-slate-900/40 border border-slate-800/80 backdrop-blur-md space-y-4">
+                <div className="p-4 md:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/40 border border-slate-200 dark:border-slate-800/80 backdrop-blur-md space-y-4">
                     <div className="flex items-center justify-between">
                         <div>
-                            <h3 className="text-base font-bold text-white flex items-center gap-2">
+                            <h3 className="text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                 <Clock className="w-5 h-5 text-indigo-400" />
                                 Attendance Ingestion History & Audit Log
                             </h3>
-                            <p className="text-xs text-slate-400 mt-0.5">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                 Track past biometric imports and rollback erroneous batches if needed.
                             </p>
                         </div>
-                        <span className="text-xs font-mono text-slate-400">
+                        <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                             {imports.total} batch{imports.total === 1 ? '' : 'es'}
                         </span>
                     </div>
@@ -1292,9 +1294,10 @@ export default function Import({
                             No attendance files have been imported yet.
                         </div>
                     ) : (
-                        <div className="rounded-2xl border border-slate-800 overflow-hidden">
-                            <table className="w-full text-left text-xs text-slate-300">
-                                <thead className="bg-slate-900 text-slate-400 uppercase text-[10px] tracking-wider border-b border-slate-800">
+                        <div className="rounded-2xl border border-slate-200 dark:border-slate-800 overflow-hidden">
+                            <div className="overflow-x-auto max-h-[60vh] overflow-y-auto rounded-xl border border-slate-200 dark:border-slate-800">
+                            <table className="w-full text-left text-xs text-slate-700 dark:text-slate-300">
+                                <thead className="bg-white dark:bg-slate-900 text-slate-500 dark:text-slate-400 uppercase text-[0.625rem] tracking-wider border-b border-slate-200 dark:border-slate-800">
                                     <tr>
                                         <th className="py-3 px-4">Filename & Format</th>
                                         <th className="py-3 px-4">Uploaded By</th>
@@ -1304,11 +1307,11 @@ export default function Import({
                                         <th className="py-3 px-4 text-right">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody className="divide-y divide-slate-800/60 bg-slate-950/40">
+                                <tbody className="divide-y divide-slate-200 dark:divide-slate-800/60 bg-slate-50 dark:bg-slate-950/40">
                                     {imports.data.map((item) => (
-                                        <tr key={item.id} className="hover:bg-slate-900/30 transition">
+                                        <tr key={item.id} className="hover:bg-white dark:hover:bg-slate-900/30 transition">
                                             <td className="py-3 px-4">
-                                                <div className="font-semibold text-slate-200 flex items-center gap-1.5">
+                                                <div className="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
                                                     {item.profile ? (
                                                         <span className="text-cyan-400 flex items-center gap-1">
                                                             <Cpu className="w-3.5 h-3.5" />
@@ -1318,14 +1321,14 @@ export default function Import({
                                                         item.filename
                                                     )}
                                                 </div>
-                                                <div className="text-[10px] text-slate-500 uppercase tracking-wider font-mono">
+                                                <div className="text-[0.625rem] text-slate-500 uppercase tracking-wider font-mono">
                                                     {item.profile ? item.filename : item.adapter_type}
                                                 </div>
                                             </td>
-                                            <td className="py-3 px-4 text-slate-400">
+                                            <td className="py-3 px-4 text-slate-500 dark:text-slate-400">
                                                 {item.imported_by?.name || 'System / Admin'}
                                             </td>
-                                            <td className="py-3 px-4 font-mono text-slate-400">
+                                            <td className="py-3 px-4 font-mono text-slate-500 dark:text-slate-400">
                                                 {new Date(item.created_at).toLocaleString()}
                                             </td>
                                             <td className="py-3 px-4">
@@ -1358,6 +1361,7 @@ export default function Import({
                                     ))}
                                 </tbody>
                             </table>
+                            </div>
                         </div>
                     )}
                 </div>
@@ -1365,27 +1369,27 @@ export default function Import({
             {/* Modal: Quick Biometric ID Mapping */}
             {isMapModalOpen && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-                    <div className="w-full max-w-md bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
-                        <div className="flex items-center justify-between border-b border-slate-800 pb-3">
-                            <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                    <div className="w-full max-w-md md:max-w-lg bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
+                        <div className="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                            <h3 className="text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2">
                                 <Fingerprint className="w-4 h-4 text-cyan-400" />
                                 Map Biometric PIN #{mappingBioId}
                             </h3>
                             <button
                                 type="button"
                                 onClick={() => setIsMapModalOpen(false)}
-                                className="text-slate-400 hover:text-white"
+                                className="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                             >
                                 <X className="w-4 h-4" />
                             </button>
                         </div>
 
-                        <p className="text-xs text-slate-400">
-                            Assign device PIN <strong className="text-white font-mono">{mappingBioId}</strong> to an employee profile so punches automatically associate to them.
+                        <p className="text-xs text-slate-500 dark:text-slate-400">
+                            Assign device PIN <strong className="text-slate-900 dark:text-white font-mono">{mappingBioId}</strong> to an employee profile so punches automatically associate to them.
                         </p>
 
                         <div>
-                            <label className="text-[11px] font-medium text-slate-400">
+                            <label className="text-[0.6875rem] font-medium text-slate-500 dark:text-slate-400">
                                 Search & Select Employee
                             </label>
                             <div className="relative mt-1">
@@ -1398,12 +1402,12 @@ export default function Import({
                                     value={empSearch}
                                     onChange={(e) => setEmpSearch(e.target.value)}
                                     placeholder="Search by name or employee number..."
-                                    className="w-full text-xs pl-9 pr-3 py-2 rounded-xl bg-slate-950 border border-slate-800 focus:border-indigo-500 focus:outline-none text-slate-200 placeholder:text-slate-600"
+                                    className="w-full text-xs pl-9 pr-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 focus:outline-none text-slate-800 dark:text-slate-200 placeholder:text-slate-600"
                                 />
                             </div>
                         </div>
 
-                        <div className="max-h-48 overflow-y-auto space-y-1 rounded-xl border border-slate-800/80 p-2 bg-slate-950/40">
+                        <div className="max-h-48 overflow-y-auto space-y-1 rounded-xl border border-slate-200 dark:border-slate-800/80 p-2 bg-slate-50 dark:bg-slate-950/40">
                             {filteredEmployees.map((emp) => {
                                 const isSelected = selectedEmployeeId === emp.id;
                                 return (
@@ -1418,12 +1422,12 @@ export default function Import({
                                     >
                                         <div>
                                             <span className="font-semibold block">{emp.full_name}</span>
-                                            <span className="text-[10px] text-slate-500 font-mono">
+                                            <span className="text-[0.625rem] text-slate-500 font-mono">
                                                 {emp.emp_no} • {emp.department?.name || 'General'}
                                             </span>
                                         </div>
                                         {emp.biometric_device_id && (
-                                            <span className="text-[10px] font-mono text-slate-500">
+                                            <span className="text-[0.625rem] font-mono text-slate-500">
                                                 Current: #{emp.biometric_device_id}
                                             </span>
                                         )}
@@ -1436,7 +1440,7 @@ export default function Import({
                             <button
                                 type="button"
                                 onClick={() => setIsMapModalOpen(false)}
-                                className="px-3 py-1.5 rounded-xl text-xs text-slate-400 hover:text-white"
+                                className="px-3 py-1.5 rounded-xl text-xs text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                             >
                                 Cancel
                             </button>
@@ -1456,15 +1460,15 @@ export default function Import({
             {/* Modal: Delete / Rollback Confirmation */}
             {deletingImport && (
                 <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4">
-                    <div className="w-full max-w-sm bg-slate-900 border border-slate-800 rounded-3xl p-6 shadow-2xl space-y-4">
+                    <div className="w-full max-w-sm sm:max-w-md bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-2xl max-h-[90vh] overflow-y-auto space-y-4">
                         <div className="w-12 h-12 rounded-2xl bg-rose-500/15 text-rose-400 flex items-center justify-center mx-auto">
                             <Trash2 className="w-6 h-6" />
                         </div>
                         <div className="text-center">
-                            <h3 className="text-sm font-bold text-white">
+                            <h3 className="text-sm font-bold text-slate-900 dark:text-white">
                                 Rollback Attendance Import?
                             </h3>
-                            <p className="text-xs text-slate-400 mt-1">
+                            <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">
                                 Are you sure you want to rollback <strong>{deletingImport.filename}</strong>? All {deletingImport.processed_rows} imported attendance logs will be permanently removed.
                             </p>
                         </div>
@@ -1472,7 +1476,7 @@ export default function Import({
                             <button
                                 type="button"
                                 onClick={() => setDeletingImport(null)}
-                                className="px-4 py-2 rounded-xl text-xs font-medium text-slate-400 hover:text-white"
+                                className="px-4 py-2 rounded-xl text-xs font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
                             >
                                 Cancel
                             </button>
@@ -1490,10 +1494,10 @@ export default function Import({
 
             {/* Global Ingestion Processing Overlay */}
             {uploadForm.processing && (
-                <div className="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex flex-col items-center justify-center text-white p-4">
+                <div className="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950/70 backdrop-blur-sm flex flex-col items-center justify-center text-slate-900 dark:text-white p-4">
                     <Loader2 className="w-12 h-12 animate-spin text-emerald-400 mb-3" />
                     <p className="text-lg font-semibold">Committing Biometric Punches...</p>
-                    <p className="text-xs text-slate-400 mt-1">Safely inserting punch logs in chunked database transactions...</p>
+                    <p className="text-xs text-slate-500 dark:text-slate-400 mt-1">Safely inserting punch logs in chunked database transactions...</p>
                 </div>
             )}
 

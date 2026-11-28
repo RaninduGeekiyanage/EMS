@@ -256,7 +256,7 @@ export default function SuperAdminAccessControl({
             case 'DollarSign':
                 return <DollarSign className="w-5 h-5 text-amber-300" />;
             default:
-                return <Layers className="w-5 h-5 text-slate-400" />;
+                return <Layers className="w-5 h-5 text-slate-500 dark:text-slate-400" />;
         }
     };
 
@@ -264,40 +264,40 @@ export default function SuperAdminAccessControl({
         <AuthenticatedLayout title="Global Access Control & Permissions">
             <Head title="Global Access Control — Super Admin" />
 
-            <div className="p-4 sm:p-6 lg:p-8 space-y-6 max-w-7xl mx-auto">
+            <div className="space-y-2.5 fhd:space-y-4 w-full">
                 {/* Page Header */}
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex flex-col md:flex-row md:items-center justify-between gap-2.5 fhd:gap-4">
                     <div>
                         <div className="flex items-center gap-2">
-                            <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                            <span className="px-2 py-0.5 fhd:px-2.5 rounded-full text-[0.625rem] font-bold uppercase tracking-wider bg-amber-500/10 text-amber-400 border border-amber-500/20">
                                 Super Admin Platform Hub
                             </span>
-                            <span className="text-xs text-slate-500 font-mono">Domain RBAC Engine</span>
+                            <span className="text-[0.6875rem] fhd:text-xs text-slate-500 font-mono">Domain RBAC Engine</span>
                         </div>
-                        <h1 className="text-2xl font-bold text-white tracking-tight mt-1 flex items-center gap-2.5">
-                            <KeyRound className="w-6 h-6 text-indigo-400" />
+                        <h1 className="text-base sm:text-lg fhd:text-2xl font-bold text-slate-900 dark:text-white tracking-tight mt-0.5 fhd:mt-1 flex items-center gap-2 fhd:gap-2.5 leading-tight">
+                            <KeyRound className="w-5 h-5 fhd:w-6 fhd:h-6 text-indigo-400 shrink-0" />
                             Enterprise Access Control & Permissions
                         </h1>
-                        <p className="text-xs text-slate-400 mt-1">
+                        <p className="text-[0.6875rem] fhd:text-xs text-slate-500 dark:text-slate-400 mt-0.5 fhd:mt-1 leading-tight">
                             Manage organization boundary roles, granular direct permission grants, and dual-layer security policies.
                         </p>
                     </div>
 
                     {/* Company Selector Dropdown Card */}
-                    <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-2.5 flex items-center gap-3 shadow-lg min-w-[280px]">
+                    <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl fhd:rounded-2xl px-2.5 py-1.5 fhd:p-2.5 flex items-center gap-2.5 fhd:gap-3 shadow-sm fhd:shadow-lg min-w-[260px] fhd:min-w-[280px]">
                         <Building2 className="w-5 h-5 text-indigo-400 flex-shrink-0 ml-1.5" />
                         <div className="flex-1">
-                            <label htmlFor="company-select" className="text-[10px] uppercase font-bold text-slate-400 tracking-wider block">
+                            <label htmlFor="company-select" className="text-[0.625rem] uppercase font-bold text-slate-500 dark:text-slate-400 tracking-wider block">
                                 Target Company
                             </label>
                             <select
                                 id="company-select"
                                 value={selectedTenant?.id ?? ''}
                                 onChange={(e) => handleTenantChange(e.target.value)}
-                                className="w-full bg-transparent border-none p-0 text-sm font-semibold text-white focus:ring-0 cursor-pointer"
+                                className="w-full bg-transparent border-none p-0 text-sm font-semibold text-slate-900 dark:text-white focus:ring-0 cursor-pointer"
                             >
                                 {tenants.map((t) => (
-                                    <option key={t.id} value={t.id} className="bg-slate-900 text-white">
+                                    <option key={t.id} value={t.id} className="bg-white dark:bg-slate-900 text-slate-900 dark:text-white">
                                         {t.name} ({t.users_count} users) {t.is_active ? '' : '— [Inactive]'}
                                     </option>
                                 ))}
@@ -308,30 +308,30 @@ export default function SuperAdminAccessControl({
 
                 {/* Tenant Quick Info Strip */}
                 {selectedTenant && (
-                    <div className="bg-gradient-to-r from-slate-900 via-slate-900/95 to-slate-900/80 border border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
+                    <div className="bg-gradient-to-r from-white via-slate-50 to-slate-100 dark:from-slate-900 dark:via-slate-900/95 dark:to-slate-900/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-4">
                         <div className="flex items-center gap-3">
                             <div className="w-10 h-10 rounded-xl bg-indigo-600/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 font-bold">
                                 {selectedTenant.name.charAt(0)}
                             </div>
                             <div>
                                 <div className="flex items-center gap-2">
-                                    <h2 className="text-sm font-bold text-white">{selectedTenant.name}</h2>
-                                    <span className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-300 border border-slate-700">
+                                    <h2 className="text-sm font-bold text-slate-900 dark:text-white">{selectedTenant.name}</h2>
+                                    <span className="font-mono text-[0.625rem] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700">
                                         slug: {selectedTenant.slug}
                                     </span>
-                                    <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${selectedTenant.is_active ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
+                                    <span className={`text-[0.625rem] px-2 py-0.5 rounded-full font-semibold ${selectedTenant.is_active ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-red-500/10 text-red-400 border border-red-500/20'}`}>
                                         {selectedTenant.is_active ? 'Active Company' : 'Inactive'}
                                     </span>
                                 </div>
-                                <p className="text-xs text-slate-400 mt-0.5">
-                                    Total Users: <strong className="text-slate-200">{users.length}</strong> | AMS Module: <strong className={selectedTenant.is_ams_enabled ? 'text-emerald-400' : 'text-slate-500'}>{selectedTenant.is_ams_enabled ? 'Enabled' : 'Disabled'}</strong> | Payroll: <strong className={selectedTenant.is_payroll_enabled ? 'text-emerald-400' : 'text-slate-500'}>{selectedTenant.is_payroll_enabled ? 'Enabled' : 'Disabled'}</strong>
+                                <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+                                    Total Users: <strong className="text-slate-800 dark:text-slate-200">{users.length}</strong> | AMS Module: <strong className={selectedTenant.is_ams_enabled ? 'text-emerald-400' : 'text-slate-500'}>{selectedTenant.is_ams_enabled ? 'Enabled' : 'Disabled'}</strong> | Payroll: <strong className={selectedTenant.is_payroll_enabled ? 'text-emerald-400' : 'text-slate-500'}>{selectedTenant.is_payroll_enabled ? 'Enabled' : 'Disabled'}</strong>
                                 </p>
                             </div>
                         </div>
 
                         {/* Quick Stats Pill */}
                         <div className="flex items-center gap-2">
-                            <div className="px-3 py-1.5 rounded-xl bg-slate-800/80 border border-slate-700 text-xs text-slate-300">
+                            <div className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-300 dark:border-slate-700 text-xs text-slate-700 dark:text-slate-300">
                                 <span className="text-indigo-400 font-bold">{users.filter((u) => u.has_custom_overrides).length}</span> users with custom overrides
                             </div>
                         </div>
@@ -339,14 +339,14 @@ export default function SuperAdminAccessControl({
                 )}
 
                 {/* Master-Detail Content Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
                     {/* Left Column: User Directory */}
                     <div className="lg:col-span-4 space-y-4">
-                        <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 shadow-xl">
-                            <div className="flex items-center justify-between pb-3 border-b border-slate-800 mb-3">
+                        <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 shadow-xl">
+                            <div className="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800 mb-3">
                                 <div className="flex items-center gap-2">
                                     <Users className="w-4 h-4 text-indigo-400" />
-                                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                                    <h2 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                         Company Accounts ({filteredUsers.length})
                                     </h2>
                                 </div>
@@ -363,7 +363,7 @@ export default function SuperAdminAccessControl({
                                     placeholder="Search users by name or email..."
                                     value={userSearch}
                                     onChange={(e) => setUserSearch(e.target.value)}
-                                    className="w-full pl-9 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
+                                    className="w-full pl-9 pr-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-slate-200 placeholder-slate-500 focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500"
                                 />
                             </div>
 
@@ -403,21 +403,21 @@ export default function SuperAdminAccessControl({
                                                                 {u.name}
                                                             </p>
                                                             {u.is_company_owner && (
-                                                                <span className="text-[9px] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
+                                                                <span className="text-[0.5625rem] px-1.5 py-0.2 rounded bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
                                                                     Owner
                                                                 </span>
                                                             )}
                                                         </div>
-                                                        <p className="text-[10px] text-slate-400 truncate">{u.email}</p>
+                                                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 truncate">{u.email}</p>
                                                     </div>
                                                 </div>
 
                                                 <div className="flex flex-col items-end gap-1 flex-shrink-0">
-                                                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-slate-800/90 text-slate-300 font-medium border border-slate-700">
+                                                    <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800/90 text-slate-700 dark:text-slate-300 font-medium border border-slate-300 dark:border-slate-700">
                                                         {u.primary_role}
                                                     </span>
                                                     {u.has_custom_overrides && (
-                                                        <span className="text-[9px] text-indigo-400 font-bold flex items-center gap-0.5">
+                                                        <span className="text-[0.5625rem] text-indigo-400 font-bold flex items-center gap-0.5">
                                                             <Sparkles className="w-2.5 h-2.5" />
                                                             +{u.direct_permissions.length} overrides
                                                         </span>
@@ -434,28 +434,28 @@ export default function SuperAdminAccessControl({
                     {/* Right Column: Access Control Inspector */}
                     <div className="lg:col-span-8 space-y-4">
                         {activeUser ? (
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
+                            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 shadow-xl space-y-5">
                                 {/* Inspector Header */}
-                                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-800 gap-3">
+                                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-slate-200 dark:border-slate-800 gap-3">
                                     <div className="flex items-center gap-3">
                                         <div className="w-11 h-11 rounded-xl bg-gradient-to-tr from-indigo-600 to-sky-500 flex items-center justify-center text-white font-bold text-base shadow-lg shadow-indigo-500/20">
                                             {activeUser.name.charAt(0).toUpperCase()}
                                         </div>
                                         <div>
                                             <div className="flex items-center gap-2">
-                                                <h3 className="text-base font-bold text-white">{activeUser.name}</h3>
+                                                <h3 className="text-base font-bold text-slate-900 dark:text-white">{activeUser.name}</h3>
                                                 {activeUser.is_super_admin && (
-                                                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
+                                                    <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-bold border border-amber-500/30">
                                                         Super Admin
                                                     </span>
                                                 )}
                                                 {activeUser.is_company_owner && (
-                                                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30">
+                                                    <span className="text-[0.625rem] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30">
                                                         Company Owner
                                                     </span>
                                                 )}
                                             </div>
-                                            <p className="text-xs text-slate-400">{activeUser.email}</p>
+                                            <p className="text-xs text-slate-500 dark:text-slate-400">{activeUser.email}</p>
                                         </div>
                                     </div>
 
@@ -466,7 +466,7 @@ export default function SuperAdminAccessControl({
                                                 type="button"
                                                 onClick={handleResetToRole}
                                                 disabled={isResetting}
-                                                className="px-3 py-1.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-semibold transition border border-slate-700 flex items-center gap-1.5"
+                                                className="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs font-semibold transition border border-slate-300 dark:border-slate-700 flex items-center gap-1.5"
                                                 title="Revert all direct custom permissions back to the role defaults"
                                             >
                                                 <RotateCcw className={`w-3.5 h-3.5 ${isResetting ? 'animate-spin' : ''}`} />
@@ -497,7 +497,7 @@ export default function SuperAdminAccessControl({
                                             <Shield className="w-4 h-4 text-indigo-400" />
                                             Primary Organization Role
                                         </label>
-                                        <p className="text-xs text-slate-400 mt-0.5">
+                                        <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
                                             Sets the baseline permissions bundle. Direct permissions below allow granting extra capabilities.
                                         </p>
                                     </div>
@@ -507,7 +507,7 @@ export default function SuperAdminAccessControl({
                                             id="role-select"
                                             value={selectedRole}
                                             onChange={(e) => setSelectedRole(e.target.value)}
-                                            className="bg-slate-950 border border-indigo-500/40 text-white text-xs font-semibold rounded-xl px-3 py-2 focus:ring-1 focus:ring-indigo-500"
+                                            className="bg-slate-50 dark:bg-slate-950 border border-indigo-500/40 text-slate-900 dark:text-white text-xs font-semibold rounded-xl px-3 py-2 focus:ring-1 focus:ring-indigo-500"
                                         >
                                             {availableRoles.map((roleName) => (
                                                 <option key={roleName} value={roleName}>
@@ -522,8 +522,8 @@ export default function SuperAdminAccessControl({
                                 <div className="space-y-3 pt-2">
                                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                                         <div className="flex items-center gap-2">
-                                            <Sliders className="w-4 h-4 text-slate-400" />
-                                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-300">
+                                            <Sliders className="w-4 h-4 text-slate-500 dark:text-slate-400" />
+                                            <h4 className="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
                                                 Granular Permission Matrix ({Object.values(groupedPermissions).reduce((sum, domain) => sum + domain.permissions.length, 0)} Standard Capabilities)
                                             </h4>
                                         </div>
@@ -539,7 +539,7 @@ export default function SuperAdminAccessControl({
                                                 placeholder="Filter permissions..."
                                                 value={permSearch}
                                                 onChange={(e) => setPermSearch(e.target.value)}
-                                                className="w-full pl-8 pr-3 py-1.5 bg-slate-950 border border-slate-800 rounded-xl text-xs text-slate-200 placeholder-slate-500 focus:border-indigo-500"
+                                                className="w-full pl-8 pr-3 py-1.5 bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl text-xs text-slate-800 dark:text-slate-200 placeholder-slate-500 focus:border-indigo-500"
                                             />
                                         </div>
                                     </div>
@@ -588,14 +588,14 @@ export default function SuperAdminAccessControl({
                                             if (matchingPerms.length === 0) return null;
 
                                             return (
-                                                <div key={dKey} className="bg-slate-950/70 border border-slate-800/90 rounded-2xl p-4 space-y-3">
+                                                <div key={dKey} className="bg-slate-50 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/90 rounded-2xl p-4 space-y-3">
                                                     {/* Domain Card Header */}
-                                                    <div className="flex items-center justify-between pb-2 border-b border-slate-800/80">
+                                                    <div className="flex items-center justify-between pb-2 border-b border-slate-200 dark:border-slate-800/80">
                                                         <div className="flex items-center gap-2.5">
                                                             {renderDomainIcon(dVal.icon)}
                                                             <div>
-                                                                <h5 className="text-xs font-bold text-white">{dVal.name}</h5>
-                                                                <p className="text-[10px] text-slate-400">{dVal.description}</p>
+                                                                <h5 className="text-xs font-bold text-slate-900 dark:text-white">{dVal.name}</h5>
+                                                                <p className="text-[0.625rem] text-slate-500 dark:text-slate-400">{dVal.description}</p>
                                                             </div>
                                                         </div>
 
@@ -604,14 +604,14 @@ export default function SuperAdminAccessControl({
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleGrantAllInDomain(dVal.permissions)}
-                                                                className="px-2 py-0.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 text-[10px] font-semibold border border-indigo-500/30 transition"
+                                                                className="px-2 py-0.5 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-300 text-[0.625rem] font-semibold border border-indigo-500/30 transition"
                                                             >
                                                                 Grant All
                                                             </button>
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleRevokeAllInDomain(dVal.permissions)}
-                                                                className="px-2 py-0.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-400 text-[10px] font-semibold border border-slate-700 transition"
+                                                                className="px-2 py-0.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 text-slate-500 dark:text-slate-400 text-[0.625rem] font-semibold border border-slate-300 dark:border-slate-700 transition"
                                                             >
                                                                 Revoke Direct
                                                             </button>
@@ -643,29 +643,29 @@ export default function SuperAdminAccessControl({
                                                                                 {perm.name}
                                                                             </span>
                                                                             {perm.is_critical && (
-                                                                                <span className="text-[9px] px-1.5 py-0.2 rounded bg-red-500/10 text-red-400 font-bold border border-red-500/20">
+                                                                                <span className="text-[0.5625rem] px-1.5 py-0.2 rounded bg-red-500/10 text-red-400 font-bold border border-red-500/20">
                                                                                     High Privilege
                                                                                 </span>
                                                                             )}
                                                                         </div>
-                                                                        <p className="text-[10px] text-slate-400 mt-0.5 line-clamp-2">{perm.description}</p>
-                                                                        <p className="font-mono text-[9px] text-slate-500 mt-1">{perm.key}</p>
+                                                                        <p className="text-[0.625rem] text-slate-500 dark:text-slate-400 mt-0.5 line-clamp-2">{perm.description}</p>
+                                                                        <p className="font-mono text-[0.5625rem] text-slate-500 mt-1">{perm.key}</p>
                                                                     </div>
 
                                                                     {/* Status Pill & Switch */}
                                                                     <div className="flex flex-col items-end gap-1 flex-shrink-0 pt-0.5">
                                                                         {isInherited ? (
-                                                                            <span className="text-[9px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30 flex items-center gap-1">
+                                                                            <span className="text-[0.5625rem] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/30 flex items-center gap-1">
                                                                                 <CheckCircle2 className="w-3 h-3 text-emerald-400" />
                                                                                 Role Inherited
                                                                             </span>
                                                                         ) : isDirect ? (
-                                                                            <span className="text-[9px] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30 flex items-center gap-1">
+                                                                            <span className="text-[0.5625rem] px-2 py-0.5 rounded-full bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30 flex items-center gap-1">
                                                                                 <Sparkles className="w-3 h-3 text-indigo-400" />
                                                                                 Direct Grant
                                                                             </span>
                                                                         ) : (
-                                                                            <span className="text-[9px] px-2 py-0.5 rounded-full bg-slate-800 text-slate-500 font-medium border border-slate-700">
+                                                                            <span className="text-[0.5625rem] px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 font-medium border border-slate-300 dark:border-slate-700">
                                                                                 Disabled
                                                                             </span>
                                                                         )}
@@ -693,9 +693,9 @@ export default function SuperAdminAccessControl({
                                 </div>
                             </div>
                         ) : (
-                            <div className="bg-slate-900/90 border border-slate-800 rounded-2xl p-12 text-center text-slate-400 space-y-3">
+                            <div className="bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-2xl p-12 text-center text-slate-500 dark:text-slate-400 space-y-3">
                                 <Users className="w-12 h-12 mx-auto text-slate-600 animate-pulse" />
-                                <h3 className="text-sm font-bold text-slate-300">No User Selected</h3>
+                                <h3 className="text-sm font-bold text-slate-700 dark:text-slate-300">No User Selected</h3>
                                 <p className="text-xs text-slate-500">
                                     Please select a user from the directory on the left to inspect and configure access control policies.
                                 </p>
@@ -707,40 +707,40 @@ export default function SuperAdminAccessControl({
                 {/* Confirmation Diff Modal */}
                 {confirmModalOpen && activeUser && selectedTenant && (
                     <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-                        <div className="bg-slate-900 border border-slate-800 rounded-2xl max-w-lg w-full p-6 space-y-5 shadow-2xl">
-                            <div className="flex items-center gap-3 pb-3 border-b border-slate-800">
+                        <div className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl max-w-lg md:max-w-xl xl:max-w-2xl w-full p-6 space-y-5 shadow-2xl max-h-[90vh] overflow-y-auto">
+                            <div className="flex items-center gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
                                 <div className="w-10 h-10 rounded-xl bg-indigo-600/20 text-indigo-400 border border-indigo-500/30 flex items-center justify-center">
                                     <ShieldAlert className="w-5 h-5" />
                                 </div>
                                 <div>
-                                    <h3 className="text-sm font-bold text-white">Confirm Access Control Changes</h3>
-                                    <p className="text-xs text-slate-400">Review modifications for {activeUser.name}</p>
+                                    <h3 className="text-sm font-bold text-slate-900 dark:text-white">Confirm Access Control Changes</h3>
+                                    <p className="text-xs text-slate-500 dark:text-slate-400">Review modifications for {activeUser.name}</p>
                                 </div>
                             </div>
 
                             <div className="space-y-3 text-xs">
-                                <div className="bg-slate-950 p-3 rounded-xl border border-slate-800 space-y-2">
+                                <div className="bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
                                     <div className="flex justify-between items-center">
-                                        <span className="text-slate-400">Target User:</span>
-                                        <strong className="text-white">{activeUser.name} ({activeUser.email})</strong>
+                                        <span className="text-slate-500 dark:text-slate-400">Target User:</span>
+                                        <strong className="text-slate-900 dark:text-white">{activeUser.name} ({activeUser.email})</strong>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-slate-400">Company Scope:</span>
+                                        <span className="text-slate-500 dark:text-slate-400">Company Scope:</span>
                                         <strong className="text-indigo-400">{selectedTenant.name}</strong>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-slate-400">Assigned Role:</span>
+                                        <span className="text-slate-500 dark:text-slate-400">Assigned Role:</span>
                                         <span className="px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300 font-bold border border-indigo-500/30">
                                             {selectedRole}
                                         </span>
                                     </div>
                                     <div className="flex justify-between items-center">
-                                        <span className="text-slate-400">Direct Overrides:</span>
-                                        <strong className="text-white">{directPerms.length} custom grants</strong>
+                                        <span className="text-slate-500 dark:text-slate-400">Direct Overrides:</span>
+                                        <strong className="text-slate-900 dark:text-white">{directPerms.length} custom grants</strong>
                                     </div>
                                 </div>
 
-                                <p className="text-[11px] text-slate-400">
+                                <p className="text-[0.6875rem] text-slate-500 dark:text-slate-400">
                                     These permission changes will take effect immediately for the user's active session across all devices.
                                 </p>
                             </div>
@@ -749,7 +749,7 @@ export default function SuperAdminAccessControl({
                                 <button
                                     type="button"
                                     onClick={() => setConfirmModalOpen(false)}
-                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-400 hover:text-white bg-slate-800 hover:bg-slate-700 transition"
+                                    className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white bg-slate-100 dark:bg-slate-800 hover:bg-slate-700 transition"
                                 >
                                     Cancel
                                 </button>
